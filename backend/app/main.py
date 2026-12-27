@@ -2,9 +2,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
 
 from app.core.config import settings
 from app.core.database import create_tables
+from app.core.limiter import limiter
 from app.core.scheduler import start_scheduler, stop_scheduler
 from app.api.v1 import access, auth, cases, documents, issues, lawyers, legal_aid, research, chat, education, payments
 
@@ -37,6 +41,10 @@ app.add_middleware(
 # JSON responses (legal research results, chat history, lawyer listings, etc.) get
 # compressed.
 app.add_middleware(GZipMiddleware, minimum_size=500)
+
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_middleware(SlowAPIMiddleware)
 
 # Browsing every resource is free — the ₹72 approval gate is enforced narrowly, only
 # on the specific "give me a result" endpoints (see app/core/access.py usages in

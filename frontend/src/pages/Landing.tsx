@@ -281,7 +281,11 @@ export default function Landing() {
           <p className="text-gray-600 text-xs text-center">
             Lawgic provides AI-assisted legal information, not legal advice. For complex matters, consult a qualified advocate.
           </p>
-          <p className="text-gray-700 text-xs">© 2025 Lawgic. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy" className="text-gray-600 hover:text-white text-xs transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="text-gray-600 hover:text-white text-xs transition-colors">Terms of Service</Link>
+            <p className="text-gray-700 text-xs">© 2026 Lawgic. All rights reserved.</p>
+          </div>
         </div>
       </footer>
     </div>

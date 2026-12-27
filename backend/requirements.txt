@@ -25,3 +25,4 @@ google-auth>=2.35.0
 razorpay>=1.4.0
 qrcode[pil]>=7.4.2
 apscheduler>=3.10.4
+slowapi>=0.1.9

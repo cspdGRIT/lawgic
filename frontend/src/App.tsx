@@ -27,6 +27,8 @@ const Education = lazy(() => import('./pages/Education'))
 const Pricing = lazy(() => import('./pages/Pricing'))
 const LegalAidCheck = lazy(() => import('./pages/LegalAidCheck'))
 const RightsCards = lazy(() => import('./pages/RightsCards'))
+const Privacy = lazy(() => import('./pages/Privacy'))
+const Terms = lazy(() => import('./pages/Terms'))
 
 function RouteFallback() {
   return (
@@ -97,6 +99,8 @@ const ROUTE_TITLES: [string, string][] = [
   ['/admin/requests', 'Access Requests'],
   ['/access-pending', 'Access Pending'],
   ['/rights', 'Know Your Rights'],
+  ['/privacy', 'Privacy Policy'],
+  ['/terms', 'Terms of Service'],
   ['/register', 'Create Account'],
   ['/login', 'Sign In'],
 ]
@@ -151,6 +155,8 @@ export default function App() {
                   open for anyone who clicks a link, not just logged-in users. */}
               <Route path="/rights" element={<RightsCards />} />
               <Route path="/rights/:slug" element={<RightsCards />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/terms" element={<Terms />} />
               <Route
                 path="/access-pending"
                 element={

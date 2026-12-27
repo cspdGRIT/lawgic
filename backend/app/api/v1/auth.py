@@ -3,7 +3,7 @@ import re
 import secrets
 from datetime import datetime, timedelta, timezone
 
-from fastapi import APIRouter, Cookie, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.credits import grant_trial_credits
 from app.core.database import get_db
+from app.core.limiter import limiter
 from app.core.security import (
     REFRESH_COOKIE,
     create_access_token,
@@ -72,17 +73,18 @@ async def _auth_response(user: User, response: Response, db: AsyncSession) -> To
 # ── Register ──────────────────────────────────────────────────────────────────
 
 @router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
-async def register(request: RegisterRequest, response: Response, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(User).where(User.email == request.email))
+@limiter.limit("10/hour")
+async def register(request: Request, body: RegisterRequest, response: Response, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(User).where(User.email == body.email))
     if result.scalar_one_or_none():
         raise HTTPException(status_code=400, detail="Email already registered")
 
     user = User(
-        email=request.email,
-        password_hash=hash_password(request.password),
-        full_name=request.full_name,
-        phone=request.phone,
-        user_type=request.user_type,
+        email=body.email,
+        password_hash=hash_password(body.password),
+        full_name=body.full_name,
+        phone=body.phone,
+        user_type=body.user_type,
     )
     db.add(user)
     await db.flush()
@@ -94,11 +96,12 @@ async def register(request: RegisterRequest, response: Response, db: AsyncSessio
 # ── Login ─────────────────────────────────────────────────────────────────────
 
 @router.post("/login", response_model=TokenResponse)
-async def login(request: LoginRequest, response: Response, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(User).where(User.email == request.email))
+@limiter.limit("10/minute")
+async def login(request: Request, body: LoginRequest, response: Response, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(User).where(User.email == body.email))
     user = result.scalar_one_or_none()
 
-    if not user or not verify_password(request.password, user.password_hash):
+    if not user or not verify_password(body.password, user.password_hash):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid email or password")
     if not user.is_active:
         raise HTTPException(status_code=400, detail="Account is deactivated")
@@ -203,7 +206,8 @@ async def google_auth(request: GoogleAuthRequest, response: Response, db: AsyncS
 # success (same pattern as Google auth above) or logged into on repeat visits.
 
 @router.post("/otp/request", status_code=status.HTTP_200_OK)
-async def request_otp(body: OTPRequestBody, db: AsyncSession = Depends(get_db)):
+@limiter.limit("5/hour")
+async def request_otp(request: Request, body: OTPRequestBody, db: AsyncSession = Depends(get_db)):
     phone = _normalize_phone(body.phone)
     now = datetime.now(timezone.utc)
 
@@ -237,7 +241,8 @@ async def request_otp(body: OTPRequestBody, db: AsyncSession = Depends(get_db)):
 
 
 @router.post("/otp/verify", response_model=TokenResponse)
-async def verify_otp(body: OTPVerifyBody, response: Response, db: AsyncSession = Depends(get_db)):
+@limiter.limit("20/hour")
+async def verify_otp(request: Request, body: OTPVerifyBody, response: Response, db: AsyncSession = Depends(get_db)):
     phone = _normalize_phone(body.phone)
     now = datetime.now(timezone.utc)
 
