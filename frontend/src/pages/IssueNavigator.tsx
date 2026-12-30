@@ -184,7 +184,18 @@ export default function IssueNavigator() {
             <div className="text-white font-semibold mb-2">{result.petition_or_document}</div>
             {result.document_template_id && (
               <button
-                onClick={() => navigate('/documents')}
+                onClick={() =>
+                  navigate('/documents', {
+                    state: {
+                      templateId: result.document_template_id,
+                      // Only the user's own narrative carries over — never a guessed name,
+                      // address, or date. Those stay blank for them to fill in themselves;
+                      // inventing a confidently-wrong value in a legal document is worse
+                      // than leaving it empty.
+                      prefillFacts: result.plain_summary,
+                    },
+                  })
+                }
                 className="text-xs bg-white text-black font-semibold px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors"
               >
                 Draft this document →

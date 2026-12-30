@@ -1,7 +1,47 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { documentsAPI, getSSEUrl, getAccessToken } from '../lib/api'
 import { formatDate } from '../lib/utils'
+
+function isLongField(field: string): boolean {
+  return field.includes('fact') || field.includes('detail') || field.includes('ground') || field.includes('description')
+}
+
+// jsPDF's bundle drags in html2canvas + DOMPurify (its optional HTML-rendering
+// plugin, ~180KB gzipped) even though only the plain-text API below is used — not
+// worth paying for on every visit to this page, so it's dynamically imported only
+// at the moment someone actually clicks a download button, not at route load.
+async function downloadPdf(content: string, title: string) {
+  const { jsPDF } = await import('jspdf')
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' })
+  const marginX = 20
+  const marginTop = 20
+  const marginBottom = 20
+  const pageHeight = doc.internal.pageSize.getHeight()
+  const pageWidth = doc.internal.pageSize.getWidth()
+  const usableWidth = pageWidth - marginX * 2
+  const lineHeight = 5.5
+
+  doc.setFont('times', 'normal')
+  doc.setFontSize(11)
+
+  let y = marginTop
+  const paragraphs = content.split('\n')
+  for (const paragraph of paragraphs) {
+    const lines = paragraph.length ? doc.splitTextToSize(paragraph, usableWidth) : ['']
+    for (const line of lines) {
+      if (y > pageHeight - marginBottom) {
+        doc.addPage()
+        y = marginTop
+      }
+      doc.text(line, marginX, y)
+      y += lineHeight
+    }
+  }
+
+  doc.save(`${title.replace(/[^a-z0-9]+/gi, '_')}.pdf`)
+}
 
 type Step = 1 | 2 | 3
 
@@ -19,6 +59,7 @@ function getTemplateCategory(id: string): string {
 
 export default function DocumentGenerator() {
   const qc = useQueryClient()
+  const location = useLocation()
   const [step, setStep] = useState<Step>(1)
   const [selectedTemplate, setSelectedTemplate] = useState<any>(null)
   const [formData, setFormData] = useState<Record<string, string>>({})
@@ -45,6 +86,31 @@ export default function DocumentGenerator() {
   })
 
   const filtered = category === 'All' ? templates : templates.filter((t: any) => getTemplateCategory(t.id) === category)
+
+  // Handoff from Issue Navigator ("Draft this document →") — jump straight to Step 2
+  // with the right template already chosen and the user's own description already
+  // sitting in whichever field(s) are free-text narrative, instead of making them
+  // describe the same situation twice. Only runs once templates have loaded, and
+  // only acts on handoff state once (selectedTemplate guards against re-firing if
+  // the user navigates back to this page later in the same session).
+  useEffect(() => {
+    const handoff = location.state as { templateId?: string; prefillFacts?: string } | null
+    if (!handoff?.templateId || templates.length === 0 || selectedTemplate) return
+    const match = templates.find((t: any) => t.id === handoff.templateId)
+    if (!match) return
+    setSelectedTemplate(match)
+    if (handoff.prefillFacts) {
+      const longFields = (match.fields ?? []).filter(isLongField)
+      if (longFields.length > 0) {
+        setFormData((prev) => {
+          const next = { ...prev }
+          for (const field of longFields) next[field] = handoff.prefillFacts!
+          return next
+        })
+      }
+    }
+    setStep(2)
+  }, [location.state, templates, selectedTemplate])
 
   async function handleGenerate() {
     if (!selectedTemplate) return
@@ -117,12 +183,16 @@ export default function DocumentGenerator() {
     }
   }
 
-  function downloadDoc() {
-    const blob = new Blob([streaming], { type: 'text/plain' })
+  async function downloadDoc() {
+    await downloadPdf(streaming, selectedTemplate?.name || 'document')
+  }
+
+  function downloadTxt(content: string, title: string) {
+    const blob = new Blob([content], { type: 'text/plain' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `${selectedTemplate?.name || 'document'}.txt`
+    a.download = `${title}.txt`
     a.click()
   }
 
@@ -154,19 +224,20 @@ export default function DocumentGenerator() {
           <pre className="text-gray-300 text-sm whitespace-pre-wrap leading-relaxed font-mono">{viewDoc.content}</pre>
         </div>
         {viewDoc.unlocked && (
-          <button
-            onClick={() => {
-              const blob = new Blob([viewDoc.content], { type: 'text/plain' })
-              const url = URL.createObjectURL(blob)
-              const a = document.createElement('a')
-              a.href = url
-              a.download = `${viewDoc.title}.txt`
-              a.click()
-            }}
-            className="mt-4 text-xs bg-zinc-800 hover:bg-zinc-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors"
-          >
-            Download .txt
-          </button>
+          <div className="flex items-center gap-2 mt-4">
+            <button
+              onClick={() => downloadPdf(viewDoc.content, viewDoc.title)}
+              className="text-xs bg-white text-black font-semibold hover:bg-gray-100 px-3 py-1.5 rounded-lg transition-colors"
+            >
+              Download PDF
+            </button>
+            <button
+              onClick={() => downloadTxt(viewDoc.content, viewDoc.title)}
+              className="text-xs bg-zinc-800 hover:bg-zinc-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors"
+            >
+              .txt
+            </button>
+          </div>
         )}
       </div>
     )
@@ -275,6 +346,13 @@ export default function DocumentGenerator() {
             <p className="text-gray-500 text-sm">{selectedTemplate.description}</p>
           </div>
 
+          {(location.state as any)?.prefillFacts && (
+            <div className="bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 mb-4 text-xs text-gray-400">
+              We've carried over what you described in Issue Navigator into the relevant field below —
+              check it, then just fill in the names and dates only you know.
+            </div>
+          )}
+
           <div className="space-y-4 mb-6">
             {selectedTemplate.fields?.map((field: string) => {
               const label = field.replace(/_/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase())
@@ -343,9 +421,14 @@ export default function DocumentGenerator() {
                   </span>
                 </div>
                 {!isGenerating && docUnlocked && (
-                  <button onClick={downloadDoc} className="text-xs bg-zinc-800 hover:bg-zinc-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors">
-                    Download .txt
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button onClick={downloadDoc} className="text-xs bg-white text-black font-semibold hover:bg-gray-100 px-3 py-1.5 rounded-lg transition-colors">
+                      Download PDF
+                    </button>
+                    <button onClick={() => downloadTxt(streaming, selectedTemplate?.name || 'document')} className="text-xs bg-zinc-800 hover:bg-zinc-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors">
+                      .txt
+                    </button>
+                  </div>
                 )}
               </div>
               <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 max-h-[60vh] overflow-y-auto">
