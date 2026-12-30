@@ -46,7 +46,14 @@ api.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    // Pages render `detail` directly, so turn this structured refusal into its message.
+    // Pages render `detail` directly, and React crashes on FastAPI's 422 list of field
+    // errors, so turn it into its message.
+    if (Array.isArray(error.response?.data?.detail)) {
+      error.response.data.detail = errorMessage(error, 'Please check what you entered and try again.');
+      return Promise.reject(error);
+    }
+
+    // Same for this structured refusal.
     if (error.response?.status === 403 && error.response?.data?.detail?.error === 'feature_not_included') {
       error.response.data.detail = error.response.data.detail.message;
       return Promise.reject(error);
