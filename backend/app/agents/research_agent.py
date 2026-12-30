@@ -1,5 +1,6 @@
 from app.agents.state import AgentState
 from app.services.claude import get_claude_response
+from app.services.llm import AI_UNAVAILABLE
 
 KNOWLEDGE_BASE = [
     {
@@ -191,7 +192,7 @@ Provide a comprehensive legal research response covering:
         }
     except Exception as e:
         logs.append(f"research_agent: Error - {str(e)}")
-        return {**state, "final_response": f"Research error: {str(e)}", "agent_logs": logs}
+        return {**state, "final_response": AI_UNAVAILABLE, "failed": True, "agent_logs": logs}
 
 
 def search_knowledge_base(query: str, category: str = None) -> list:

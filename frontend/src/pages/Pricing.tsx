@@ -137,8 +137,8 @@ export default function Pricing() {
 
       {/* Header */}
       <div className="text-center mb-10">
-        <h1 className="text-3xl font-bold text-gray-900">Simple, transparent pricing</h1>
-        <p className="mt-2 text-gray-500">Start free. Upgrade when you need more.</p>
+        <h1 className="text-3xl font-bold text-white">Simple, transparent pricing</h1>
+        <p className="mt-2 text-gray-400">Start free. Upgrade when you need more.</p>
         {subData && currentPlan !== 'free' && (
           <div className="mt-3 inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 text-sm px-4 py-1.5 rounded-full">
             <Zap className="w-3.5 h-3.5" />

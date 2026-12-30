@@ -3,7 +3,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.agents.state import AgentState
 from app.services.claude import get_claude_response
+from app.services.llm import AI_UNAVAILABLE
+from app.core.database import async_session
 from app.models.lawyer import Lawyer
+
+NO_LAWYERS = (
+    "We don't have any verified advocates listed yet. You may qualify for a free lawyer through "
+    "legal aid: use the Free Legal Aid Check, or call the NALSA helpline on 15100."
+)
 
 MATCHING_SYSTEM = """You are a senior legal consultant at Lawgic who matches clients with the best lawyers for their cases.
 
@@ -32,49 +39,45 @@ async def lawyer_matching_node(state: AgentState, db: AsyncSession = None) -> Ag
     logs.append("lawyer_agent: Searching for matching lawyers")
 
     lawyers_data = []
-    if db:
-        try:
-            query = select(Lawyer).where(Lawyer.available == True).where(Lawyer.verified == True)
-            result = await db.execute(query)
-            lawyers = result.scalars().all()
+    try:
+        query = select(Lawyer).where(Lawyer.available == True).where(Lawyer.verified == True)
+        if db:
+            lawyers = (await db.execute(query)).scalars().all()
+        else:  # the chat graph calls this node without a session
+            async with async_session() as own_db:
+                lawyers = (await own_db.execute(query)).scalars().all()
 
-            for lawyer in lawyers:
-                practice_areas = json.loads(lawyer.practice_areas) if lawyer.practice_areas else []
-                specializations = json.loads(lawyer.specializations) if lawyer.specializations else []
-                languages = json.loads(lawyer.languages) if lawyer.languages else []
+        for lawyer in lawyers:
+            practice_areas = json.loads(lawyer.practice_areas) if lawyer.practice_areas else []
+            specializations = json.loads(lawyer.specializations) if lawyer.specializations else []
+            languages = json.loads(lawyer.languages) if lawyer.languages else []
 
-                area_match = case_type.lower() in [a.lower() for a in practice_areas] if case_type else True
-                budget_match = budget is None or lawyer.hourly_rate <= int(budget)
+            area_match = case_type.lower() in [a.lower() for a in practice_areas] if case_type else True
+            budget_match = budget is None or lawyer.hourly_rate <= int(budget)
 
-                lawyers_data.append({
-                    "id": lawyer.id,
-                    "full_name": lawyer.full_name,
-                    "specializations": specializations,
-                    "practice_areas": practice_areas,
-                    "city": lawyer.city,
-                    "state": lawyer.state,
-                    "years_experience": lawyer.years_experience,
-                    "hourly_rate": lawyer.hourly_rate,
-                    "consultation_fee": lawyer.consultation_fee,
-                    "rating": lawyer.rating,
-                    "review_count": lawyer.review_count,
-                    "languages": languages,
-                    "bio": lawyer.bio,
-                    "area_match": area_match,
-                    "budget_match": budget_match,
-                })
-        except Exception as e:
-            logs.append(f"lawyer_agent: DB error - {str(e)}")
+            lawyers_data.append({
+                "id": lawyer.id,
+                "full_name": lawyer.full_name,
+                "specializations": specializations,
+                "practice_areas": practice_areas,
+                "city": lawyer.city,
+                "state": lawyer.state,
+                "years_experience": lawyer.years_experience,
+                "hourly_rate": lawyer.hourly_rate,
+                "consultation_fee": lawyer.consultation_fee,
+                "rating": lawyer.rating,
+                "review_count": lawyer.review_count,
+                "languages": languages,
+                "bio": lawyer.bio,
+                "area_match": area_match,
+                "budget_match": budget_match,
+            })
+    except Exception as e:
+        logs.append(f"lawyer_agent: DB error - {str(e)}")
 
-    # Use mock data if no DB or empty
+    # Never fill the gap with invented people: somebody would try to hire them.
     if not lawyers_data:
-        lawyers_data = [
-            {"id": 1, "full_name": "Adv. Priya Sharma", "specializations": ["Criminal Defense"], "practice_areas": ["criminal", "corporate"], "city": "Delhi", "state": "Delhi", "years_experience": 14, "hourly_rate": 8000, "consultation_fee": 2000, "rating": 4.8, "review_count": 127, "languages": ["English", "Hindi"], "bio": "Experienced criminal defense lawyer", "area_match": True, "budget_match": True},
-            {"id": 2, "full_name": "Adv. Rahul Mehta", "specializations": ["Civil Litigation"], "practice_areas": ["civil", "property"], "city": "Mumbai", "state": "Maharashtra", "years_experience": 12, "hourly_rate": 7500, "consultation_fee": 1500, "rating": 4.7, "review_count": 89, "languages": ["English", "Hindi", "Marathi"], "bio": "Civil litigation specialist in Mumbai High Court", "area_match": True, "budget_match": True},
-            {"id": 3, "full_name": "Adv. Lakshmi Subramaniam", "specializations": ["Family Law"], "practice_areas": ["family", "civil"], "city": "Chennai", "state": "Tamil Nadu", "years_experience": 18, "hourly_rate": 6000, "consultation_fee": 1200, "rating": 4.9, "review_count": 203, "languages": ["English", "Tamil", "Hindi"], "bio": "Top family law attorney with 18 years experience", "area_match": True, "budget_match": True},
-            {"id": 4, "full_name": "Adv. Amir Khan", "specializations": ["Corporate Law"], "practice_areas": ["corporate", "taxation"], "city": "Bangalore", "state": "Karnataka", "years_experience": 10, "hourly_rate": 9000, "consultation_fee": 2500, "rating": 4.6, "review_count": 64, "languages": ["English", "Hindi", "Kannada"], "bio": "Corporate law expert specializing in M&A and startup law", "area_match": True, "budget_match": True},
-            {"id": 5, "full_name": "Adv. Sunita Verma", "specializations": ["Consumer Law", "RTI"], "practice_areas": ["consumer", "civil"], "city": "Delhi", "state": "Delhi", "years_experience": 8, "hourly_rate": 4500, "consultation_fee": 1000, "rating": 4.5, "review_count": 156, "languages": ["English", "Hindi"], "bio": "Consumer rights advocate, over 500 cases won", "area_match": True, "budget_match": True},
-        ]
+        return {**state, "lawyer_matches": [], "final_response": NO_LAWYERS, "confidence_score": 1.0, "agent_logs": logs}
 
     prompt = f"""I need to match a client with the best lawyers for their legal matter.
 
@@ -131,14 +134,5 @@ Return ONLY the JSON array."""
         }
     except Exception as e:
         logs.append(f"lawyer_agent: Error - {str(e)}")
-        simple_matches = lawyers_data[:5]
-        for m in simple_matches:
-            m["match_score"] = 0.75
-            m["match_reason"] = f"Experienced {m['city']} based lawyer with relevant practice areas"
-        return {
-            **state,
-            "lawyer_matches": simple_matches,
-            "final_response": "Here are the top lawyers matching your criteria.",
-            "confidence_score": 0.7,
-            "agent_logs": logs,
-        }
+        # No made-up scores or reasons in place of a real match.
+        return {**state, "lawyer_matches": [], "final_response": AI_UNAVAILABLE, "failed": True, "agent_logs": logs}

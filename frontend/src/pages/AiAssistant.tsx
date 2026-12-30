@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { generateSessionId, getWSUrl, getAccessToken } from '../lib/api'
+import { chatAPI, generateSessionId, getWSUrl, getAccessToken } from '../lib/api'
+import { useAuthStore } from '../store'
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition'
 import { clsx } from 'clsx'
 
@@ -21,18 +22,43 @@ const SUGGESTIONS = [
   'What documents do I need for a mutual consent divorce?',
 ]
 
+const WELCOME: Message = {
+  id: 'welcome',
+  role: 'assistant',
+  content: 'Namaste! I am Lawgic AI, your Indian legal assistant powered by Claude AI and a 6-agent system. I can help you with case analysis, legal research, document drafting, lawyer matching, and translation across 22 Indian languages. What legal matter can I assist you with today?',
+  agent: 'Lawgic AI',
+}
+
 export default function AiAssistant() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 'welcome',
-      role: 'assistant',
-      content: 'Namaste! I am Lawgic AI, your Indian legal assistant powered by Claude AI and a 6-agent system. I can help you with case analysis, legal research, document drafting, lawyer matching, and translation across 22 Indian languages. What legal matter can I assist you with today?',
-      agent: 'Lawgic AI',
-    },
-  ])
+  const [messages, setMessages] = useState<Message[]>([WELCOME])
   const [input, setInput] = useState('')
   const [connected, setConnected] = useState(false)
-  const [sessionId] = useState(() => generateSessionId())
+  // Kept for this browser tab only, and per account, so a reload keeps the conversation
+  // but nothing is left behind on a shared computer once the tab is closed.
+  const storageKey = `lawgic-chat-${useAuthStore((s) => s.user?.id)}`
+  const [sessionId, setSessionId] = useState(() => sessionStorage.getItem(storageKey) || generateSessionId())
+
+  useEffect(() => {
+    let cancelled = false
+    if (sessionStorage.getItem(storageKey) === sessionId) {
+      chatAPI.history(sessionId).then((past: any[]) => {
+        if (cancelled || past.length === 0) return
+        const earlier = past.map((m): Message => ({
+          id: `past-${m.id}`, role: m.role, content: m.content,
+          agent: m.agent_used ?? undefined, confidence: m.confidence_score ?? undefined,
+        }))
+        setMessages((prev) => [WELCOME, ...earlier, ...prev.filter((m) => m.id !== 'welcome')])
+      }).catch(() => { /* the chat still works without its history */ })
+    }
+    sessionStorage.setItem(storageKey, sessionId)
+    return () => { cancelled = true }
+  }, [sessionId, storageKey])
+
+  function newChat() {
+    setMessages([WELCOME])
+    setSessionId(generateSessionId())
+  }
+
   const wsRef = useRef<WebSocket | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
   const baseInputRef = useRef('')
@@ -69,6 +95,7 @@ export default function AiAssistant() {
       setConnected(true)
     }
     ws.onclose = () => {
+      if (wsRef.current !== ws) return // replaced by a new chat's connection
       setConnected(false)
       // A bubble left mid-stream from the dropped connection will never resolve on its
       // own — mark it so the user isn't staring at a permanent typing indicator.
@@ -88,6 +115,7 @@ export default function AiAssistant() {
     }
 
     ws.onmessage = (evt) => {
+      if (wsRef.current !== ws) return
       const data = JSON.parse(evt.data)
 
       if (data.type === 'typing') {
@@ -158,9 +186,14 @@ export default function AiAssistant() {
           <h1 className="font-serif text-2xl font-bold text-white">AI Legal Assistant</h1>
           <p className="text-gray-500 text-sm">6-agent system · Specialized in Indian law</p>
         </div>
+        <div className="flex items-center gap-3">
+          {messages.length > 1 && (
+            <button onClick={newChat} className="text-xs text-gray-400 hover:text-white transition-colors">New chat</button>
+          )}
         <div className={clsx('flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full', connected ? 'bg-green-950 text-green-400' : 'bg-zinc-800 text-gray-500')}>
           <span className={clsx('w-1.5 h-1.5 rounded-full', connected ? 'bg-green-500 animate-pulse' : 'bg-gray-600')} />
           {connected ? 'Live' : 'Connecting...'}
+        </div>
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,6 +10,7 @@ from app.models.user import User
 from app.agents.research_agent import legal_research_node, search_knowledge_base
 from app.agents.state import AgentState
 from app.services.indian_kanoon import search_cases
+from app.services.llm import AI_UNAVAILABLE
 
 router = APIRouter()
 
@@ -41,6 +42,8 @@ async def search_legal_knowledge(
     }
 
     final_state = await legal_research_node(initial_state)
+    if final_state.get("failed"):
+        raise HTTPException(status_code=503, detail=AI_UNAVAILABLE)  # raising also undoes the charge
 
     # Use Indian Kanoon if API key is set, fall back to local KB. Both branches are
     # normalized to a common {title, content, category, keywords, source} shape below —

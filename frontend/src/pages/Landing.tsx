@@ -5,7 +5,7 @@ const FEATURES = [
   {
     icon: '🧭',
     title: 'Describe Your Issue',
-    desc: "Tell us what's happening in your own words, in any language. We tell you which forum to approach, what to file, what it costs, and match you with lawyers — no legal knowledge required.",
+    desc: "Tell us what's happening in your own words, in any language. We tell you which forum to approach, what to file, and what it costs — no legal knowledge required.",
   },
   {
     icon: '⚖️',
@@ -29,8 +29,8 @@ const FEATURES = [
   },
   {
     icon: '👨‍⚖️',
-    title: 'Lawyer Marketplace',
-    desc: 'AI matches you with the right advocate from 30+ verified lawyers across Delhi, Mumbai, Bangalore, Chennai, and more.',
+    title: 'Lawyer Matching (coming soon)',
+    desc: "We'll match you with advocates whose enrolment we've checked. Until then, see if you qualify for a free legal aid lawyer.",
   },
   {
     icon: '🤝',
@@ -59,7 +59,7 @@ const STATS = [
 const HOW_IT_WORKS = [
   { step: '01', title: 'Describe your situation', desc: 'Tell our AI about your legal problem in plain language — no legal jargon needed.' },
   { step: '02', title: 'AI agents analyze', desc: 'Our 6-agent LangGraph system routes your query to the right specialist AI for deep analysis.' },
-  { step: '03', title: 'Get actionable guidance', desc: 'Receive case strategy, documents, and lawyer recommendations — ready to act immediately.' },
+  { step: '03', title: 'Get actionable guidance', desc: 'Receive case strategy, documents, and next steps — ready to act immediately.' },
 ]
 
 // Mirrors backend/app/api/v1/payments.py PLANS_META exactly — this used to show
@@ -135,7 +135,7 @@ export default function Landing() {
             India's AI-powered legal platform
           </p>
           <p className="text-gray-500 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-            Analyze your case, draft court documents, find the right lawyer, and learn your rights — free to start, built for India.
+            Analyze your case, draft court documents, and learn your rights — free to start, built for India.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link to="/register" className="bg-white text-black font-semibold px-8 py-3.5 rounded-xl hover:bg-gray-100 transition-colors text-sm">

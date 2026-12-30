@@ -189,7 +189,7 @@ export const documentsAPI = {
 };
 
 export const lawyersAPI = {
-  list: (params?: unknown) => api.get('/api/v1/lawyers', { params }).then((r) => r.data),
+  list: (params?: unknown) => api.get('/api/v1/lawyers/', { params }).then((r) => r.data),
   get: (id: number) => api.get(`/api/v1/lawyers/${id}`).then((r) => r.data),
   match: (data: unknown) => api.post('/api/v1/lawyers/match', data).then((r) => r.data),
 };

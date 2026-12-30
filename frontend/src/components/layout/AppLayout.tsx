@@ -37,11 +37,12 @@ export default function AppLayout() {
         <div className="lg:hidden flex items-center gap-3 px-4 py-3 bg-zinc-900 border-b border-zinc-800">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            aria-label="Open menu"
+            className="p-2 rounded-lg text-white hover:bg-zinc-800 transition-colors"
           >
             {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <span className="font-serif font-bold text-gray-900">LAWGIC</span>
+          <span className="font-serif font-bold text-white">LAWGIC</span>
         </div>
 
         {/* Desktop header */}

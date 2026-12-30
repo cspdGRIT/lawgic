@@ -18,7 +18,7 @@ export default function Header() {
   const route = routeMap[pathname] || { title: 'Lawgic', breadcrumb: ['Home'] };
 
   return (
-    <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+    <header className="bg-white border-b border-gray-200 pl-6 pr-32 py-4 flex items-center justify-between">
       <div>
         <h1 className="text-xl font-serif font-semibold text-gray-900">{route.title}</h1>
         <div className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">

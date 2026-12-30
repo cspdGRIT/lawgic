@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { documentsAPI, getSSEUrl, getAccessToken } from '../lib/api'
+import { readEvents } from '../lib/sse'
 import { formatDate } from '../lib/utils'
 
 function isLongField(field: string): boolean {
@@ -136,21 +137,11 @@ export default function DocumentGenerator() {
         return
       }
 
-      const reader = response.body!.getReader()
-      const decoder = new TextDecoder()
-
-      while (true) {
-        const { done, value } = await reader.read()
-        if (done) break
-        const text = decoder.decode(value)
-        for (const line of text.split('\n')) {
-          if (!line.startsWith('data: ')) continue
-          const data = JSON.parse(line.slice(6))
-          if (data.type === 'token') setStreaming((s) => s + data.content)
-          if (data.type === 'done') setGeneratedDocId(data.document_id)
-          if (data.type === 'error') setGenError(data.content || 'Could not generate the document. Please try again.')
-        }
-      }
+      await readEvents(response, (data) => {
+        if (data.type === 'token') setStreaming((s) => s + data.content)
+        if (data.type === 'done') setGeneratedDocId(data.document_id)
+        if (data.type === 'error') setGenError(data.content || 'Could not generate the document. Please try again.')
+      })
     } catch (err) {
       console.error(err)
       setGenError('Something went wrong while generating. Please try again.')

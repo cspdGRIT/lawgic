@@ -25,6 +25,9 @@ from app.core.config import settings
 
 litellm.telemetry = False
 
+# Shown instead of a provider's raw error, which can carry model names and key hints.
+AI_UNAVAILABLE = "The AI service isn't responding right now. You haven't been charged. Please try again in a minute."
+
 SYSTEM_PROMPT = """You are Lawgic AI, an expert legal assistant specializing in Indian law.
 You have deep knowledge of:
 - Indian Penal Code (IPC), Code of Criminal Procedure (CrPC), Code of Civil Procedure (CPC)

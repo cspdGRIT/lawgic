@@ -1,6 +1,7 @@
 import json
 from app.agents.state import AgentState
 from app.services.claude import get_claude_response
+from app.services.llm import AI_UNAVAILABLE
 
 TEMPLATES = {
     "legal_notice_general": {"id": "legal_notice_general", "name": "Legal Notice (General)", "category": "Notices", "description": "General legal notice for any dispute or grievance", "fields": ["sender_name", "sender_address", "recipient_name", "recipient_address", "subject", "dispute_details", "demand", "response_deadline_days"], "applicable_law": "General civil law"},
@@ -77,7 +78,7 @@ Generate the COMPLETE document with proper heading, all parties, standard clause
         return {**state, "generated_document": document_text, "final_response": document_text, "confidence_score": 0.9, "agent_logs": logs}
     except Exception as e:
         logs.append(f"document_agent: Error - {str(e)}")
-        return {**state, "final_response": f"Error generating document: {str(e)}", "agent_logs": logs}
+        return {**state, "final_response": AI_UNAVAILABLE, "failed": True, "agent_logs": logs}
 
 
 def get_all_templates() -> list:

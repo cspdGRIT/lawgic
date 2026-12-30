@@ -1,4 +1,5 @@
 import json
+import logging
 import uuid
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Depends, Query, HTTPException
 from pydantic import BaseModel
@@ -6,13 +7,15 @@ from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
-from app.core.limits import check_and_increment, get_effective_limits, require_feature
+from app.core.limits import check_and_increment, get_effective_limits, release_quota, require_feature
 from app.core.security import get_current_user, get_current_user_from_token
 from app.models.user import User
 from app.models.message import Message
 from app.agents.graph import app_graph
 from app.agents.state import AgentState
+from app.services.llm import AI_UNAVAILABLE
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -28,6 +31,19 @@ async def _blocked_intents(user: User, db: AsyncSession) -> list[str]:
         return []
     limits = await get_effective_limits(user.id, db)
     return [intent for intent, feature in INTENT_FEATURES.items() if feature not in limits]
+
+
+async def _run_agents(state: AgentState) -> AgentState | None:
+    """None if the AI didn't answer, in which case the message must not be charged for."""
+    try:
+        final_state = await app_graph.ainvoke(state)
+    except Exception:
+        logger.exception("chat failed")
+        return None
+    if final_state.get("failed"):
+        logger.error("chat failed: %s", final_state.get("agent_logs"))
+        return None
+    return final_state
 
 
 class ChatRequest(BaseModel):
@@ -59,6 +75,15 @@ async def websocket_chat(
             if not user.is_active:
                 await websocket.close(code=4001)
                 return
+            try:
+                payload = json.loads(data)
+                user_message = payload.get("message", "")
+            except json.JSONDecodeError:
+                user_message = data
+
+            if not user_message.strip():
+                continue
+
             # Check plan limit before each message
             try:
                 await check_and_increment("ai_queries", user, db)
@@ -72,15 +97,6 @@ async def websocket_chat(
                 # get_db only commits when the socket closes; without this the usage row
                 # stays locked and this user's other requests wait on the open chat.
                 await db.commit()
-            try:
-                payload = json.loads(data)
-                user_message = payload.get("message", "")
-            except json.JSONDecodeError:
-                user_message = data
-
-            if not user_message.strip():
-                continue
-
             # Save user message
             msg = Message(
                 user_id=user.id,
@@ -110,8 +126,14 @@ async def websocket_chat(
                 "blocked_intents": blocked_intents,
             }
 
+            final_state = await _run_agents(initial_state)
+            if final_state is None:
+                await release_quota("ai_queries", user, db)
+                await db.commit()
+                await websocket.send_text(json.dumps({"type": "error", "content": AI_UNAVAILABLE}))
+                continue
+
             try:
-                final_state = await app_graph.ainvoke(initial_state)
                 response_text = final_state.get("final_response", "I'm here to help with your legal questions.")
                 confidence = final_state.get("confidence_score", 0.8)
                 agent_logs = final_state.get("agent_logs", [])
@@ -154,8 +176,11 @@ async def websocket_chat(
                 db.add(assistant_msg)
                 await db.commit()
 
-            except Exception as e:
-                await websocket.send_text(json.dumps({"type": "error", "content": str(e)}))
+            except WebSocketDisconnect:
+                raise
+            except Exception:
+                logger.exception("chat reply failed")
+                await websocket.send_text(json.dumps({"type": "error", "content": "Something went wrong. Please try again."}))
 
     except WebSocketDisconnect:
         pass
@@ -186,7 +211,9 @@ async def chat_message(
         "blocked_intents": await _blocked_intents(current_user, db),
     }
 
-    final_state = await app_graph.ainvoke(initial_state)
+    final_state = await _run_agents(initial_state)
+    if final_state is None:
+        raise HTTPException(status_code=503, detail=AI_UNAVAILABLE)  # raising also undoes the charge
     response_text = final_state.get("final_response", "I'm here to help with your legal questions.")
 
     # Save messages

@@ -1,13 +1,14 @@
 import json
+import logging
 import re
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, update
 from pydantic import BaseModel
 from typing import Optional
 
-from app.core.access import require_quota_or_credit
+from app.core.access import payment_required, try_pay
 from app.core.database import get_db
 from app.core.limits import require_included
 from app.core.security import get_current_user
@@ -16,7 +17,9 @@ from app.models.document import Document
 from app.schemas.document import DocumentCreate, DocumentResponse
 from app.agents.document_agent import document_generation_node, get_all_templates, get_template
 from app.agents.state import AgentState
+from app.services.llm import AI_UNAVAILABLE
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -141,19 +144,24 @@ async def delete_document(
 @router.post("/{doc_id}/unlock", response_model=DocumentResponse)
 async def unlock_document(
     doc_id: int,
-    current_user: User = Depends(require_quota_or_credit("documents")),
+    current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
+    _included: None = Depends(require_included("documents")),
 ):
     """Spends one 'documents' quota unit / credit to reveal the full draft and enable
-    download — this is the actual point of payment now, not generation."""
+    download — this is the actual point of payment now, not generation. Charged once per
+    document: unlocking it again, or double-clicking, costs nothing more."""
     result = await db.execute(
         select(Document).where(Document.id == doc_id, Document.user_id == current_user.id)
     )
     doc = result.scalar_one_or_none()
     if not doc:
         raise HTTPException(status_code=404, detail="Document not found")
-    doc.unlocked = True
-    await db.flush()
+    newly_unlocked = await db.execute(
+        update(Document).where(Document.id == doc.id, Document.unlocked.is_(False)).values(unlocked=True)
+    )
+    if newly_unlocked.rowcount and not await try_pay(current_user, "documents", db):
+        raise payment_required("documents", current_user)  # raising also undoes the unlock
     await db.refresh(doc)
     return _serialize(doc)
 
@@ -231,8 +239,10 @@ async def generate_document(
 
             yield f"data: {json.dumps({'type': 'done', 'document_id': doc.id, 'title': doc.title, 'unlocked': False})}\n\n"
 
-        except Exception as e:
-            yield f"data: {json.dumps({'type': 'error', 'content': str(e)})}\n\n"
+        except Exception:
+            logger.exception("document generation failed")
+            await db.rollback()  # undoes the charge along with everything else
+            yield f"data: {json.dumps({'type': 'error', 'content': AI_UNAVAILABLE})}\n\n"
 
     return StreamingResponse(
         event_stream(),

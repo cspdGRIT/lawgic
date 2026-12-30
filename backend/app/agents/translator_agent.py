@@ -1,5 +1,6 @@
 from app.agents.state import AgentState
 from app.services.claude import get_claude_response
+from app.services.llm import AI_UNAVAILABLE
 
 INDIAN_LANGUAGES = {
     "hindi": "Hindi (हिन्दी)",
@@ -70,7 +71,7 @@ Provide ONLY the translated text, no explanations or notes. Maintain legal accur
         }
     except Exception as e:
         logs.append(f"translator_agent: Error - {str(e)}")
-        return {**state, "final_response": f"Translation error: {str(e)}", "agent_logs": logs}
+        return {**state, "final_response": AI_UNAVAILABLE, "failed": True, "agent_logs": logs}
 
 
 def get_supported_languages() -> dict:

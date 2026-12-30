@@ -33,6 +33,20 @@ async def try_pay(user: User, feature: Feature, db: AsyncSession) -> bool:
     return await spend_credit(user, feature, db)
 
 
+def payment_required(feature: Feature, user: User) -> HTTPException:
+    return HTTPException(
+        status_code=status.HTTP_402_PAYMENT_REQUIRED,
+        detail={
+            "error": "payment_required",
+            "feature": feature,
+            "credit_balance": user.credit_balance,
+            "message": "You're out of plan quota and credits for this. Subscribe for unlimited-ish access, "
+                       "or buy a credit pack to keep going.",
+            "options": ["subscribe", "buy_credits"],
+        },
+    )
+
+
 def require_quota_or_credit(feature: Feature):
     """FastAPI dependency factory. Use as: Depends(require_quota_or_credit("documents"))"""
 
@@ -43,17 +57,7 @@ def require_quota_or_credit(feature: Feature):
         if await try_pay(current_user, feature, db):
             return current_user
 
-        raise HTTPException(
-            status_code=status.HTTP_402_PAYMENT_REQUIRED,
-            detail={
-                "error": "payment_required",
-                "feature": feature,
-                "credit_balance": current_user.credit_balance,
-                "message": "You're out of plan quota and credits for this. Subscribe for unlimited-ish access, "
-                           "or buy a credit pack to keep going.",
-                "options": ["subscribe", "buy_credits"],
-            },
-        )
+        raise payment_required(feature, current_user)
 
     return _check
 
