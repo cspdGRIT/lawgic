@@ -1,11 +1,12 @@
 import json
+import logging
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, update
 
-from app.core.access import try_pay
+from app.core.access import payment_required, try_pay
 from app.core.database import get_db
 from app.core.limits import require_feature, require_included
 from app.core.security import get_current_user
@@ -14,7 +15,9 @@ from app.models.case import Case
 from app.schemas.case import CaseCreate, CaseUpdate, CaseResponse
 from app.agents.case_agent import case_analysis_node
 from app.agents.state import AgentState
+from app.services.llm import AI_UNAVAILABLE
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 # Free forever, regardless of payment — enough to prove the analysis is real and worth
@@ -206,8 +209,10 @@ async def analyze_case(
 
             yield f"data: {json.dumps({'type': 'done', 'analysis': visible, 'unlocked': unlocked, 'confidence_score': final_state.get('confidence_score', 0.7)})}\n\n"
 
-        except Exception as e:
-            yield f"data: {json.dumps({'type': 'error', 'content': str(e)})}\n\n"
+        except Exception:
+            logger.exception("case analysis failed")
+            await db.rollback()  # undoes the charge along with everything else
+            yield f"data: {json.dumps({'type': 'error', 'content': AI_UNAVAILABLE})}\n\n"
 
     return StreamingResponse(
         event_stream(),
@@ -232,18 +237,10 @@ async def unlock_case_analysis(
         raise HTTPException(status_code=404, detail="Case not found")
     if not case.ai_analysis:
         raise HTTPException(status_code=400, detail="Run analysis first.")
-    if not case.analysis_unlocked:
-        if not await try_pay(current_user, "ai_queries", db):
-            raise HTTPException(
-                status_code=402,
-                detail={
-                    "error": "payment_required", "feature": "ai_queries",
-                    "credit_balance": current_user.credit_balance,
-                    "message": "You're out of plan quota and credits for this.",
-                    "options": ["subscribe", "buy_credits"],
-                },
-            )
-        case.analysis_unlocked = True
-        await db.flush()
-        await db.refresh(case)
+    newly_unlocked = await db.execute(
+        update(Case).where(Case.id == case.id, Case.analysis_unlocked.is_(False)).values(analysis_unlocked=True)
+    )
+    if newly_unlocked.rowcount and not await try_pay(current_user, "ai_queries", db):
+        raise payment_required("ai_queries", current_user)  # raising also undoes the unlock
+    await db.refresh(case)
     return _serialize_case(case)

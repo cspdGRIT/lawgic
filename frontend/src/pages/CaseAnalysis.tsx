@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { casesAPI, getSSEUrl, getAccessToken } from '../lib/api'
+import { readEvents } from '../lib/sse'
 import { formatDate, caseStatusStyle } from '../lib/utils'
 
 const CASE_TYPES = ['Criminal', 'Civil', 'Family', 'Property', 'Consumer', 'Labour', 'Corporate', 'Constitutional', 'Revenue', 'Intellectual Property', 'Other']
@@ -11,13 +12,19 @@ interface AnalysisResult {
   summary?: string
   win_probability?: number
   key_issues?: string[]
-  legal_strategy?: string[]
+  legal_strategy?: string | string[]
   relevant_statutes?: string[]
   similar_cases?: string[]
   next_steps?: string[]
   risk_factors?: string[]
   estimated_duration?: string
   estimated_cost?: string
+}
+
+/** The AI sends some of these as one paragraph and others as a list, not always the same way. */
+function asList(value: unknown): string[] {
+  if (!value) return []
+  return (Array.isArray(value) ? value : [value]).map((v) => (typeof v === 'string' ? v : v?.name || JSON.stringify(v)))
 }
 
 function WinGauge({ probability }: { probability: number }) {
@@ -111,26 +118,15 @@ export default function CaseAnalysis() {
         setAnalysisError(body?.detail?.message || 'Could not start the analysis. Please try again.')
         return
       }
-      const reader = response.body!.getReader()
-      const decoder = new TextDecoder()
-
-      while (true) {
-        const { done, value } = await reader.read()
-        if (done) break
-        const text = decoder.decode(value)
-        const lines = text.split('\n')
-        for (const line of lines) {
-          if (!line.startsWith('data: ')) continue
-          const data = JSON.parse(line.slice(6))
-          if (data.type === 'token') setStreaming((s) => s + data.content)
-          if (data.type === 'error') setAnalysisError(data.content || 'Analysis failed. Please try again.')
-          if (data.type === 'done') {
-            setAnalysisResult(data.analysis || {})
-            setAnalysisUnlocked(!!data.unlocked)
-            qc.invalidateQueries({ queryKey: ['cases'] })
-          }
+      await readEvents(response, (data) => {
+        if (data.type === 'token') setStreaming((s) => s + data.content)
+        if (data.type === 'error') setAnalysisError(data.content || 'Analysis failed. Please try again.')
+        if (data.type === 'done') {
+          setAnalysisResult(data.analysis || {})
+          setAnalysisUnlocked(!!data.unlocked)
+          qc.invalidateQueries({ queryKey: ['cases'] })
         }
-      }
+      })
     } catch (err) {
       console.error(err)
       setAnalysisError('Something went wrong while analyzing. Please try again.')
@@ -351,11 +347,11 @@ export default function CaseAnalysis() {
 
             <div className="grid md:grid-cols-2 gap-4">
               {/* Key issues */}
-              {analysisResult.key_issues?.length ? (
+              {asList(analysisResult.key_issues).length ? (
                 <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
                   <h3 className="font-medium text-white mb-3 text-sm">Key Legal Issues</h3>
                   <ul className="space-y-1.5">
-                    {analysisResult.key_issues.map((issue, i) => (
+                    {asList(analysisResult.key_issues).map((issue, i) => (
                       <li key={i} className="text-gray-400 text-sm flex gap-2"><span className="text-red-500 flex-shrink-0">•</span>{issue}</li>
                     ))}
                   </ul>
@@ -363,11 +359,11 @@ export default function CaseAnalysis() {
               ) : null}
 
               {/* Relevant statutes */}
-              {analysisResult.relevant_statutes?.length ? (
+              {asList(analysisResult.relevant_statutes).length ? (
                 <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
                   <h3 className="font-medium text-white mb-3 text-sm">Relevant Statutes</h3>
                   <ul className="space-y-1.5">
-                    {analysisResult.relevant_statutes.map((s, i) => (
+                    {asList(analysisResult.relevant_statutes).map((s, i) => (
                       <li key={i} className="text-gray-400 text-sm flex gap-2"><span className="text-blue-500 flex-shrink-0">§</span>{s}</li>
                     ))}
                   </ul>
@@ -375,11 +371,11 @@ export default function CaseAnalysis() {
               ) : null}
 
               {/* Strategy */}
-              {analysisResult.legal_strategy?.length ? (
+              {asList(analysisResult.legal_strategy).length ? (
                 <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
                   <h3 className="font-medium text-white mb-3 text-sm">Legal Strategy</h3>
                   <ul className="space-y-1.5">
-                    {analysisResult.legal_strategy.map((s, i) => (
+                    {asList(analysisResult.legal_strategy).map((s, i) => (
                       <li key={i} className="text-gray-400 text-sm flex gap-2"><span className="text-green-500 flex-shrink-0">{i + 1}.</span>{s}</li>
                     ))}
                   </ul>
@@ -387,11 +383,11 @@ export default function CaseAnalysis() {
               ) : null}
 
               {/* Next steps */}
-              {analysisResult.next_steps?.length ? (
+              {asList(analysisResult.next_steps).length ? (
                 <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
                   <h3 className="font-medium text-white mb-3 text-sm">Next Steps</h3>
                   <ul className="space-y-1.5">
-                    {analysisResult.next_steps.map((s, i) => (
+                    {asList(analysisResult.next_steps).map((s, i) => (
                       <li key={i} className="text-gray-400 text-sm flex gap-2"><span className="text-yellow-500 flex-shrink-0">→</span>{s}</li>
                     ))}
                   </ul>

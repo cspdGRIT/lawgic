@@ -1,4 +1,4 @@
-"""Run this once to seed 30 lawyer profiles into the database."""
+"""Adds 30 INVENTED lawyer profiles for local development. Refuses to run anywhere else."""
 import asyncio
 import json
 import sys
@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from app.core.database import async_session, create_tables
 from app.models.lawyer import Lawyer
+from seed_admin import is_local
 
 LAWYERS = [
     # Delhi
@@ -562,6 +563,8 @@ LAWYERS = [
 
 
 async def seed():
+    if not is_local():
+        sys.exit("These lawyers are invented. Refusing to add them outside local development.")
     await create_tables()
 
     async with async_session() as session:

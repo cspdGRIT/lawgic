@@ -6,7 +6,7 @@ import razorpay
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from app.core.config import settings
 from app.core.database import get_db
@@ -199,12 +199,23 @@ async def verify_payment(
     if not payment or payment.user_id != current_user.id:
         raise HTTPException(status_code=404, detail="Order not found")
 
-    payment.razorpay_payment_id = req.razorpay_payment_id
-    payment.razorpay_signature = req.razorpay_signature
-    payment.status = "paid"
+    sub = await _get_or_create_subscription(current_user.id, db)
+
+    # One payment buys one period. The signature stays valid forever, so without this
+    # the same request could be sent again to renew for free.
+    first_use = await db.execute(
+        update(Payment)
+        .where(Payment.id == payment.id, Payment.status != "paid")
+        .values(
+            status="paid",
+            razorpay_payment_id=req.razorpay_payment_id,
+            razorpay_signature=req.razorpay_signature,
+        )
+    )
+    if not first_use.rowcount:
+        return {"success": True, "plan": sub.plan, "valid_until": sub.current_period_end}
 
     # Upgrade subscription
-    sub = await _get_or_create_subscription(current_user.id, db)
     sub.plan = payment.plan
     sub.status = "active"
     now = datetime.now(timezone.utc)

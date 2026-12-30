@@ -6,6 +6,7 @@ from app.agents.research_agent import legal_research_node
 from app.agents.translator_agent import translation_node
 from app.agents.lawyer_agent import lawyer_matching_node
 from app.services.claude import get_claude_response
+from app.services.llm import AI_UNAVAILABLE
 
 INTENT_SYSTEM = """You are an intent classifier for Lawgic, an Indian legal AI platform.
 Classify the user's query into exactly ONE of these intents:
@@ -51,7 +52,7 @@ async def general_response_node(state: AgentState, db=None) -> AgentState:
         response = await get_claude_response(messages, system=SYSTEM_PROMPT)
         return {**state, "final_response": response, "confidence_score": 0.8, "agent_logs": logs}
     except Exception as e:
-        return {**state, "final_response": f"Error: {str(e)}", "agent_logs": logs}
+        return {**state, "final_response": AI_UNAVAILABLE, "failed": True, "agent_logs": logs + [f"general_agent: Error - {e}"]}
 
 
 async def synthesize_node(state: AgentState, db=None) -> AgentState:

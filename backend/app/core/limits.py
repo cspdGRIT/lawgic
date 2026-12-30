@@ -167,6 +167,19 @@ async def try_consume_quota(feature: Feature, user_id: int, db: AsyncSession) ->
     return True
 
 
+async def release_quota(feature: Feature, user: User, db: AsyncSession) -> None:
+    """Gives back a unit already committed by check_and_increment when the AI call then
+    failed. Endpoints that charge and answer in one transaction just roll back instead."""
+    if user.user_type == "admin" or (await get_effective_limits(user.id, db)).get(feature) == -1:
+        return  # nothing was counted
+    col = getattr(MonthlyUsage, feature)
+    await db.execute(
+        update(MonthlyUsage)
+        .where(MonthlyUsage.user_id == user.id, MonthlyUsage.month == _current_month(), col > 0)
+        .values({feature: col - 1})
+    )
+
+
 async def check_and_increment(feature: Feature, user: User, db: AsyncSession) -> None:
     """Raising version — for endpoints with no credit fallback (kept for anything that
     should hard-stop at the plan limit rather than offer a pay-per-use alternative)."""

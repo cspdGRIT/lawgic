@@ -13,6 +13,7 @@ from app.models.lawyer import Lawyer
 from app.schemas.lawyer import LawyerResponse
 from app.agents.lawyer_agent import lawyer_matching_node
 from app.agents.state import AgentState
+from app.services.llm import AI_UNAVAILABLE
 
 router = APIRouter()
 
@@ -59,7 +60,7 @@ async def list_lawyers(
     db: AsyncSession = Depends(get_db),
     _: None = Depends(require_included("lawyer_matches")),
 ):
-    query = select(Lawyer).where(Lawyer.available == True)
+    query = select(Lawyer).where(Lawyer.available == True, Lawyer.verified == True)
 
     if city:
         query = query.where(Lawyer.city.ilike(f"%{city}%"))
@@ -88,7 +89,9 @@ async def get_lawyer(
     db: AsyncSession = Depends(get_db),
     _: None = Depends(require_included("lawyer_matches")),
 ):
-    result = await db.execute(select(Lawyer).where(Lawyer.id == lawyer_id))
+    result = await db.execute(
+        select(Lawyer).where(Lawyer.id == lawyer_id, Lawyer.available == True, Lawyer.verified == True)
+    )
     lawyer = result.scalar_one_or_none()
     if not lawyer:
         from fastapi import HTTPException
@@ -123,6 +126,10 @@ async def match_lawyers(
     }
 
     final_state = await lawyer_matching_node(initial_state, db=db)
+    if final_state.get("failed"):
+        raise HTTPException(status_code=503, detail=AI_UNAVAILABLE)  # raising also undoes the charge
+    if not final_state.get("lawyer_matches"):
+        await db.rollback()  # nothing found, so nothing to charge for
     return {
         "matches": final_state.get("lawyer_matches", []),
         "summary": final_state.get("final_response", ""),

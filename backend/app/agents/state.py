@@ -15,4 +15,5 @@ class AgentState(TypedDict):
     confidence_score: float
     agent_logs: List[str]
     language_target: Optional[str]
+    failed: NotRequired[bool]  # the AI call didn't work: show an error and don't charge for it
     blocked_intents: NotRequired[List[str]]  # set by chat.py for accounts whose access leaves features out

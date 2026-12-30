@@ -32,7 +32,7 @@ lawgic/
 │   │   ├── models/   # SQLAlchemy ORM models
 │   │   ├── schemas/  # Pydantic v2 schemas
 │   │   └── services/ # Claude AI service
-│   └── seed_data.py  # 30 lawyer profiles seeded
+│   └── seed_data.py  # 30 invented lawyer profiles, local development only
 └── frontend/         # React 18 + TypeScript + Tailwind
     └── src/
         ├── pages/    # Landing, Dashboard, Chat, Case Analysis, Documents...
@@ -82,7 +82,7 @@ pip install -r requirements.txt
 cp .env.example .env
 # Edit .env → set ANTHROPIC_API_KEY and SECRET_KEY
 
-# Seed database with 30 lawyer profiles
+# Local development only: add 30 invented lawyer profiles
 python seed_data.py
 
 # Start server (auto-reload)

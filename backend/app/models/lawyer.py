@@ -27,7 +27,7 @@ class Lawyer(Base):
     bio: Mapped[str] = mapped_column(Text, nullable=False)
     court_levels: Mapped[str] = mapped_column(Text, nullable=False)  # JSON list
     available: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
-    verified: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    verified: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     profile_image_url: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False

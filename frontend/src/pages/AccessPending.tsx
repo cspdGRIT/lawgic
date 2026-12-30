@@ -39,7 +39,7 @@ export default function AccessPending() {
     }
   }, [status?.access_status])
 
-  const { data: payment } = useQuery({
+  const { data: payment, isError: paymentUnavailable } = useQuery({
     queryKey: ['access-payment-info', pack],
     queryFn: () => accessAPI.paymentInfo(pack),
     retry: false,
@@ -143,6 +143,13 @@ export default function AccessPending() {
                 ))}
               </div>
 
+              {paymentUnavailable ? (
+                <div role="alert" className="bg-zinc-800 rounded-xl p-5 text-center text-gray-300 text-sm">
+                  Credit purchases aren't available right now. Please don't send any payment. Your free plan
+                  allowance resets at the start of next month.
+                </div>
+              ) : (
+              <>
               <div className="text-center">
                 <p className="text-gray-400 text-sm mb-4">
                   Scan to pay <span className="text-white font-semibold">₹{payment?.amount_rupees ?? '—'}</span> via
@@ -201,6 +208,8 @@ export default function AccessPending() {
               >
                 {submitMutation.isPending ? 'Submitting...' : "I've paid — submit for approval"}
               </button>
+              </>
+              )}
 
               <div className="flex items-center gap-3">
                 <div className="flex-1 h-px bg-zinc-800" />

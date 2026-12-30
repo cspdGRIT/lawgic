@@ -1,4 +1,5 @@
 import json
+import logging
 from datetime import date
 
 from fastapi import APIRouter, Depends
@@ -12,7 +13,9 @@ from app.core.limits import get_effective_limits
 from app.models.case import Case
 from app.models.user import User
 from app.schemas.issue import IssueRequest
+from app.services.llm import AI_UNAVAILABLE
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -63,8 +66,10 @@ async def analyze_issue(
             yield f"data: {json.dumps({'type': 'token', 'content': analysis.get('plain_summary', '')})}\n\n"
             yield f"data: {json.dumps({'type': 'done', 'analysis': analysis})}\n\n"
 
-        except Exception as e:
-            yield f"data: {json.dumps({'type': 'error', 'content': str(e)})}\n\n"
+        except Exception:
+            logger.exception("issue analysis failed")
+            await db.rollback()  # undoes the charge along with everything else
+            yield f"data: {json.dumps({'type': 'error', 'content': AI_UNAVAILABLE})}\n\n"
 
     return StreamingResponse(
         event_stream(),

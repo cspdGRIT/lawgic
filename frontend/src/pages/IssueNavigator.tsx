@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getAccessToken, getSSEUrl } from '../lib/api'
+import { readEvents } from '../lib/sse'
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition'
 
 interface LawyerMatch {
@@ -110,21 +111,11 @@ export default function IssueNavigator() {
         throw new Error(body?.detail?.message || body?.detail || 'Could not analyze your issue. Please try again.')
       }
 
-      const reader = response.body!.getReader()
-      const decoder = new TextDecoder()
-
-      while (true) {
-        const { done, value } = await reader.read()
-        if (done) break
-        const text = decoder.decode(value)
-        for (const line of text.split('\n')) {
-          if (!line.startsWith('data: ')) continue
-          const data = JSON.parse(line.slice(6))
-          if (data.type === 'token') setStreaming((s) => s + data.content)
-          if (data.type === 'error') setError(data.content)
-          if (data.type === 'done') setResult(data.analysis)
-        }
-      }
+      await readEvents(response, (data) => {
+        if (data.type === 'token') setStreaming((s) => s + data.content)
+        if (data.type === 'error') setError(data.content)
+        if (data.type === 'done') setResult(data.analysis)
+      })
     } catch (err: any) {
       setError(err.message || 'Something went wrong. Please try again.')
     } finally {
@@ -276,7 +267,7 @@ export default function IssueNavigator() {
                     onClick={() => navigate('/lawyers')}
                     className="text-xs bg-zinc-800 border border-zinc-700 text-white px-3 py-1.5 rounded-lg hover:bg-zinc-700 transition-colors"
                   >
-                    Connect →
+                    View lawyers →
                   </button>
                 </div>
               ))}

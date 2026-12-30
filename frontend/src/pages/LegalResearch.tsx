@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
-import { researchAPI } from '../lib/api'
+import { errorMessage, researchAPI } from '../lib/api'
 
 const CATEGORIES = [
   { id: 'statute', label: 'Statutes & Acts', icon: '📜' },
@@ -69,6 +69,9 @@ export default function LegalResearch() {
             {searchMutation.isPending ? 'Searching...' : 'Search'}
           </button>
         </div>
+        {searchMutation.isError && (
+          <p role="alert" className="text-red-300 text-sm mb-4">{errorMessage(searchMutation.error, 'Search failed. Please try again.')}</p>
+        )}
 
         <div className="flex flex-wrap gap-2">
           <span className="text-xs text-gray-600">Filter:</span>
