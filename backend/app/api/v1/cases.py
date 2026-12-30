@@ -7,7 +7,7 @@ from sqlalchemy import select
 
 from app.core.access import try_pay
 from app.core.database import get_db
-from app.core.limits import require_feature
+from app.core.limits import require_feature, require_included
 from app.core.security import get_current_user
 from app.models.user import User
 from app.models.case import Case
@@ -132,6 +132,7 @@ async def analyze_case(
     case_id: int,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
+    _included: None = Depends(require_included("ai_queries")),
 ):
     """Preview-then-pay: the AI always runs and the full result is stored either way —
     the win-probability + summary teaser is free forever; the rest streams back (and

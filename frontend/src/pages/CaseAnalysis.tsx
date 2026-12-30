@@ -106,6 +106,11 @@ export default function CaseAnalysis() {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       })
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}))
+        setAnalysisError(body?.detail?.message || 'Could not start the analysis. Please try again.')
+        return
+      }
       const reader = response.body!.getReader()
       const decoder = new TextDecoder()
 

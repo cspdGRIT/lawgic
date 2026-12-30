@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.credits import spend_credit
 from app.core.database import get_db
-from app.core.limits import Feature, try_consume_quota
+from app.core.limits import Feature, ensure_included, try_consume_quota
 from app.core.security import get_current_user
 from app.models.user import User
 
@@ -19,9 +19,13 @@ async def try_pay(user: User, feature: Feature, db: AsyncSession) -> bool:
     """Non-raising core of the dual access model — admin/legacy bypass, then
     subscription quota, then credits. Used both by the hard-gate dependency below and
     by preview-then-pay endpoints (cases.py, documents.py) that need a bool, not an
-    exception, since they still owe the caller a free teaser either way."""
+    exception, since they still owe the caller a free teaser either way.
+
+    The one thing it does raise is 403 for a feature an admin grant leaves out: that
+    isn't a payment problem, and credits must not buy around it."""
     if user.user_type == "admin":
         return True
+    await ensure_included(feature, user, db)
     if user.access_status == "approved":  # legacy blanket-approval bypass
         return True
     if await try_consume_quota(feature, user.id, db):

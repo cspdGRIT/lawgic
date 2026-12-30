@@ -1,4 +1,6 @@
 import axios from 'axios';
+import { Capacitor } from '@capacitor/core';
+import type { AccessOffer, Invite, ManagedUser } from '../types';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
 
@@ -41,6 +43,12 @@ api.interceptors.response.use(
     // for this same shape inline.
     if (error.response?.status === 402 && error.response?.data?.detail?.error === 'payment_required') {
       window.dispatchEvent(new Event('lawgic:access-pending'));
+      return Promise.reject(error);
+    }
+
+    // Pages render `detail` directly, so turn this structured refusal into its message.
+    if (error.response?.status === 403 && error.response?.data?.detail?.error === 'feature_not_included') {
+      error.response.data.detail = error.response.data.detail.message;
       return Promise.reject(error);
     }
 
@@ -93,6 +101,14 @@ api.interceptors.response.use(
   }
 );
 
+/** Readable text from any API failure, including FastAPI's 422 list of field errors. */
+export function errorMessage(err: unknown, fallback: string): string {
+  const detail = (err as any)?.response?.data?.detail;
+  if (typeof detail === 'string') return detail;
+  if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg.replace(/^Value error, /, '');
+  return detail?.message || fallback;
+}
+
 // ── API modules ────────────────────────────────────────────────────────────────
 
 export const authAPI = {
@@ -118,7 +134,31 @@ export const accessAPI = {
     api.get(`/api/v1/access/admin/requests?status=${status}`).then((r) => r.data),
   adminApprove: (id: number) => api.post(`/api/v1/access/admin/requests/${id}/approve`).then((r) => r.data),
   adminReject: (id: number) => api.post(`/api/v1/access/admin/requests/${id}/reject`).then((r) => r.data),
+  adminListUsers: (): Promise<ManagedUser[]> => api.get('/api/v1/access/admin/users').then((r) => r.data),
+  adminCreateUser: (
+    data: AccessOffer & { login: string; full_name: string; password: string | null }
+  ): Promise<ManagedUser & { password: string }> => api.post('/api/v1/access/admin/users', data).then((r) => r.data),
+  adminChangeAccess: (id: number, data: AccessOffer): Promise<ManagedUser> =>
+    api.put(`/api/v1/access/admin/users/${id}/access`, data).then((r) => r.data),
+  adminSetUserActive: (id: number, active: boolean): Promise<ManagedUser> =>
+    api.post(`/api/v1/access/admin/users/${id}/${active ? 'activate' : 'deactivate'}`).then((r) => r.data),
+  adminListInvites: (): Promise<Invite[]> => api.get('/api/v1/access/admin/invites').then((r) => r.data),
+  adminCreateInvite: (
+    data: AccessOffer & { note: string | null; max_uses: number; expires_in_days: number }
+  ): Promise<Invite & { token: string }> => api.post('/api/v1/access/admin/invites', data).then((r) => r.data),
+  adminRevokeInvite: (id: number): Promise<Invite> =>
+    api.post(`/api/v1/access/admin/invites/${id}/revoke`).then((r) => r.data),
 };
+
+export const inviteAPI = {
+  lookup: (token: string) => api.post('/api/v1/access/invites/lookup', { token }).then((r) => r.data),
+  accept: (data: { token: string; full_name: string; email: string; password: string }) =>
+    api.post('/api/v1/access/invites/accept', data).then((r) => r.data),
+};
+
+// In the mobile apps the page origin is a local shell address, useless in a shared link.
+export const inviteUrl = (token: string) =>
+  `${Capacitor.isNativePlatform() ? 'https://lawgic-dusky.vercel.app' : window.location.origin}/join#${token}`;
 
 export const casesAPI = {
   // Trailing slash matters — the backend router is mounted at "/" with

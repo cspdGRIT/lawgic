@@ -61,8 +61,23 @@ async def synthesize_node(state: AgentState, db=None) -> AgentState:
     return {**state, "agent_logs": logs}
 
 
+async def not_included_node(state: AgentState, db=None) -> AgentState:
+    """Chat can route to any specialist agent; this stops it being a way around a
+    feature the account doesn't have."""
+    what = "Document drafting" if state.get("intent") == "document_generation" else "Lawyer matching"
+    return {
+        **state,
+        "final_response": f"{what} isn't part of your current access. I can still answer general legal questions.",
+        "confidence_score": 1.0,
+    }
+
+
 def route_by_intent(state: AgentState) -> str:
-    return state.get("intent", "general")
+    intent = state.get("intent", "general")
+    if intent in state.get("blocked_intents", []):
+        # Without the research feature, a question about a law still gets a plain chat answer.
+        return "general" if intent == "legal_research" else "not_included"
+    return intent
 
 
 def build_graph():
@@ -75,6 +90,7 @@ def build_graph():
     graph.add_node("translation", translation_node)
     graph.add_node("lawyer_matching", lawyer_matching_node)
     graph.add_node("general", general_response_node)
+    graph.add_node("not_included", not_included_node)
     graph.add_node("synthesize", synthesize_node)
 
     graph.set_entry_point("classify_intent")
@@ -88,10 +104,11 @@ def build_graph():
             "translation": "translation",
             "lawyer_matching": "lawyer_matching",
             "general": "general",
+            "not_included": "not_included",
         },
     )
 
-    for node in ["case_analysis", "document_generation", "legal_research", "translation", "lawyer_matching", "general"]:
+    for node in ["case_analysis", "document_generation", "legal_research", "translation", "lawyer_matching", "general", "not_included"]:
         graph.add_edge(node, "synthesize")
 
     graph.add_edge("synthesize", END)

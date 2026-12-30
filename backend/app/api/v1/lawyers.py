@@ -7,7 +7,7 @@ from sqlalchemy import select, and_
 
 from app.core.access import require_client, require_quota_or_credit
 from app.core.database import get_db
-from app.core.security import get_current_user
+from app.core.limits import require_included
 from app.models.user import User
 from app.models.lawyer import Lawyer
 from app.schemas.lawyer import LawyerResponse
@@ -57,7 +57,7 @@ async def list_lawyers(
     skip: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=100),
     db: AsyncSession = Depends(get_db),
-    _: User = Depends(get_current_user),
+    _: None = Depends(require_included("lawyer_matches")),
 ):
     query = select(Lawyer).where(Lawyer.available == True)
 
@@ -86,7 +86,7 @@ async def list_lawyers(
 async def get_lawyer(
     lawyer_id: int,
     db: AsyncSession = Depends(get_db),
-    _: User = Depends(get_current_user),
+    _: None = Depends(require_included("lawyer_matches")),
 ):
     result = await db.execute(select(Lawyer).where(Lawyer.id == lawyer_id))
     lawyer = result.scalar_one_or_none()

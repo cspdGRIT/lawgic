@@ -15,11 +15,27 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.security import get_current_user
-from app.models.subscription import PLAN_LIMITS, Subscription
+from app.models.access_grant import AccessGrant
+from app.models.subscription import PLAN_FREE, PLAN_LIMITS, Subscription
 from app.models.usage import MonthlyUsage
 from app.models.user import User
 
 Feature = Literal["ai_queries", "cases", "documents", "research", "lawyer_matches"]
+
+FEATURE_LABELS: dict[str, str] = {
+    "ai_queries": "AI assistant and case analysis",
+    "cases": "Case management",
+    "documents": "Document drafting",
+    "research": "Legal research",
+    "lawyer_matches": "Lawyer matching",
+}
+
+
+def is_past(moment: datetime) -> bool:
+    # SQLite (local dev) returns naive datetimes even for timezone=True columns.
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment <= datetime.now(timezone.utc)
 
 
 def _current_month() -> str:
@@ -48,6 +64,62 @@ async def _get_plan(user_id: int, db: AsyncSession) -> str:
     return sub.plan
 
 
+async def get_active_grant(user_id: int, db: AsyncSession) -> AccessGrant | None:
+    # populate_existing: a long-lived chat socket must see an admin's change, not the
+    # copy its session loaded earlier.
+    result = await db.execute(
+        select(AccessGrant).where(AccessGrant.user_id == user_id).execution_options(populate_existing=True)
+    )
+    grant = result.scalar_one_or_none()
+    if grant is None or (grant.expires_at and is_past(grant.expires_at)):
+        return None
+    return grant
+
+
+async def get_effective_limits(user_id: int, db: AsyncSession) -> dict[str, int]:
+    """{feature: monthly limit} for this account, -1 = unlimited. A feature that is
+    absent is not included at all, and can't be bought with credits either.
+
+    An active admin grant stands in for the Free plan. A paid plan adds to it, taking
+    the better limit per feature, so buying one never takes anything away."""
+    plan = await _get_plan(user_id, db)
+    grant = await get_active_grant(user_id, db)
+    if grant is None:
+        return PLAN_LIMITS[plan]
+    limits = dict(grant.limits)
+    if plan != PLAN_FREE:
+        for feature, paid in PLAN_LIMITS[plan].items():
+            granted = limits.get(feature, 0)
+            limits[feature] = -1 if -1 in (paid, granted) else max(paid, granted)
+    return limits
+
+
+async def ensure_included(feature: Feature, user: User, db: AsyncSession) -> None:
+    """403 if an admin grant leaves this feature out. Consumes nothing."""
+    if user.user_type == "admin" or feature in await get_effective_limits(user.id, db):
+        return
+    raise HTTPException(
+        status_code=status.HTTP_403_FORBIDDEN,
+        detail={
+            "error": "feature_not_included",
+            "feature": feature,
+            "message": f"{FEATURE_LABELS[feature]} isn't part of your current access.",
+        },
+    )
+
+
+def require_included(feature: Feature):
+    """For endpoints that are free on every plan but still belong to a feature an admin
+    can leave out of a grant."""
+    async def _check(
+        current_user: User = Depends(get_current_user),
+        db: AsyncSession = Depends(get_db),
+    ) -> None:
+        await ensure_included(feature, current_user, db)
+
+    return _check
+
+
 async def _get_or_create_usage(user_id: int, month: str, db: AsyncSession) -> MonthlyUsage:
     result = await db.execute(
         select(MonthlyUsage).where(
@@ -68,8 +140,7 @@ async def try_consume_quota(feature: Feature, user_id: int, db: AsyncSession) ->
     """Non-raising version — consumes one unit of subscription quota and returns True,
     or returns False (without consuming anything) if the plan has none left. Used by
     require_quota_or_credit to fall through to credits instead of hard-failing."""
-    plan = await _get_plan(user_id, db)
-    limits = PLAN_LIMITS[plan]
+    limits = await get_effective_limits(user_id, db)
     limit = limits.get(feature, 0)
 
     if limit == -1:  # unlimited
@@ -96,16 +167,18 @@ async def try_consume_quota(feature: Feature, user_id: int, db: AsyncSession) ->
     return True
 
 
-async def check_and_increment(feature: Feature, user_id: int, db: AsyncSession) -> None:
+async def check_and_increment(feature: Feature, user: User, db: AsyncSession) -> None:
     """Raising version — for endpoints with no credit fallback (kept for anything that
     should hard-stop at the plan limit rather than offer a pay-per-use alternative)."""
-    plan = await _get_plan(user_id, db)
-    limits = PLAN_LIMITS[plan]
-    limit = limits.get(feature, 0)
-
+    if user.user_type == "admin":
+        return
+    await ensure_included(feature, user, db)
+    user_id = user.id
     if await try_consume_quota(feature, user_id, db):
         return
 
+    plan = await _get_plan(user_id, db)
+    limit = (await get_effective_limits(user_id, db)).get(feature, 0)
     month = _current_month()
     usage = await _get_or_create_usage(user_id, month, db)
     current = getattr(usage, feature)
@@ -118,7 +191,7 @@ async def check_and_increment(feature: Feature, user_id: int, db: AsyncSession) 
             "used": current,
             "plan": plan,
             "upgrade_url": "/pricing",
-            "message": f"You've reached your {plan.upper()} plan limit of {limit} {feature.replace('_', ' ')} this month. Upgrade to continue.",
+            "message": f"You've reached your limit of {limit} {feature.replace('_', ' ')} this month. Upgrade to continue.",
         },
     )
 
@@ -129,6 +202,6 @@ def require_feature(feature: Feature):
         current_user: User = Depends(get_current_user),
         db: AsyncSession = Depends(get_db),
     ) -> None:
-        await check_and_increment(feature, current_user.id, db)
+        await check_and_increment(feature, current_user, db)
 
     return _check

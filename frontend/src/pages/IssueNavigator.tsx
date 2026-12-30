@@ -105,7 +105,7 @@ export default function IssueNavigator() {
           return
         }
         if (response.status === 403) {
-          throw new Error(body?.detail || 'Issue triage is for clients seeking representation.')
+          throw new Error(body?.detail?.message || body?.detail || 'Issue triage is for clients seeking representation.')
         }
         throw new Error(body?.detail?.message || body?.detail || 'Could not analyze your issue. Please try again.')
       }

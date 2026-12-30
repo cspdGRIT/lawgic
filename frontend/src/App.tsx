@@ -6,6 +6,7 @@ import { authAPI } from './lib/api'
 import { initVersionCheck } from './lib/versionCheck'
 import QuickExit from './components/QuickExit'
 import AppLayout from './components/layout/AppLayout'
+import FeatureRoute from './components/FeatureRoute'
 import Landing from './pages/Landing'
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
@@ -17,6 +18,8 @@ import Register from './pages/auth/Register'
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const AccessPending = lazy(() => import('./pages/AccessPending'))
 const AdminRequests = lazy(() => import('./pages/AdminRequests'))
+const AdminAccess = lazy(() => import('./pages/AdminAccess'))
+const Join = lazy(() => import('./pages/Join'))
 const IssueNavigator = lazy(() => import('./pages/IssueNavigator'))
 const AiAssistant = lazy(() => import('./pages/AiAssistant'))
 const CaseAnalysis = lazy(() => import('./pages/CaseAnalysis'))
@@ -97,6 +100,8 @@ const ROUTE_TITLES: [string, string][] = [
   ['/education', 'Education'],
   ['/pricing', 'Plans & Billing'],
   ['/admin/requests', 'Access Requests'],
+  ['/admin/access', 'Users & Invite Links'],
+  ['/join', 'Join'],
   ['/access-pending', 'Access Pending'],
   ['/rights', 'Know Your Rights'],
   ['/privacy', 'Privacy Policy'],
@@ -151,6 +156,7 @@ export default function App() {
               <Route path="/" element={<Landing />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/join" element={<Join />} />
               {/* Public and unauthenticated on purpose — shared rights cards need to
                   open for anyone who clicks a link, not just logged-in users. */}
               <Route path="/rights" element={<RightsCards />} />
@@ -174,16 +180,17 @@ export default function App() {
                 }
               >
                 <Route path="dashboard" element={<Dashboard />} />
-                <Route path="issue-navigator" element={<IssueNavigator />} />
+                <Route path="issue-navigator" element={<FeatureRoute feature="ai_queries"><IssueNavigator /></FeatureRoute>} />
                 <Route path="legal-aid-check" element={<LegalAidCheck />} />
-                <Route path="assistant" element={<AiAssistant />} />
-                <Route path="cases" element={<CaseAnalysis />} />
-                <Route path="documents" element={<DocumentGenerator />} />
-                <Route path="lawyers" element={<LawyerMarketplace />} />
-                <Route path="research" element={<LegalResearch />} />
+                <Route path="assistant" element={<FeatureRoute feature="ai_queries"><AiAssistant /></FeatureRoute>} />
+                <Route path="cases" element={<FeatureRoute feature="cases"><CaseAnalysis /></FeatureRoute>} />
+                <Route path="documents" element={<FeatureRoute feature="documents"><DocumentGenerator /></FeatureRoute>} />
+                <Route path="lawyers" element={<FeatureRoute feature="lawyer_matches"><LawyerMarketplace /></FeatureRoute>} />
+                <Route path="research" element={<FeatureRoute feature="research"><LegalResearch /></FeatureRoute>} />
                 <Route path="education" element={<Education />} />
                 <Route path="pricing" element={<Pricing />} />
                 <Route path="admin/requests" element={<AdminRoute><AdminRequests /></AdminRoute>} />
+                <Route path="admin/access" element={<AdminRoute><AdminAccess /></AdminRoute>} />
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

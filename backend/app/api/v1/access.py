@@ -9,6 +9,7 @@ from app.core.access import require_admin
 from app.core.config import settings
 from app.core.credits import CREDIT_PACKS, grant_credits
 from app.core.database import get_db
+from app.core.limits import FEATURE_LABELS, get_active_grant, get_effective_limits
 from app.core.security import get_current_user
 from app.models.access_request import AccessRequest
 from app.models.user import User
@@ -45,10 +46,17 @@ async def get_access_status(
         .limit(1)
     )
     latest = result.scalar_one_or_none()
+    is_admin = current_user.user_type == "admin"
+    grant = None if is_admin else await get_active_grant(current_user.id, db)
+    included = FEATURE_LABELS if is_admin else await get_effective_limits(current_user.id, db)
     return AccessStatusResponse(
         access_status=current_user.access_status,
         credit_balance=current_user.credit_balance,
         latest_request=AccessRequestResponse.model_validate(latest) if latest else None,
+        included_features=list(included),
+        has_grant=grant is not None,
+        grant_plan=grant.plan if grant else None,
+        grant_expires_at=grant.expires_at if grant else None,
     )
 
 

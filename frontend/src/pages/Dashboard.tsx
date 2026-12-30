@@ -3,15 +3,17 @@ import { Link } from 'react-router-dom'
 import { useAuthStore } from '../store'
 import { casesAPI, documentsAPI, paymentsAPI } from '../lib/api'
 import { formatDate, caseStatusStyle } from '../lib/utils'
+import { useAccess } from '../lib/features'
+import type { Feature } from '../types'
 
 // roles omitted = shown to everyone — mirrors the same client-only split as the sidebar.
-const QUICK_ACTIONS = [
-  { label: 'Describe Your Issue', icon: '🧭', href: '/issue-navigator', desc: 'Get an action plan', roles: ['client'] },
-  { label: 'Analyze a Case', icon: '⚖️', href: '/cases', desc: 'Get AI-powered case strategy' },
-  { label: 'Draft Document', icon: '📄', href: '/documents', desc: '30+ Indian legal templates' },
-  { label: 'Ask AI Lawyer', icon: '🤖', href: '/assistant', desc: 'Chat with Lawgic AI' },
-  { label: 'Find Advocate', icon: '👨‍⚖️', href: '/lawyers', desc: 'AI-matched lawyers', roles: ['client'] },
-  { label: 'Legal Research', icon: '🔍', href: '/research', desc: 'Search statutes & cases' },
+const QUICK_ACTIONS: { label: string; icon: string; href: string; desc: string; roles?: string[]; feature?: Feature }[] = [
+  { label: 'Describe Your Issue', icon: '🧭', href: '/issue-navigator', feature: 'ai_queries', desc: 'Get an action plan', roles: ['client'] },
+  { label: 'Analyze a Case', icon: '⚖️', href: '/cases', feature: 'cases', desc: 'Get AI-powered case strategy' },
+  { label: 'Draft Document', icon: '📄', href: '/documents', feature: 'documents', desc: '30+ Indian legal templates' },
+  { label: 'Ask AI Lawyer', icon: '🤖', href: '/assistant', feature: 'ai_queries', desc: 'Chat with Lawgic AI' },
+  { label: 'Find Advocate', icon: '👨‍⚖️', href: '/lawyers', feature: 'lawyer_matches', desc: 'AI-matched lawyers', roles: ['client'] },
+  { label: 'Legal Research', icon: '🔍', href: '/research', feature: 'research', desc: 'Search statutes & cases' },
   { label: 'Free Legal Aid Check', icon: '🤝', href: '/legal-aid-check', desc: 'See if NALSA covers you free', roles: ['client'] },
   { label: 'Learn Law', icon: '📚', href: '/education', desc: '10 courses on Indian law' },
   { label: 'Know Your Rights', icon: '📖', href: '/rights', desc: 'Shareable rights guides' },
@@ -29,6 +31,7 @@ function StatCard({ value, label, icon }: { value: string | number; label: strin
 
 export default function Dashboard() {
   const user = useAuthStore((s) => s.user)
+  const { has } = useAccess()
 
   const { data: cases = [] } = useQuery({
     queryKey: ['cases'],
@@ -82,7 +85,7 @@ export default function Dashboard() {
       <div>
         <h2 className="text-sm font-medium text-gray-400 uppercase tracking-widest mb-4">Quick actions</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          {QUICK_ACTIONS.filter((a) => !a.roles || a.roles.includes(user?.user_type as string)).map((action) => (
+          {QUICK_ACTIONS.filter((a) => (!a.roles || user?.user_type === 'admin' || a.roles.includes(user?.user_type as string)) && has(a.feature)).map((action) => (
             <Link
               key={action.label}
               to={action.href}

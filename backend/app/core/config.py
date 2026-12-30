@@ -51,6 +51,9 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15          # short-lived access token
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
     ENVIRONMENT: str = "development"
+    # Admin account, created/updated by seed_admin.py on start. Empty password = skip.
+    ADMIN_LOGIN: str = "admin"
+    ADMIN_PASSWORD: str = ""
     REDIS_URL: str = ""                            # optional: redis://localhost:6379/0
     LLM_CACHE_TTL_SECONDS: int = 3600             # cache identical LLM responses for 1 hour
     # NoDecode: pydantic-settings otherwise tries to json.loads() any List-typed env

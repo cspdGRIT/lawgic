@@ -130,6 +130,11 @@ export default function DocumentGenerator() {
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ template_id: selectedTemplate.id, form_data: formData }),
       })
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}))
+        setGenError(body?.detail?.message || 'Could not generate the document. Please try again.')
+        return
+      }
 
       const reader = response.body!.getReader()
       const decoder = new TextDecoder()
