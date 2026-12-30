@@ -9,6 +9,7 @@ from typing import Optional
 
 from app.core.access import require_quota_or_credit
 from app.core.database import get_db
+from app.core.limits import require_included
 from app.core.security import get_current_user
 from app.models.user import User
 from app.models.document import Document
@@ -96,6 +97,7 @@ async def create_document(
     data: DocumentCreate,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
+    _included: None = Depends(require_included("documents")),
 ):
     # This path is for a user's own authored/pasted content, not the paid AI-generate
     # flow below — nothing to unlock, it's already theirs.
@@ -161,6 +163,7 @@ async def generate_document(
     request: GenerateDocumentRequest,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
+    _included: None = Depends(require_included("documents")),
 ):
     """Generation itself is free — see the module docstring in core/access.py for why:
     this is the 'let them feel the value first' half of preview-then-pay. Only a

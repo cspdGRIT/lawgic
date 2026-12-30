@@ -10,7 +10,7 @@ from app.core.config import settings
 from app.core.database import create_tables
 from app.core.limiter import limiter
 from app.core.scheduler import start_scheduler, stop_scheduler
-from app.api.v1 import access, auth, cases, documents, issues, lawyers, legal_aid, research, chat, education, payments
+from app.api.v1 import access, admin, auth, cases, documents, invites, issues, lawyers, legal_aid, research, chat, education, payments
 
 
 @asynccontextmanager
@@ -51,6 +51,8 @@ app.add_middleware(SlowAPIMiddleware)
 # issues.py, documents.py, lawyers.py, research.py), not at the router level anymore.
 app.include_router(auth.router, prefix="/api/v1/auth", tags=["Authentication"])
 app.include_router(access.router, prefix="/api/v1/access", tags=["Access Approval"])
+app.include_router(admin.router, prefix="/api/v1/access/admin", tags=["Admin"])
+app.include_router(invites.router, prefix="/api/v1/access/invites", tags=["Invite Links"])
 app.include_router(cases.router, prefix="/api/v1/cases", tags=["Cases"])
 app.include_router(issues.router, prefix="/api/v1/issues", tags=["Issue Navigator"])
 app.include_router(documents.router, prefix="/api/v1/documents", tags=["Documents"])

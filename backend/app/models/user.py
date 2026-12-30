@@ -4,6 +4,20 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.core.database import Base
 
 
+# Accounts are keyed by email. A plain username ("admin") is stored as an address on this
+# reserved domain, the same trick phone sign-ups use with @phone.lawgic.local. Email
+# validation rejects .local, so nobody can claim one through public registration.
+USERNAME_DOMAIN = "@users.lawgic.local"
+
+
+def login_to_email(login: str) -> str:
+    return login if "@" in login else f"{login.lower()}{USERNAME_DOMAIN}"
+
+
+def display_login(email: str) -> str:
+    return email.removesuffix(USERNAME_DOMAIN)
+
+
 class User(Base):
     __tablename__ = "users"
 

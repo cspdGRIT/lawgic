@@ -1,4 +1,4 @@
-from typing import TypedDict, Optional, List, Annotated
+from typing import NotRequired, TypedDict, Optional, List, Annotated
 from langgraph.graph.message import add_messages
 from langchain_core.messages import BaseMessage
 
@@ -15,3 +15,4 @@ class AgentState(TypedDict):
     confidence_score: float
     agent_logs: List[str]
     language_target: Optional[str]
+    blocked_intents: NotRequired[List[str]]  # set by chat.py for accounts whose access leaves features out

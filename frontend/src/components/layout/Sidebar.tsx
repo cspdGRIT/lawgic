@@ -15,9 +15,11 @@ import {
   ShieldCheck,
   HeartHandshake,
   BookOpenCheck,
+  UserPlus,
 } from 'lucide-react';
 import { useAppStore } from '../../store';
-import { paymentsAPI, authAPI, accessAPI } from '../../lib/api';
+import { paymentsAPI, authAPI } from '../../lib/api';
+import { useAccess } from '../../lib/features';
 import { cn } from '../../lib/utils';
 import type { Subscription } from '../../types';
 
@@ -30,19 +32,22 @@ interface SidebarProps {
 // lawyer or triage their own issue the way a client would.
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/issue-navigator', icon: Compass, label: 'Describe Your Issue', badge: 'New', roles: ['client'] },
+  { to: '/issue-navigator', feature: 'ai_queries', icon: Compass, label: 'Describe Your Issue', badge: 'New', roles: ['client'] },
   { to: '/legal-aid-check', icon: HeartHandshake, label: 'Free Legal Aid Check', roles: ['client'] },
-  { to: '/assistant', icon: Bot, label: 'AI Assistant', badge: 'AI' },
-  { to: '/cases', icon: Scale, label: 'Case Analysis' },
-  { to: '/documents', icon: FileText, label: 'Documents' },
-  { to: '/lawyers', icon: Users, label: 'Find Lawyers', roles: ['client'] },
-  { to: '/research', icon: Search, label: 'Legal Research' },
+  { to: '/assistant', feature: 'ai_queries', icon: Bot, label: 'AI Assistant', badge: 'AI' },
+  { to: '/cases', feature: 'cases', icon: Scale, label: 'Case Analysis' },
+  { to: '/documents', feature: 'documents', icon: FileText, label: 'Documents' },
+  { to: '/lawyers', feature: 'lawyer_matches', icon: Users, label: 'Find Lawyers', roles: ['client'] },
+  { to: '/research', feature: 'research', icon: Search, label: 'Legal Research' },
   { to: '/education', icon: GraduationCap, label: 'Education' },
   { to: '/rights', icon: BookOpenCheck, label: 'Know Your Rights' },
   { to: '/pricing', icon: CreditCard, label: 'Plans & Billing' },
 ];
 
-const adminNavItem = { to: '/admin/requests', icon: ShieldCheck, label: 'Access Requests' };
+const adminNavItems = [
+  { to: '/admin/requests', icon: ShieldCheck, label: 'Access Requests' },
+  { to: '/admin/access', icon: UserPlus, label: 'Users & Invite Links' },
+];
 
 const PLAN_BADGE_CLASS: Record<string, string> = {
   free:  'bg-gray-700 text-gray-300',
@@ -62,12 +67,12 @@ export default function Sidebar({ onClose }: SidebarProps) {
   });
   const currentPlan = sub?.plan ?? 'free';
 
-  const { data: access } = useQuery({
-    queryKey: ['access-status'],
-    queryFn: accessAPI.status,
-    enabled: !!user,
-    staleTime: 1000 * 30,
-  });
+  const { access, has } = useAccess();
+  // Admins and invited accounts aren't really "on" the subscription row's plan.
+  const badge =
+    user?.user_type === 'admin' ? 'admin'
+    : access?.has_grant && currentPlan === 'free' ? access.grant_plan ?? 'invited'
+    : currentPlan;
 
   const handleLogout = async () => {
     try { await authAPI.logout() } catch { /* ignore — cookie cleared server-side best-effort */ }
@@ -89,8 +94,8 @@ export default function Sidebar({ onClose }: SidebarProps) {
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
         {navItems
-          .filter((item: any) => !item.roles || item.roles.includes(user?.user_type))
-          .concat(user?.user_type === 'admin' ? [adminNavItem] : [])
+          .filter((item: any) => (!item.roles || user?.user_type === 'admin' || item.roles.includes(user?.user_type)) && has(item.feature))
+          .concat(user?.user_type === 'admin' ? adminNavItems : [])
           .map(({ to, icon: Icon, label, badge }: any) => (
           <NavLink
             key={to}
@@ -132,8 +137,8 @@ export default function Sidebar({ onClose }: SidebarProps) {
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-white truncate">{user?.full_name || 'User'}</p>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span className={cn('text-xs px-1.5 py-0.5 rounded font-semibold uppercase', PLAN_BADGE_CLASS[currentPlan])}>
-                {currentPlan}
+              <span className={cn('text-xs px-1.5 py-0.5 rounded font-semibold uppercase', PLAN_BADGE_CLASS[badge] ?? PLAN_BADGE_CLASS.free)}>
+                {badge}
               </span>
               {user?.user_type !== 'admin' && (
                 <button
@@ -144,7 +149,7 @@ export default function Sidebar({ onClose }: SidebarProps) {
                   💳 {access?.credit_balance ?? 0}
                 </button>
               )}
-              {currentPlan === 'free' && (
+              {badge === 'free' && (
                 <button
                   onClick={() => { navigate('/pricing'); onClose?.(); }}
                   className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-0.5"

@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.issue_navigator import navigate_issue
 from app.core.access import require_client, require_quota_or_credit
 from app.core.database import get_db
+from app.core.limits import get_effective_limits
 from app.models.case import Case
 from app.models.user import User
 from app.schemas.issue import IssueRequest
@@ -32,6 +33,13 @@ async def analyze_issue(
             yield f"data: {json.dumps({'type': 'start', 'content': 'Reading your description...'})}\n\n"
 
             analysis = await navigate_issue(body.message, body.city, db=db)
+
+            if current_user.user_type != "admin":
+                limits = await get_effective_limits(current_user.id, db)
+                if "lawyer_matches" not in limits:
+                    analysis["matched_lawyers"] = []
+                if "documents" not in limits:
+                    analysis["document_template_id"] = None
 
             deadline = analysis.get("deadline_date")
             case = Case(

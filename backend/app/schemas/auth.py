@@ -1,6 +1,8 @@
 from datetime import datetime
 from typing import Optional
-from pydantic import BaseModel, EmailStr, ConfigDict
+from pydantic import BaseModel, EmailStr, ConfigDict, field_validator, validate_email
+
+from app.models.user import login_to_email
 
 
 class RegisterRequest(BaseModel):
@@ -32,8 +34,14 @@ class RegisterRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    email: str  # an email address, or a plain username such as "admin"
     password: str
+
+    @field_validator("email")
+    @classmethod
+    def _resolve_login(cls, v: str) -> str:
+        v = v.strip()
+        return validate_email(v)[1] if "@" in v else login_to_email(v)
 
 
 class OTPRequestBody(BaseModel):

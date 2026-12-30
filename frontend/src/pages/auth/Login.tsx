@@ -255,9 +255,11 @@ export default function Login() {
                 )}
 
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1.5">Email address</label>
+                  <label className="block text-sm text-gray-400 mb-1.5">Email or username</label>
                   <input
-                    type="email"
+                    type="text"
+                    autoCapitalize="none"
+                    autoComplete="username"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     required

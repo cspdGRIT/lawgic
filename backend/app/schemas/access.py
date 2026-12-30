@@ -7,6 +7,10 @@ class AccessStatusResponse(BaseModel):
     access_status: str
     credit_balance: int
     latest_request: Optional["AccessRequestResponse"] = None
+    included_features: list[str]  # what the UI should offer; the API enforces the same set
+    has_grant: bool = False
+    grant_plan: Optional[str] = None
+    grant_expires_at: Optional[datetime] = None
 
 
 class PaymentInfoResponse(BaseModel):

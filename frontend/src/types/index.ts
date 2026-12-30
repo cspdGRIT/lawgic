@@ -7,6 +7,56 @@ export interface User {
   created_at: string;
 }
 
+export type Feature = 'ai_queries' | 'cases' | 'documents' | 'research' | 'lawyer_matches';
+
+/** Monthly limit per included feature; -1 = unlimited, missing = not included. */
+export type FeatureLimits = Partial<Record<Feature, number>>;
+
+export interface AccessStatus {
+  access_status: string;
+  credit_balance: number;
+  latest_request: any;
+  included_features: Feature[];
+  has_grant: boolean;
+  grant_plan: string | null;
+  grant_expires_at: string | null;
+}
+
+export interface AccessOffer {
+  plan: 'free' | 'pro' | 'firm' | null;
+  features: FeatureLimits | null;
+  user_type: 'client' | 'lawyer';
+  access_days: number | null;
+}
+
+export interface InviteOffer {
+  user_type: string;
+  plan: string | null;
+  limits: FeatureLimits;
+  access_days: number | null;
+  expires_at: string;
+}
+
+export interface Invite extends InviteOffer {
+  id: number;
+  note: string | null;
+  max_uses: number;
+  use_count: number;
+  status: 'active' | 'used_up' | 'expired' | 'revoked';
+}
+
+export interface ManagedUser {
+  id: number;
+  login: string;
+  full_name: string;
+  user_type: 'client' | 'lawyer';
+  is_active: boolean;
+  plan: string | null;
+  limits: FeatureLimits;
+  access_expires_at: string | null;
+  invite_link_id: number | null;
+}
+
 export interface Case {
   id: number;
   title: string;

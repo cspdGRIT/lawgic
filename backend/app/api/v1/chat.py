@@ -6,7 +6,7 @@ from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
-from app.core.limits import check_and_increment, require_feature
+from app.core.limits import check_and_increment, get_effective_limits, require_feature
 from app.core.security import get_current_user, get_current_user_from_token
 from app.models.user import User
 from app.models.message import Message
@@ -14,6 +14,20 @@ from app.agents.graph import app_graph
 from app.agents.state import AgentState
 
 router = APIRouter()
+
+
+INTENT_FEATURES = {
+    "document_generation": "documents",
+    "legal_research": "research",
+    "lawyer_matching": "lawyer_matches",
+}
+
+
+async def _blocked_intents(user: User, db: AsyncSession) -> list[str]:
+    if user.user_type == "admin":
+        return []
+    limits = await get_effective_limits(user.id, db)
+    return [intent for intent, feature in INTENT_FEATURES.items() if feature not in limits]
 
 
 class ChatRequest(BaseModel):
@@ -40,12 +54,24 @@ async def websocket_chat(
     try:
         while True:
             data = await websocket.receive_text()
+            # Re-read per message: an admin may have deactivated the account since connecting.
+            await db.refresh(user)
+            if not user.is_active:
+                await websocket.close(code=4001)
+                return
             # Check plan limit before each message
             try:
-                await check_and_increment("ai_queries", user.id, db)
+                await check_and_increment("ai_queries", user, db)
+                blocked_intents = await _blocked_intents(user, db)
             except Exception as e:
-                await websocket.send_text(json.dumps({"type": "error", "content": str(e.detail if hasattr(e, 'detail') else e)}))
+                detail = getattr(e, "detail", e)
+                message = detail.get("message") if isinstance(detail, dict) else str(detail)
+                await websocket.send_text(json.dumps({"type": "error", "content": message}))
                 continue
+            finally:
+                # get_db only commits when the socket closes; without this the usage row
+                # stays locked and this user's other requests wait on the open chat.
+                await db.commit()
             try:
                 payload = json.loads(data)
                 user_message = payload.get("message", "")
@@ -63,7 +89,7 @@ async def websocket_chat(
                 content=user_message,
             )
             db.add(msg)
-            await db.flush()
+            await db.commit()
 
             # Send typing indicator
             await websocket.send_text(json.dumps({"type": "typing", "content": ""}))
@@ -81,6 +107,7 @@ async def websocket_chat(
                 "confidence_score": 0.0,
                 "agent_logs": [],
                 "language_target": "",
+                "blocked_intents": blocked_intents,
             }
 
             try:
@@ -125,7 +152,7 @@ async def websocket_chat(
                     confidence_score=confidence,
                 )
                 db.add(assistant_msg)
-                await db.flush()
+                await db.commit()
 
             except Exception as e:
                 await websocket.send_text(json.dumps({"type": "error", "content": str(e)}))
@@ -156,6 +183,7 @@ async def chat_message(
         "confidence_score": 0.0,
         "agent_logs": [],
         "language_target": "",
+        "blocked_intents": await _blocked_intents(current_user, db),
     }
 
     final_state = await app_graph.ainvoke(initial_state)

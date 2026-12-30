@@ -37,9 +37,9 @@ async def _send_due_reminders() -> None:
         rows = result.all()
 
         for case, user in rows:
-            # OTP-created accounts get a placeholder @phone.lawgic.local address —
+            # OTP and username accounts get a placeholder @*.lawgic.local address —
             # nothing to send to until they add a real email.
-            if not user.email or user.email.endswith("@phone.lawgic.local"):
+            if not user.email or user.email.endswith(".lawgic.local"):
                 continue
 
             days_left = (case.deadline_date - today).days
