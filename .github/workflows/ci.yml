@@ -1,0 +1,79 @@
+name: CI
+
+# Checks for everything that ships from main. Deploys themselves are done by the
+# hosts' own GitHub integrations, so no deploy tokens live in this repo:
+#   - Vercel builds frontend/ on push; a failed build never replaces the live site.
+#   - Render deploys backend/ once these checks pass, when the service's Auto-Deploy
+#     setting is "After CI Checks Pass" (autoDeployTrigger in render.yaml).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  backend:
+    name: Backend image, migrations and health
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lawgic
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: lawgic
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lawgic"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image Render builds
+        run: docker build -t lawgic-api:ci backend
+      - name: Start it (runs the migrations first)
+        run: |
+          docker run -d --name api --network host \
+            -e ENVIRONMENT=production \
+            -e SECRET_KEY=ci-only-secret-key-at-least-32-characters \
+            -e DATABASE_URL=postgresql+asyncpg://lawgic:ci@localhost:5432/lawgic \
+            -e CORS_ORIGINS=https://example.com \
+            lawgic-api:ci
+      - name: Wait for /health
+        run: |
+          for _ in $(seq 30); do
+            if curl -fsS --max-time 3 http://localhost:8000/health; then exit 0; fi
+            sleep 2
+          done
+          echo "::error::Backend did not become healthy"
+          exit 1
+      - name: Show backend logs
+        if: always()
+        run: docker logs api
