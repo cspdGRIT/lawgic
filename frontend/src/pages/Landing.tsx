@@ -14,8 +14,8 @@ const FEATURES = [
   },
   {
     icon: '📄',
-    title: '30+ Legal Templates',
-    desc: 'From Vakalatnama to PIL, generate court-ready documents for any Indian court, fully customized to your case.',
+    title: '29 Legal Templates',
+    desc: 'From Vakalatnama to PIL, draft documents from your own details, ready for you or your advocate to review before filing.',
   },
   {
     icon: '🤖',
@@ -25,7 +25,7 @@ const FEATURES = [
   {
     icon: '⚡',
     title: 'Legal Research Engine',
-    desc: 'Search IPC, CrPC, CPC, Consumer Protection Act, RERA, RTI and 100+ Indian statutes with AI-powered summaries.',
+    desc: 'Search IPC, CrPC, CPC, Consumer Protection Act, RERA, RTI and other Indian laws with AI-powered summaries.',
   },
   {
     icon: '👨‍⚖️',
@@ -49,11 +49,12 @@ const FEATURES = [
   },
 ]
 
+// Only things anyone can count in the app: no usage or accuracy figures without data behind them.
 const STATS = [
-  { value: '50,000+', label: 'Cases Analyzed' },
-  { value: '30+', label: 'Document Templates' },
+  { value: '29', label: 'Document Templates' },
   { value: '22', label: 'Indian Languages' },
-  { value: '98%', label: 'Accuracy Rate' },
+  { value: '8', label: 'Free Rights Guides' },
+  { value: '10', label: 'Courses on Indian Law' },
 ]
 
 const HOW_IT_WORKS = [
@@ -79,7 +80,7 @@ const PRICING = [
     price: '₹499',
     period: 'per month',
     features: ['500 AI queries/month', '50 cases', '100 document drafts', '100 legal research searches', 'Priority support', 'Indian Kanoon case search'],
-    cta: 'Start free trial',
+    cta: 'Choose Pro',
     highlight: true,
   },
   {
@@ -267,7 +268,7 @@ export default function Landing() {
       <section className="py-20 px-6 border-t border-zinc-900 text-center">
         <div className="max-w-2xl mx-auto">
           <h2 className="font-serif text-4xl font-bold mb-4">Ready to take legal action?</h2>
-          <p className="text-gray-500 mb-8">Join thousands of Indians who use Lawgic to understand and protect their legal rights.</p>
+          <p className="text-gray-500 mb-8">Understand your rights, see your options and prepare your next step.</p>
           <Link to="/register" className="inline-block bg-white text-black font-semibold px-10 py-4 rounded-xl hover:bg-gray-100 transition-colors">
             Get started for free
           </Link>
