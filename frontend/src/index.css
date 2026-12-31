@@ -4,7 +4,12 @@
 
 @layer base {
   * { box-sizing: border-box; }
+  /* Height of the banner across the top; 0 when there isn't one */
+  :root { --banner-h: 0px; }
+  :root.has-banner { --banner-h: 48px; }
+  @media (max-width: 640px) { :root.has-banner { --banner-h: 42px; } }
   body {
+    padding-top: var(--banner-h);
     font-family: 'Inter', sans-serif;
     background-color: #000000;
     color: #0a0a0a;

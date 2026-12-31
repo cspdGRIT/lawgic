@@ -3,6 +3,9 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      // Full-height pages leave room for the banner
+      height: { screen: 'calc(100vh - var(--banner-h))' },
+      minHeight: { screen: 'calc(100vh - var(--banner-h))' },
       fontFamily: {
         serif: ['Playfair Display', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],

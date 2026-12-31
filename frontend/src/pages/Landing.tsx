@@ -98,7 +98,7 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-black text-white">
       {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-zinc-900 bg-black/80 backdrop-blur-sm">
+      <nav className="fixed top-[var(--banner-h)] left-0 right-0 z-50 border-b border-zinc-900 bg-black/80 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="font-serif text-2xl font-bold">Lawgic</span>
