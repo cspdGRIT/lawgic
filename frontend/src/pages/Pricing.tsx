@@ -132,7 +132,7 @@ export default function Pricing() {
     <div className="max-w-5xl mx-auto px-4 py-10">
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-6 right-6 z-50 px-5 py-3 rounded-lg shadow-lg text-white text-sm font-medium ${toast.ok ? 'bg-green-600' : 'bg-red-600'}`}>
+        <div className={`fixed top-[calc(var(--banner-h)+1.5rem)] right-6 z-50 px-5 py-3 rounded-lg shadow-lg text-white text-sm font-medium ${toast.ok ? 'bg-green-600' : 'bg-red-600'}`}>
           {toast.msg}
         </div>
       )}

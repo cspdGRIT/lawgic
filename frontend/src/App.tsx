@@ -4,6 +4,7 @@ import { useEffect, useState, lazy, Suspense } from 'react'
 import { useAuthStore } from './store'
 import { authAPI } from './lib/api'
 import { initVersionCheck } from './lib/versionCheck'
+import NewYearBanner from './components/NewYearBanner'
 import QuickExit from './components/QuickExit'
 import AppLayout from './components/layout/AppLayout'
 import FeatureRoute from './components/FeatureRoute'
@@ -148,6 +149,7 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <RouteTitle />
+        <NewYearBanner />
         <QuickExit />
         {updateAvailable && <UpdateBanner />}
         <AuthInit>

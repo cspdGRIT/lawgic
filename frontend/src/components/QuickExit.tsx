@@ -35,7 +35,7 @@ export default function QuickExit() {
     <button
       onClick={exitNow}
       title="Leave this site immediately (or press Escape 3 times)"
-      className="fixed top-3 right-3 z-[60] bg-zinc-800/90 hover:bg-red-900 text-gray-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full backdrop-blur transition-colors border border-zinc-700"
+      className="fixed top-[calc(var(--banner-h)+0.75rem)] right-3 z-[60] bg-zinc-800/90 hover:bg-red-900 text-gray-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full backdrop-blur transition-colors border border-zinc-700"
     >
       Quick Exit
     </button>
