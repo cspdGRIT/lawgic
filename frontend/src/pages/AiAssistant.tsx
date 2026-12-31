@@ -35,6 +35,7 @@ export default function AiAssistant() {
   const [connected, setConnected] = useState(false)
   // Kept for this browser tab only, and per account, so a reload keeps the conversation
   // but nothing is left behind on a shared computer once the tab is closed.
+  const isExplorer = useAuthStore((s) => s.user?.user_type === 'explorer')
   const storageKey = `lawgic-chat-${useAuthStore((s) => s.user?.id)}`
   const [sessionId, setSessionId] = useState(() => sessionStorage.getItem(storageKey) || generateSessionId())
 
@@ -164,6 +165,10 @@ export default function AiAssistant() {
   function sendMessage() {
     const text = input.trim()
     if (!text || !connected) return
+    if (isExplorer) {
+      window.dispatchEvent(new Event('lawgic:access-pending'))
+      return
+    }
 
     setMessages((prev) => [...prev, { id: Date.now().toString(), role: 'user', content: text }])
     wsRef.current?.send(JSON.stringify({ message: text }))

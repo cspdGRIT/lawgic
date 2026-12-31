@@ -94,8 +94,29 @@ async def get_effective_limits(user_id: int, db: AsyncSession) -> dict[str, int]
     return limits
 
 
+def payment_required(feature: Feature, user: User) -> HTTPException:
+    if user.user_type == "explorer":
+        message = f"{FEATURE_LABELS[feature]} needs paid access. Buy credits or send a request to unlock it."
+    else:
+        message = ("You're out of plan quota and credits for this. Subscribe for unlimited-ish access, "
+                   "or buy a credit pack to keep going.")
+    return HTTPException(
+        status_code=status.HTTP_402_PAYMENT_REQUIRED,
+        detail={
+            "error": "payment_required",
+            "feature": feature,
+            "credit_balance": user.credit_balance,
+            "message": message,
+            "options": ["subscribe", "buy_credits"],
+        },
+    )
+
+
 async def ensure_included(feature: Feature, user: User, db: AsyncSession) -> None:
-    """403 if an admin grant leaves this feature out. Consumes nothing."""
+    """402 for an explorer, 403 if an admin grant leaves this feature out. Consumes nothing.
+    Every paid or data endpoint passes through here, which is what keeps explorers out."""
+    if user.user_type == "explorer":
+        raise payment_required(feature, user)
     if user.user_type == "admin" or feature in await get_effective_limits(user.id, db):
         return
     raise HTTPException(

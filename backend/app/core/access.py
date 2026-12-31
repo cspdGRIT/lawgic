@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.credits import spend_credit
 from app.core.database import get_db
-from app.core.limits import Feature, ensure_included, try_consume_quota
+from app.core.limits import Feature, ensure_included, payment_required, try_consume_quota
 from app.core.security import get_current_user
 from app.models.user import User
 
@@ -31,20 +31,6 @@ async def try_pay(user: User, feature: Feature, db: AsyncSession) -> bool:
     if await try_consume_quota(feature, user.id, db):
         return True
     return await spend_credit(user, feature, db)
-
-
-def payment_required(feature: Feature, user: User) -> HTTPException:
-    return HTTPException(
-        status_code=status.HTTP_402_PAYMENT_REQUIRED,
-        detail={
-            "error": "payment_required",
-            "feature": feature,
-            "credit_balance": user.credit_balance,
-            "message": "You're out of plan quota and credits for this. Subscribe for unlimited-ish access, "
-                       "or buy a credit pack to keep going.",
-            "options": ["subscribe", "buy_credits"],
-        },
-    )
 
 
 def require_quota_or_credit(feature: Feature):

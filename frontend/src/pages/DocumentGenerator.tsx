@@ -132,6 +132,7 @@ export default function DocumentGenerator() {
         body: JSON.stringify({ template_id: selectedTemplate.id, form_data: formData }),
       })
       if (!response.ok) {
+        if (response.status === 402) window.dispatchEvent(new Event('lawgic:access-pending'))
         const body = await response.json().catch(() => ({}))
         setGenError(body?.detail?.message || 'Could not generate the document. Please try again.')
         return

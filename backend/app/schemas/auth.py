@@ -33,6 +33,11 @@ class RegisterRequest(BaseModel):
             raise ValueError("user_type must be one of: client, lawyer")
 
 
+class ExploreRequest(BaseModel):
+    email: EmailStr
+    phone: str
+
+
 class LoginRequest(BaseModel):
     email: str  # an email address, or a plain username such as "admin"
     password: str
@@ -59,6 +64,8 @@ class UserResponse(BaseModel):
     email: str
     full_name: str
     phone: Optional[str] = None
+    contact_email: Optional[str] = None
+    has_login: bool = True
     user_type: str
     is_active: bool
     access_status: str

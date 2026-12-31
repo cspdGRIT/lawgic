@@ -5,7 +5,8 @@ from app.core.database import Base
 
 
 class AccessRequest(Base):
-    """A user's self-reported UPI payment, awaiting admin review. There's no payment
+    """Something for an admin to review: a request for access (kind "access", nothing paid,
+    the admin decides what to offer) or a self-reported UPI payment. There's no payment
     gateway webhook here — the user pays out-of-band and reports it; an admin checks
     their own UPI app for the credit and approves/rejects manually."""
 
@@ -13,6 +14,8 @@ class AccessRequest(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False, default="payment")  # payment | access
+    interest: Mapped[str | None] = mapped_column(String(30), nullable=True)  # what they asked about, e.g. "plan:pro"
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="pending")  # pending | approved | rejected
     amount_rupees: Mapped[int] = mapped_column(Integer, nullable=False, default=72)
     # credits granted on approval — a purchased pack, per CREDIT_PACKS in services/upi.py

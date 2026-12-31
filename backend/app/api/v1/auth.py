@@ -24,8 +24,9 @@ from app.core.security import (
     verify_password,
 )
 from app.models.otp import PhoneOTP
-from app.models.user import User
+from app.models.user import EXPLORER_DOMAIN, User
 from app.schemas.auth import (
+    ExploreRequest,
     LoginRequest,
     OTPRequestBody,
     OTPVerifyBody,
@@ -91,6 +92,37 @@ async def register(request: Request, body: RegisterRequest, response: Response, 
     await db.refresh(user)
     await grant_trial_credits(user, db)
     return await _auth_response(user, response, db)
+
+
+# ── Explore ───────────────────────────────────────────────────────────────────
+
+@router.post("/explore", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
+@limiter.limit("20/hour")
+async def explore(request: Request, body: ExploreRequest, response: Response, db: AsyncSession = Depends(get_db)):
+    """Look around with just an email and phone. Always a new account: these details aren't
+    proof of identity, so they must never open one that already exists."""
+    digits = re.sub(r"\D", "", body.phone)
+    if not 10 <= len(digits) <= 15:
+        raise HTTPException(status_code=422, detail="Enter a valid mobile number")
+    taken = await db.execute(select(User.id).where(User.email == body.email))
+    if taken.first():
+        raise HTTPException(status_code=409, detail="This email already has a login. Please sign in instead.")
+
+    user = User(
+        email=f"{secrets.token_hex(12)}{EXPLORER_DOMAIN}",
+        password_hash=hash_password(secrets.token_urlsafe(32)),
+        full_name="Explorer",
+        contact_email=body.email,
+        contact_phone=_normalize_phone(body.phone),
+        user_type="explorer",
+    )
+    db.add(user)
+    await db.flush()
+    await db.refresh(user)
+    session = await _auth_response(user, response, db)
+    # get_db commits only after the response is sent; the browser uses this token at once.
+    await db.commit()
+    return session
 
 
 # ── Login ─────────────────────────────────────────────────────────────────────

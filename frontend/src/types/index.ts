@@ -2,7 +2,11 @@ export interface User {
   id: number;
   email: string;
   full_name: string;
-  user_type: 'client' | 'lawyer' | 'admin';
+  /** explorer = looking around with just an email and phone; every feature asks for payment */
+  user_type: 'client' | 'lawyer' | 'admin' | 'explorer';
+  contact_email: string | null;
+  /** false for an explorer who hasn't chosen a password yet */
+  has_login: boolean;
   access_status: 'pending' | 'approved' | 'rejected';
   created_at: string;
 }
@@ -13,6 +17,7 @@ export type Feature = 'ai_queries' | 'cases' | 'documents' | 'research' | 'lawye
 export type FeatureLimits = Partial<Record<Feature, number>>;
 
 export interface AccessStatus {
+  user_type: User['user_type'];
   access_status: string;
   credit_balance: number;
   latest_request: any;
@@ -20,6 +25,22 @@ export interface AccessStatus {
   has_grant: boolean;
   grant_plan: string | null;
   grant_expires_at: string | null;
+}
+
+export interface AccessRequest {
+  id: number;
+  kind: 'payment' | 'access';
+  status: 'pending' | 'approved' | 'rejected';
+  amount_rupees: number;
+  credits: number;
+  utr_reference: string | null;
+  note: string | null;
+  created_at: string;
+  user_email: string;
+  user_full_name: string;
+  user_phone: string | null;
+  user_type: User['user_type'];
+  interest_label: string | null;
 }
 
 export interface AccessOffer {

@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import Sidebar from './Sidebar';
 import Header from './Header';
+import NotificationBell from './NotificationBell';
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -43,6 +44,10 @@ export default function AppLayout() {
             {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
           <span className="font-serif font-bold text-white">LAWGIC</span>
+          {/* Clear of the fixed Quick Exit button */}
+          <div className="ml-auto mr-24">
+            <NotificationBell className="text-white hover:bg-zinc-800" />
+          </div>
         </div>
 
         {/* Desktop header */}

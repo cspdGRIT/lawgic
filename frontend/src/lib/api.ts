@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Capacitor } from '@capacitor/core';
-import type { AccessOffer, Invite, ManagedUser } from '../types';
+import type { AccessOffer, AccessRequest, Invite, ManagedUser } from '../types';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
 
@@ -120,6 +120,7 @@ export function errorMessage(err: unknown, fallback: string): string {
 
 export const authAPI = {
   register: (data: unknown) => api.post('/api/v1/auth/register', data).then((r) => r.data),
+  explore: (data: { email: string; phone: string }) => api.post('/api/v1/auth/explore', data).then((r) => r.data),
   login: (data: unknown) => api.post('/api/v1/auth/login', data).then((r) => r.data),
   me: () => api.get('/api/v1/auth/me').then((r) => r.data),
   googleAuth: (token: string) => api.post('/api/v1/auth/google', { token }).then((r) => r.data),
@@ -135,11 +136,16 @@ export const accessAPI = {
   status: () => api.get('/api/v1/access/status').then((r) => r.data),
   packs: () => api.get('/api/v1/access/packs').then((r) => r.data),
   paymentInfo: (pack = 'starter') => api.get(`/api/v1/access/payment-info?pack=${pack}`).then((r) => r.data),
-  submitRequest: (data: { pack?: string; utr_reference?: string; note?: string }) =>
+  submitRequest: (data: {
+    kind: 'payment' | 'access'; pack?: string; interest?: string; utr_reference?: string; note?: string;
+    full_name?: string; password?: string;
+  }) =>
     api.post('/api/v1/access/requests', data).then((r) => r.data),
-  adminListRequests: (status = 'pending') =>
+  adminListRequests: (status = 'pending'): Promise<AccessRequest[]> =>
     api.get(`/api/v1/access/admin/requests?status=${status}`).then((r) => r.data),
-  adminApprove: (id: number) => api.post(`/api/v1/access/admin/requests/${id}/approve`).then((r) => r.data),
+  /** An access request needs an offer; a payment just adds the credits that were bought. */
+  adminApprove: (id: number, offer?: AccessOffer) =>
+    api.post(`/api/v1/access/admin/requests/${id}/approve`, offer).then((r) => r.data),
   adminReject: (id: number) => api.post(`/api/v1/access/admin/requests/${id}/reject`).then((r) => r.data),
   adminListUsers: (): Promise<ManagedUser[]> => api.get('/api/v1/access/admin/users').then((r) => r.data),
   adminCreateUser: (

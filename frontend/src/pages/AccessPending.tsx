@@ -1,14 +1,20 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { accessAPI, authAPI } from '../lib/api'
+import { accessAPI, authAPI, errorMessage } from '../lib/api'
 import { useAuthStore } from '../store'
 
 export default function AccessPending() {
   const navigate = useNavigate()
   const qc = useQueryClient()
   const { user, setUser, logout } = useAuthStore()
-  const [pack, setPack] = useState('starter')
+  const [params, setParams] = useSearchParams()
+  const plan = ['pro', 'firm'].find((p) => p === params.get('plan')) // arrived from a plan on /pricing
+  const isExplorer = user?.user_type === 'explorer'
+  const needsLogin = !!user && !user.has_login
+  const [pack, setPack] = useState(isExplorer ? 'single' : 'starter')
+  const [name, setName] = useState('')
+  const [password, setPassword] = useState('')
   const [utr, setUtr] = useState('')
   const [note, setNote] = useState('')
   const [error, setError] = useState('')
@@ -34,10 +40,10 @@ export default function AccessPending() {
 
   // Keep the store's copy current — the credit balance shows in the sidebar/header too.
   useEffect(() => {
-    if (user && status && status.access_status !== user.access_status) {
-      setUser({ ...user, access_status: status.access_status })
+    if (user && status && (status.access_status !== user.access_status || status.user_type !== user.user_type)) {
+      setUser({ ...user, access_status: status.access_status, user_type: status.user_type })
     }
-  }, [status?.access_status])
+  }, [status?.access_status, status?.user_type])
 
   const { data: payment, isError: paymentUnavailable } = useQuery({
     queryKey: ['access-payment-info', pack],
@@ -46,12 +52,22 @@ export default function AccessPending() {
   })
 
   const submitMutation = useMutation({
-    mutationFn: () => accessAPI.submitRequest({ pack, utr_reference: utr || undefined, note: note || undefined }),
+    mutationFn: (kind: 'payment' | 'access') =>
+      accessAPI.submitRequest({
+        kind,
+        note: note || undefined,
+        ...(kind === 'payment'
+          ? { pack, utr_reference: utr || undefined }
+          : { interest: plan ? `plan:${plan}` : `pack:${pack}` }),
+        ...(needsLogin ? { full_name: name, password } : {}),
+      }),
     onSuccess: () => {
       setError('')
+      setPassword('')
+      if (needsLogin) refreshSession() // now has a name and a real sign-in
       qc.invalidateQueries({ queryKey: ['access-status'] })
     },
-    onError: (err: any) => setError(err.response?.data?.detail || 'Could not submit. Please try again.'),
+    onError: (err: any) => setError(errorMessage(err, 'Could not submit. Please try again.')),
   })
 
   async function refreshSession() {
@@ -68,13 +84,31 @@ export default function AccessPending() {
   const justApproved = justUnlocked
   const isRejected = latest?.status === 'rejected'
   const isPending = latest?.status === 'pending'
+  const isAccessRequest = latest?.kind === 'access'
   const credits = status?.credit_balance ?? 0
+  const loginMissing = needsLogin && (!name.trim() || password.length < 8)
+  const inputClass =
+    'w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white transition-colors'
+
+  const noteField = (
+    <label className="block">
+      <span className="block text-sm text-gray-400 mb-1.5">Note <span className="text-gray-600">(optional)</span></span>
+      <textarea
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        rows={2}
+        maxLength={1000}
+        className={`${inputClass} resize-none`}
+        placeholder="What do you need help with?"
+      />
+    </label>
+  )
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-lg">
         <div className="flex items-center justify-between mb-4">
-          <button onClick={() => navigate(-1)} className="text-sm text-gray-500 hover:text-white transition-colors">
+          <button onClick={() => navigate(isExplorer ? '/dashboard' : -1 as any)} className="text-sm text-gray-500 hover:text-white transition-colors">
             ← Back
           </button>
           <span className="text-xs text-gray-500">
@@ -86,8 +120,10 @@ export default function AccessPending() {
           <span className="font-serif text-2xl font-bold text-white">Lawgic</span>
           <p className="mt-3 text-gray-400 text-sm">
             {justApproved
-              ? `You're topped up, ${user?.full_name?.split(' ')[0] || 'there'} — go ahead and try that again.`
-              : "This one needs a credit — browsing the rest of Lawgic stays free, and you get 3 free credits on signup."}
+              ? `You're all set, ${user?.full_name?.split(' ')[0] || 'there'}.`
+              : isExplorer
+                ? 'Looking around is free. Using a feature costs one credit, from ₹49.'
+                : 'This one needs a credit — browsing the rest of Lawgic stays free.'}
           </p>
         </div>
 
@@ -95,8 +131,12 @@ export default function AccessPending() {
           {justApproved ? (
             <div className="text-center space-y-4">
               <div className="text-4xl">✅</div>
-              <h2 className="font-serif text-lg font-bold text-white">Credits added</h2>
-              <p className="text-gray-500 text-sm">{latest?.credits} credits landed in your account — head back and pick up where you left off.</p>
+              <h2 className="font-serif text-lg font-bold text-white">{isAccessRequest ? 'Access approved' : 'Credits added'}</h2>
+              <p className="text-gray-500 text-sm">
+                {isAccessRequest
+                  ? 'You can use your new features now.'
+                  : `${latest?.credits} credit${latest?.credits === 1 ? '' : 's'} landed in your account — head back and pick up where you left off.`}
+              </p>
               <button
                 onClick={() => navigate('/dashboard')}
                 className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors"
@@ -109,8 +149,10 @@ export default function AccessPending() {
               <div className="text-4xl">⏳</div>
               <h2 className="font-serif text-lg font-bold text-white">Submitted — awaiting review</h2>
               <p className="text-gray-500 text-sm">
-                {latest?.credits} credits for ₹{latest?.amount_rupees}, under review. This page checks automatically
-                and unlocks the moment it's approved.
+                {isAccessRequest
+                  ? "We've told our team you'd like access, and they'll contact you by phone or email."
+                  : `${latest?.credits} credit${latest?.credits === 1 ? '' : 's'} for ₹${latest?.amount_rupees}, under review.`}{' '}
+                This page unlocks as soon as it's approved. You can also close it and sign in again later.
               </p>
               {latest?.utr_reference && (
                 <p className="text-gray-600 text-xs">Reference you submitted: {latest.utr_reference}</p>
@@ -120,11 +162,19 @@ export default function AccessPending() {
             <>
               {isRejected && (
                 <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">
-                  Your last request wasn't approved. Double-check the payment went through and submit again below.
+                  {isAccessRequest
+                    ? "Your last request wasn't approved. You can send another below."
+                    : "Your last request wasn't approved. Double-check the payment went through and submit again below."}
                 </div>
               )}
 
-              {/* Pack picker */}
+              {plan ? (
+                <div className="bg-zinc-800 rounded-xl p-4 flex items-center justify-between gap-3 text-sm">
+                  <span className="text-white font-semibold capitalize">{plan} plan</span>
+                  <button onClick={() => setParams({})} className="text-gray-400 hover:text-white">Buy credits instead</button>
+                </div>
+              ) : (
+              /* Pack picker */
               <div className="grid grid-cols-3 gap-2">
                 {packs && Object.entries(packs).map(([key, p]: [string, any]) => (
                   <button
@@ -142,12 +192,31 @@ export default function AccessPending() {
                   </button>
                 ))}
               </div>
+              )}
 
-              {paymentUnavailable ? (
-                <div role="alert" className="bg-zinc-800 rounded-xl p-5 text-center text-gray-300 text-sm">
-                  Credit purchases aren't available right now. Please don't send any payment. Your free plan
-                  allowance resets at the start of next month.
+              {needsLogin && (
+                <div className="space-y-4">
+                  <p className="text-sm text-gray-300">
+                    Choose how you'll sign back in. Your login will be <span className="text-white">{user?.contact_email}</span>.
+                  </p>
+                  <label className="block">
+                    <span className="block text-sm text-gray-400 mb-1.5">Your name</span>
+                    <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputClass} />
+                  </label>
+                  <label className="block">
+                    <span className="block text-sm text-gray-400 mb-1.5">Password (at least 8 characters)</span>
+                    <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" className={inputClass} />
+                  </label>
                 </div>
+              )}
+
+              {paymentUnavailable || plan ? (
+                <>
+                  <p className="bg-zinc-800 rounded-xl p-4 text-gray-300 text-sm">
+                    Send a request and we'll contact you about payment and access. Please don't pay anything yet.
+                  </p>
+                  {noteField}
+                </>
               ) : (
               <>
               <div className="text-center">
@@ -186,30 +255,32 @@ export default function AccessPending() {
                   className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white transition-colors"
                 />
               </div>
-              <div>
-                <label className="block text-sm text-gray-400 mb-1.5">Note <span className="text-gray-600">(optional)</span></label>
-                <textarea
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  rows={2}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white transition-colors resize-none"
-                  placeholder="Anything that helps us match your payment"
-                />
-              </div>
-
-              {error && (
-                <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">{error}</div>
-              )}
+              {noteField}
 
               <button
-                onClick={() => submitMutation.mutate()}
-                disabled={submitMutation.isPending}
+                onClick={() => submitMutation.mutate('payment')}
+                disabled={submitMutation.isPending || loginMissing || !payment}
                 className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50"
               >
                 {submitMutation.isPending ? 'Submitting...' : "I've paid — submit for approval"}
               </button>
               </>
               )}
+
+              {error && (
+                <div role="alert" className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">{error}</div>
+              )}
+              <button
+                onClick={() => submitMutation.mutate('access')}
+                disabled={submitMutation.isPending || loginMissing}
+                className={`w-full font-semibold py-3 rounded-lg text-sm transition-colors disabled:opacity-50 ${
+                  paymentUnavailable || plan
+                    ? 'bg-white text-black hover:bg-gray-100'
+                    : 'bg-zinc-800 border border-zinc-700 text-white hover:bg-zinc-700'
+                }`}
+              >
+                {paymentUnavailable || plan ? 'Request access' : "Haven't paid? Request access"}
+              </button>
 
               <div className="flex items-center gap-3">
                 <div className="flex-1 h-px bg-zinc-800" />
@@ -220,7 +291,7 @@ export default function AccessPending() {
                 onClick={() => navigate('/pricing')}
                 className="w-full bg-zinc-800 border border-zinc-700 text-white font-semibold py-3 rounded-lg text-sm hover:bg-zinc-700 transition-colors"
               >
-                Subscribe instead — unlimited-ish, better value if you'll use this a lot
+                See monthly plans
               </button>
             </>
           )}

@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '../../store';
 import { paymentsAPI, authAPI } from '../../lib/api';
-import { useAccess } from '../../lib/features';
+import { useAccess, usePendingRequests } from '../../lib/features';
 import { cn } from '../../lib/utils';
 import type { Subscription } from '../../types';
 
@@ -44,7 +44,7 @@ const navItems = [
   { to: '/pricing', icon: CreditCard, label: 'Plans & Billing' },
 ];
 
-const adminNavItems = [
+const adminNavItems: any[] = [
   { to: '/admin/requests', icon: ShieldCheck, label: 'Access Requests' },
   { to: '/admin/access', icon: UserPlus, label: 'Users & Invite Links' },
 ];
@@ -67,10 +67,12 @@ export default function Sidebar({ onClose }: SidebarProps) {
   });
   const currentPlan = sub?.plan ?? 'free';
 
-  const { access, has } = useAccess();
+  const { access, has, forRole, isExplorer } = useAccess();
+  const { pending } = usePendingRequests();
   // Admins and invited accounts aren't really "on" the subscription row's plan.
   const badge =
     user?.user_type === 'admin' ? 'admin'
+    : isExplorer ? 'explorer'
     : access?.has_grant && currentPlan === 'free' ? access.grant_plan ?? 'invited'
     : currentPlan;
 
@@ -94,8 +96,12 @@ export default function Sidebar({ onClose }: SidebarProps) {
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
         {navItems
-          .filter((item: any) => (!item.roles || user?.user_type === 'admin' || item.roles.includes(user?.user_type)) && has(item.feature))
-          .concat(user?.user_type === 'admin' ? adminNavItems : [])
+          .filter((item: any) => forRole(item.roles) && has(item.feature))
+          .concat(
+            user?.user_type === 'admin'
+              ? adminNavItems.map((item) => (item.to === '/admin/requests' && pending.length ? { ...item, badge: pending.length } : item))
+              : ([] as any[]),
+          )
           .map(({ to, icon: Icon, label, badge }: any) => (
           <NavLink
             key={to}
@@ -140,7 +146,16 @@ export default function Sidebar({ onClose }: SidebarProps) {
               <span className={cn('text-xs px-1.5 py-0.5 rounded font-semibold uppercase', PLAN_BADGE_CLASS[badge] ?? PLAN_BADGE_CLASS.free)}>
                 {badge}
               </span>
-              {user?.user_type !== 'admin' && (
+              {isExplorer && (
+                <button
+                  onClick={() => { navigate('/access-pending'); onClose?.(); }}
+                  className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-0.5"
+                >
+                  <Zap className="w-3 h-3" />
+                  Get access
+                </button>
+              )}
+              {user?.user_type !== 'admin' && !isExplorer && (
                 <button
                   onClick={() => { navigate('/access-pending'); onClose?.(); }}
                   className="text-xs text-gray-400 hover:text-white transition-colors"

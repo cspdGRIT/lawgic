@@ -1,5 +1,6 @@
 import { useLocation } from 'react-router-dom';
-import { Bell, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
+import NotificationBell from './NotificationBell';
 import { useAppStore } from '../../store';
 
 const routeMap: Record<string, { title: string; breadcrumb: string[] }> = {
@@ -9,6 +10,7 @@ const routeMap: Record<string, { title: string; breadcrumb: string[] }> = {
   '/documents': { title: 'Document Generator', breadcrumb: ['Home', 'Documents'] },
   '/lawyers': { title: 'Find Lawyers', breadcrumb: ['Home', 'Lawyers'] },
   '/research': { title: 'Legal Research', breadcrumb: ['Home', 'Research'] },
+  '/admin/requests': { title: 'Access Requests', breadcrumb: ['Home', 'Access Requests'] },
   '/education': { title: 'Legal Education', breadcrumb: ['Home', 'Education'] },
 };
 
@@ -34,10 +36,7 @@ export default function Header() {
       </div>
 
       <div className="flex items-center gap-3">
-        <button className="p-2 rounded-lg hover:bg-gray-100 transition-colors relative">
-          <Bell className="h-5 w-5 text-gray-600" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-gray-900 rounded-full" />
-        </button>
+        <NotificationBell className="text-gray-600 hover:bg-gray-100" />
 
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 bg-gray-900 rounded-full flex items-center justify-center text-white text-sm font-bold">
