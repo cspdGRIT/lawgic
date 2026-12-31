@@ -10,7 +10,7 @@ import type { Feature } from '../types'
 const QUICK_ACTIONS: { label: string; icon: string; href: string; desc: string; roles?: string[]; feature?: Feature }[] = [
   { label: 'Describe Your Issue', icon: '🧭', href: '/issue-navigator', feature: 'ai_queries', desc: 'Get an action plan', roles: ['client'] },
   { label: 'Analyze a Case', icon: '⚖️', href: '/cases', feature: 'cases', desc: 'Get AI-powered case strategy' },
-  { label: 'Draft Document', icon: '📄', href: '/documents', feature: 'documents', desc: '30+ Indian legal templates' },
+  { label: 'Draft Document', icon: '📄', href: '/documents', feature: 'documents', desc: '29 Indian legal templates' },
   { label: 'Ask AI Lawyer', icon: '🤖', href: '/assistant', feature: 'ai_queries', desc: 'Chat with Lawgic AI' },
   { label: 'Find Advocate', icon: '👨‍⚖️', href: '/lawyers', feature: 'lawyer_matches', desc: 'AI-matched lawyers', roles: ['client'] },
   { label: 'Legal Research', icon: '🔍', href: '/research', feature: 'research', desc: 'Search statutes & cases' },
