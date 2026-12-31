@@ -70,7 +70,7 @@ const PRICING = [
     name: 'Free',
     price: '₹0',
     period: 'forever',
-    features: ['10 AI queries/month', '3 cases', '5 document drafts', '5 legal research searches', 'Community support'],
+    features: ['3 AI queries/month', '3 cases', '5 document drafts', '5 legal research searches', 'Community support'],
     cta: 'Get started',
     highlight: false,
   },
