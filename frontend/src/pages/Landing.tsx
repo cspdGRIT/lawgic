@@ -144,6 +144,9 @@ export default function Landing() {
             <Link to="/login" className="bg-zinc-900 border border-zinc-700 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-zinc-800 transition-colors text-sm">
               Sign in
             </Link>
+            <Link to="/login?mode=explore" className="text-gray-300 font-semibold px-8 py-3.5 rounded-xl hover:text-white hover:bg-zinc-900 transition-colors text-sm">
+              Just explore
+            </Link>
           </div>
         </div>
       </section>

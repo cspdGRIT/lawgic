@@ -137,6 +137,9 @@ async def create_order(
     if req.plan not in (PLAN_PRO, PLAN_FIRM):
         raise HTTPException(status_code=400, detail="Invalid plan")
 
+    if not current_user.has_login:
+        raise HTTPException(status_code=403, detail="Send an access request first, so you can sign back in after paying.")
+
     amount = PLAN_PRICE_INR[req.plan]
     client = _razorpay_client()
     order = client.order.create({
@@ -214,6 +217,9 @@ async def verify_payment(
     )
     if not first_use.rowcount:
         return {"success": True, "plan": sub.plan, "valid_until": sub.current_period_end}
+
+    if current_user.user_type == "explorer":
+        current_user.user_type = "client"
 
     # Upgrade subscription
     sub.plan = payment.plan

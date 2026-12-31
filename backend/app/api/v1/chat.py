@@ -85,18 +85,21 @@ async def websocket_chat(
                 continue
 
             # Check plan limit before each message
+            refusal = None
             try:
                 await check_and_increment("ai_queries", user, db)
                 blocked_intents = await _blocked_intents(user, db)
             except Exception as e:
                 detail = getattr(e, "detail", e)
-                message = detail.get("message") if isinstance(detail, dict) else str(detail)
-                await websocket.send_text(json.dumps({"type": "error", "content": message}))
-                continue
+                refusal = detail.get("message") if isinstance(detail, dict) else str(detail)
             finally:
                 # get_db only commits when the socket closes; without this the usage row
                 # stays locked and this user's other requests wait on the open chat.
                 await db.commit()
+            if refusal is not None:
+                await websocket.send_text(json.dumps({"type": "error", "content": refusal}))
+                continue
+
             # Save user message
             msg = Message(
                 user_id=user.id,

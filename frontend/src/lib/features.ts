@@ -30,9 +30,27 @@ export function useAccess() {
     queryFn: accessAPI.status,
     enabled: !!user,
     staleTime: 1000 * 30,
+    refetchInterval: user?.user_type === 'explorer' ? 1000 * 30 : false, // notice an approval
   })
+  const isExplorer = (data?.user_type ?? user?.user_type) === 'explorer'
   // While loading, or if the status call fails, show everything rather than flash a
   // "not included" screen at people who do have access.
-  const has = (feature?: Feature) => !feature || !data?.included_features || data.included_features.includes(feature)
-  return { access: data, has }
+  const has = (feature?: Feature) => !feature || isExplorer || !data?.included_features || data.included_features.includes(feature)
+  // Clients' screens are what an explorer should see, too.
+  const forRole = (roles?: string[]) =>
+    !roles || user?.user_type === 'admin' || roles.includes(isExplorer ? 'client' : user?.user_type ?? '')
+  return { access: data, has, forRole, isExplorer }
+}
+
+/** Requests waiting for an admin, shown as a count in the menu and under the bell. */
+export function usePendingRequests() {
+  const isAdmin = useAuthStore((s) => s.user?.user_type === 'admin')
+  const { data = [] } = useQuery({
+    queryKey: ['admin-access-requests', 'pending'],
+    queryFn: () => accessAPI.adminListRequests('pending'),
+    enabled: isAdmin,
+    refetchInterval: 1000 * 30,
+    staleTime: 1000 * 15,
+  })
+  return { isAdmin, pending: data }
 }

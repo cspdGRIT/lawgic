@@ -9,6 +9,11 @@ from app.core.database import Base
 # validation rejects .local, so nobody can claim one through public registration.
 USERNAME_DOMAIN = "@users.lawgic.local"
 
+# Explorers only typed an email and phone; nobody checked they own them. Until they set a
+# password the address sits in contact_email and `email` holds a placeholder here, so an
+# explorer can neither take over an account nor stop the real owner from registering.
+EXPLORER_DOMAIN = "@explorer.lawgic.local"
+
 
 def login_to_email(login: str) -> str:
     return login if "@" in login else f"{login.lower()}{USERNAME_DOMAIN}"
@@ -26,7 +31,11 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     full_name: Mapped[str] = mapped_column(String(255), nullable=False)
     phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    # client | lawyer | admin | explorer (looks around; every feature asks for payment)
     user_type: Mapped[str] = mapped_column(String(20), nullable=False, default="client")
+    # Unverified, and never used to find an account at sign-in.
+    contact_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    contact_phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     # pending | approved | rejected — legacy: "approved" is a permanent bypass of the
     # subscription-or-credit gate (see core/access.py), kept for accounts that went
@@ -47,3 +56,8 @@ class User(Base):
         onupdate=lambda: datetime.now(timezone.utc),
         nullable=False,
     )
+
+    @property
+    def has_login(self) -> bool:
+        """False for an explorer who can't sign back in yet."""
+        return not self.email.endswith(EXPLORER_DOMAIN)

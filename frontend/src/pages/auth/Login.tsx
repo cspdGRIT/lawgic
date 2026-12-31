@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { GoogleLogin } from '@react-oauth/google'
 import { useAuthStore } from '../../store'
-import { authAPI } from '../../lib/api'
+import { authAPI, errorMessage } from '../../lib/api'
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
 
@@ -172,10 +172,62 @@ function MobileOtpForm({ onAuthenticated }: { onAuthenticated: (res: any) => voi
   )
 }
 
+function ExploreForm({ onAuthenticated }: { onAuthenticated: (res: any) => void }) {
+  const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const input =
+    'w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors'
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    setError('')
+    setLoading(true)
+    try {
+      onAuthenticated(await authAPI.explore({ email, phone }))
+    } catch (err) {
+      setError(errorMessage(err, 'Could not start. Please try again in a moment.'))
+      setLoading(false)
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <p className="text-sm text-gray-400">
+        See how Lawgic works, no password needed. Using a feature costs a small fee, from ₹49.
+      </p>
+      <label className="block">
+        <span className="block text-sm text-gray-400 mb-1.5">Email</span>
+        <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={input} />
+      </label>
+      <label className="block">
+        <span className="block text-sm text-gray-400 mb-1.5">Mobile number</span>
+        <input type="tel" autoComplete="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="98765 43210" className={input} />
+      </label>
+      {error && (
+        <div role="alert" className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">{error}</div>
+      )}
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {loading ? 'Opening...' : 'Start exploring'}
+      </button>
+      <p className="text-xs text-gray-500">
+        We'll only use these to contact you about access. See our{' '}
+        <Link to="/privacy" className="underline hover:text-white">Privacy Policy</Link>.
+      </p>
+    </form>
+  )
+}
+
 export default function Login() {
   const navigate = useNavigate()
   const authenticate = useAuthStore((s) => s.authenticate)
-  const [mode, setMode] = useState<'email' | 'otp'>('email')
+  const [params] = useSearchParams()
+  const [mode, setMode] = useState<'email' | 'otp' | 'explore'>(params.get('mode') === 'explore' ? 'explore' : 'email')
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -224,7 +276,7 @@ export default function Login() {
               <span className="text-xs ml-1 text-gray-500 uppercase tracking-widest">.com</span>
             </Link>
             <p className="mt-1 text-gray-500 text-xs uppercase tracking-widest">The Legal AId</p>
-            <p className="mt-3 text-gray-400 text-sm">Sign in to your account</p>
+            <p className="mt-3 text-gray-400 text-sm">{mode === 'explore' ? 'Look around first' : 'Sign in to your account'}</p>
           </div>
 
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 space-y-5">
@@ -243,6 +295,13 @@ export default function Login() {
                 className={`flex-1 py-2 rounded-md transition-colors ${mode === 'otp' ? 'bg-white text-black font-semibold' : 'text-gray-400 hover:text-white'}`}
               >
                 Mobile OTP
+              </button>
+              <button
+                type="button"
+                onClick={() => { setMode('explore'); setError('') }}
+                className={`flex-1 py-2 rounded-md transition-colors ${mode === 'explore' ? 'bg-white text-black font-semibold' : 'text-gray-400 hover:text-white'}`}
+              >
+                Explore
               </button>
             </div>
 
@@ -288,6 +347,8 @@ export default function Login() {
                   {loading ? 'Signing in...' : 'Sign in'}
                 </button>
               </form>
+            ) : mode === 'explore' ? (
+              <ExploreForm onAuthenticated={handleAuth} />
             ) : (
               <>
                 {error && (

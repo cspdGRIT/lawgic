@@ -31,7 +31,7 @@ function StatCard({ value, label, icon }: { value: string | number; label: strin
 
 export default function Dashboard() {
   const user = useAuthStore((s) => s.user)
-  const { has } = useAccess()
+  const { has, forRole, isExplorer } = useAccess()
 
   const { data: cases = [] } = useQuery({
     queryKey: ['cases'],
@@ -75,7 +75,7 @@ export default function Dashboard() {
           icon="🔍"
         />
         <StatCard
-          value={sub ? `${sub.plan.charAt(0).toUpperCase()}${sub.plan.slice(1)}` : '—'}
+          value={isExplorer ? 'Explorer' : sub ? `${sub.plan.charAt(0).toUpperCase()}${sub.plan.slice(1)}` : '—'}
           label={sub?.status === 'expired' ? 'Subscription (expired)' : 'Subscription'}
           icon={sub?.status === 'expired' ? '⚠️' : '✅'}
         />
@@ -85,7 +85,7 @@ export default function Dashboard() {
       <div>
         <h2 className="text-sm font-medium text-gray-400 uppercase tracking-widest mb-4">Quick actions</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          {QUICK_ACTIONS.filter((a) => (!a.roles || user?.user_type === 'admin' || a.roles.includes(user?.user_type as string)) && has(a.feature)).map((action) => (
+          {QUICK_ACTIONS.filter((a) => forRole(a.roles) && has(a.feature)).map((action) => (
             <Link
               key={action.label}
               to={action.href}

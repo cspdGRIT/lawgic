@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { accessAPI } from '../lib/api'
+import { DEFAULT_OFFER, OfferFields, offerIsEmpty } from '../components/OfferFields'
+import { accessAPI, errorMessage } from '../lib/api'
 import { formatDate } from '../lib/utils'
+import type { AccessOffer } from '../types'
 
 const TABS = [
   { key: 'pending', label: 'Pending' },
@@ -13,14 +15,21 @@ export default function AdminRequests() {
   const qc = useQueryClient()
   const [tab, setTab] = useState<'pending' | 'approved' | 'rejected'>('pending')
 
+  // The access request being approved, and what it will be given.
+  const [offering, setOffering] = useState<{ id: number; offer: AccessOffer } | null>(null)
+
   const { data: requests, isLoading } = useQuery({
     queryKey: ['admin-access-requests', tab],
     queryFn: () => accessAPI.adminListRequests(tab),
   })
 
   const approve = useMutation({
-    mutationFn: (id: number) => accessAPI.adminApprove(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin-access-requests'] }),
+    mutationFn: ({ id, offer }: { id: number; offer?: AccessOffer }) => accessAPI.adminApprove(id, offer),
+    onSuccess: () => {
+      setOffering(null)
+      qc.invalidateQueries({ queryKey: ['admin-access-requests'] })
+      qc.invalidateQueries({ queryKey: ['admin-users'] })
+    },
   })
   const reject = useMutation({
     mutationFn: (id: number) => accessAPI.adminReject(id),
@@ -31,7 +40,7 @@ export default function AdminRequests() {
     <div className="max-w-3xl mx-auto">
       <div className="mb-6">
         <h1 className="font-serif text-2xl font-bold text-white">Access Requests</h1>
-        <p className="text-gray-500 text-sm mt-0.5">Review self-reported UPI payments and grant access</p>
+        <p className="text-gray-500 text-sm mt-0.5">People asking for access, and UPI payments to confirm</p>
       </div>
 
       <div className="flex bg-zinc-800 rounded-lg p-1 text-sm mb-6 w-fit">
@@ -48,6 +57,12 @@ export default function AdminRequests() {
         ))}
       </div>
 
+      {(approve.isError || reject.isError) && (
+        <div role="alert" className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm mb-4">
+          {errorMessage(approve.error ?? reject.error, 'That did not work. Please refresh and try again.')}
+        </div>
+      )}
+
       {isLoading ? (
         <p className="text-gray-500 text-sm">Loading...</p>
       ) : !requests?.length ? (
@@ -57,14 +72,23 @@ export default function AdminRequests() {
         </div>
       ) : (
         <div className="space-y-3">
-          {requests.map((r: any) => (
+          {requests.map((r) => (
             <div key={r.id} className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <div className="text-white font-medium">{r.user_full_name}</div>
-                  <div className="text-gray-500 text-sm">{r.user_email}</div>
+                  <div className="text-white font-medium">
+                    {r.user_full_name} <span className="text-gray-500 text-xs font-normal capitalize">({r.user_type})</span>
+                  </div>
+                  <div className="text-gray-400 text-sm break-words">
+                    {r.user_email}
+                    {r.user_phone && <> · <a href={`tel:${r.user_phone}`} className="hover:text-white">{r.user_phone}</a></>}
+                  </div>
                   <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-gray-600">
-                    <span>{r.credits} credit{r.credits > 1 ? 's' : ''} · ₹{r.amount_rupees}</span>
+                    <span className="text-gray-400">
+                      {r.kind === 'payment'
+                        ? `Says they paid ₹${r.amount_rupees} for ${r.credits} credit${r.credits > 1 ? 's' : ''}`
+                        : `Not paid yet · wants ${r.interest_label ?? 'access'}`}
+                    </span>
                     <span>·</span>
                     <span>{formatDate(r.created_at)}</span>
                     {r.utr_reference && (
@@ -80,11 +104,18 @@ export default function AdminRequests() {
                 {tab === 'pending' ? (
                   <div className="flex gap-2 flex-shrink-0">
                     <button
-                      onClick={() => approve.mutate(r.id)}
+                      onClick={() =>
+                        r.kind === 'payment'
+                          ? approve.mutate({ id: r.id })
+                          : setOffering({
+                              id: r.id,
+                              offer: { ...DEFAULT_OFFER, user_type: r.user_type === 'lawyer' ? 'lawyer' : 'client' },
+                            })
+                      }
                       disabled={approve.isPending || reject.isPending}
                       className="bg-white text-black text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-50"
                     >
-                      Approve
+                      {r.kind === 'payment' ? 'Approve' : 'Give access'}
                     </button>
                     <button
                       onClick={() => reject.mutate(r.id)}
@@ -104,6 +135,24 @@ export default function AdminRequests() {
                   </span>
                 )}
               </div>
+
+              {offering?.id === r.id && (
+                <div className="mt-5 pt-5 border-t border-zinc-800 space-y-4">
+                  <OfferFields offer={offering.offer} onChange={(offer) => setOffering({ id: r.id, offer })} />
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => approve.mutate(offering)}
+                      disabled={approve.isPending || offerIsEmpty(offering.offer)}
+                      className="bg-white text-black text-sm font-semibold px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-50"
+                    >
+                      {approve.isPending ? 'Approving...' : 'Approve with this access'}
+                    </button>
+                    <button onClick={() => setOffering(null)} className="text-gray-400 hover:text-white text-sm px-3 py-2">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </div>

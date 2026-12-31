@@ -3,7 +3,26 @@ import { featureLabel, useAccess } from '../lib/features'
 import type { Feature } from '../types'
 
 export default function FeatureRoute({ feature, children }: { feature: Feature; children: React.ReactNode }) {
-  const { has } = useAccess()
+  const { has, isExplorer } = useAccess()
+  if (isExplorer) {
+    return (
+      <>
+        <div className="max-w-5xl mx-auto mb-6 bg-zinc-900 border border-zinc-700 rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-gray-300">
+            You're exploring. {featureLabel(feature)} needs paid access, from ₹49.
+          </p>
+          <Link
+            to="/access-pending"
+            className="bg-white text-black font-semibold px-4 py-2 rounded-lg text-sm hover:bg-gray-100 transition-colors"
+          >
+            Get access
+          </Link>
+        </div>
+        {/* The lawyer list is itself paid data, so there's no page to look around. */}
+        {feature !== 'lawyer_matches' && children}
+      </>
+    )
+  }
   if (has(feature)) return <>{children}</>
 
   return (

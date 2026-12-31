@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Check, Zap, Shield, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { paymentsAPI } from '../lib/api';
 import { useAuthStore } from '../store';
 import type { Plan, Subscription } from '../types';
@@ -118,6 +119,7 @@ export default function Pricing() {
     }
   }
 
+  const isExplorer = user?.user_type === 'explorer';
   const currentPlan = subData?.plan ?? 'free';
   const plans: Plan[] = plansData?.plans ?? [];
   // /subscription includes razorpay_key_id only when RAZORPAY_KEY_ID is actually set
@@ -194,7 +196,20 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              {isCurrent ? (
+              {isExplorer && plan.price_inr === 0 ? (
+                <Link to="/register" className="w-full text-center py-2.5 rounded-lg border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-50 transition">
+                  Create a free account
+                </Link>
+              ) : plan.price_inr > 0 && !isCurrent && user && (!razorpayConfigured || !user.has_login) ? (
+                <Link
+                  to={`/access-pending?plan=${plan.id}`}
+                  className={`w-full text-center py-2.5 rounded-lg text-sm font-semibold text-white transition ${
+                    plan.id === 'firm' ? 'bg-purple-600 hover:bg-purple-700' : 'bg-blue-600 hover:bg-blue-700'
+                  }`}
+                >
+                  Request {plan.name}
+                </Link>
+              ) : isCurrent ? (
                 <div className="w-full text-center py-2 rounded-lg bg-gray-100 text-gray-500 font-medium text-sm">
                   Current plan
                 </div>
@@ -216,18 +231,15 @@ export default function Pricing() {
                 <>
                   <button
                     onClick={() => handleUpgrade(plan)}
-                    disabled={upgrading === plan.id || !razorpayConfigured}
+                    disabled={upgrading === plan.id}
                     className={`w-full py-2.5 rounded-lg text-sm font-semibold transition ${
                       plan.id === 'firm'
                         ? 'bg-purple-600 hover:bg-purple-700 text-white'
                         : 'bg-blue-600 hover:bg-blue-700 text-white'
                     } disabled:opacity-60 disabled:cursor-not-allowed`}
                   >
-                    {upgrading === plan.id ? 'Loading...' : !razorpayConfigured ? 'Payments unavailable' : isCurrent ? 'Current plan' : `Upgrade to ${plan.name}`}
+                    {upgrading === plan.id ? 'Loading...' : isCurrent ? 'Current plan' : `Upgrade to ${plan.name}`}
                   </button>
-                  {!razorpayConfigured && (
-                    <p className="text-xs text-gray-400 text-center mt-1.5">Online payments aren't set up yet — contact support.</p>
-                  )}
                 </>
               )}
             </div>
