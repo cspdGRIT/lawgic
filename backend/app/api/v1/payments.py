@@ -30,7 +30,7 @@ PLANS_META = [
         "billing": "forever",
         "tagline": "Get started",
         "features": [
-            "10 AI queries/month",
+            f"{PLAN_LIMITS[PLAN_FREE]['ai_queries']} AI queries/month",
             "3 cases",
             "5 document drafts",
             "5 legal research searches",

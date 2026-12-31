@@ -90,6 +90,18 @@ def test_successful_requests_are_still_charged(user, spent):
     assert spent(user, "ai_queries") == (1, 3)
 
 
+def test_free_plan_has_three_ai_queries_then_credits(user, spent):
+    free = next(p for p in user.get("/payments/plans").json()["plans"] if p["id"] == "free")
+    assert free["limits"]["ai_queries"] == 3 and free["features"][0] == "3 AI queries/month"
+    assert [user.post("/issues/analyze", {"message": "x"}).status_code for _ in range(7)] == [200] * 6 + [402]
+    assert spent(user, "ai_queries") == (3, 0)
+
+
+def test_free_chat_stops_after_three(user):
+    codes = [user.post("/chat/message", {"message": "hi"}).status_code for _ in range(4)]
+    assert codes == [200] * 3 + [429]  # chat runs on the plan only, never on credits
+
+
 def test_document_is_charged_once(user, spent):
     template = user.get("/documents/templates").json()[0]["id"]
     user.post("/documents/generate", {"template_id": template, "form_data": {}})
@@ -109,7 +121,7 @@ def test_unlock_without_funds_leaves_it_locked(user, run_db):
 
     async def broke(db):
         await db.execute(update(User).where(User.id == user.user["id"]).values(credit_balance=0))
-        await db.execute(update(MonthlyUsage).where(MonthlyUsage.user_id == user.user["id"]).values(documents=5, ai_queries=10))
+        await db.execute(update(MonthlyUsage).where(MonthlyUsage.user_id == user.user["id"]).values(documents=5, ai_queries=3))
         await db.execute(update(Case).where(Case.id == case).values(ai_analysis='{"summary": "s"}'))
     run_db(broke)
     for path in (f"/documents/{doc}/unlock", f"/cases/{case}/unlock"):
