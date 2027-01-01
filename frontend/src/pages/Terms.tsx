@@ -4,13 +4,13 @@ export default function Terms() {
   return (
     <div className="min-h-screen bg-black text-gray-300">
       <div className="max-w-3xl mx-auto px-6 py-16">
-        <Link to="/" className="text-sm text-gray-500 hover:text-white transition-colors">← Back to Lawgic</Link>
+        <Link to="/" className="text-sm text-gray-400 hover:text-white transition-colors">← Back to Lawgic</Link>
         <h1 className="font-serif text-3xl font-bold text-white mt-6 mb-2">Terms of Service</h1>
-        <p className="text-gray-500 text-sm mb-10">Last updated: December 2026</p>
+        <p className="text-gray-400 text-sm mb-10">Last updated: December 2026</p>
 
         <div className="space-y-8 text-sm leading-relaxed">
-          <section className="bg-red-950/40 border border-red-900 rounded-xl p-5">
-            <h2 className="text-white font-semibold text-base mb-2">The most important thing to understand</h2>
+          <section className="bg-red-950/40 border border-red-900 rounded-sm p-5">
+            <h2 className="font-sans text-white font-semibold text-base mb-2">The most important thing to understand</h2>
             <p className="text-gray-300">
               Lawgic is an AI-assisted legal <em>information</em> tool. It is not a law firm, it does
               not provide legal advice, and using it does not create an attorney-client relationship
@@ -22,16 +22,16 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="text-white font-semibold text-base mb-2">1. What Lawgic is</h2>
+            <h2 className="font-sans text-white font-semibold text-base mb-2">1. What Lawgic is</h2>
             <p className="text-gray-400">
               Lawgic provides AI case analysis, document generation, legal research, and lawyer
               matching for users in India. Some features are free; others draw on a monthly
-              subscription quota or pay-per-use credits, described on our <Link to="/pricing" className="text-white hover:underline">Pricing page</Link>.
+              subscription quota or pay-per-use credits, described on our <Link to="/pricing" className="text-white underline underline-offset-4">Pricing page</Link>.
             </p>
           </section>
 
           <section>
-            <h2 className="text-white font-semibold text-base mb-2">2. Your account</h2>
+            <h2 className="font-sans text-white font-semibold text-base mb-2">2. Your account</h2>
             <p className="text-gray-400">
               You must provide accurate information when registering and keep your password
               confidential. You're responsible for activity under your account. You must be at least
@@ -40,7 +40,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="text-white font-semibold text-base mb-2">3. Subscriptions, credits, and payment</h2>
+            <h2 className="font-sans text-white font-semibold text-base mb-2">3. Subscriptions, credits, and payment</h2>
             <p className="text-gray-400">
               Paid plans and credit packs are billed as described at time of purchase. Credit
               purchases made via UPI are confirmed manually and may take up to 24 hours to reflect
@@ -53,7 +53,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="text-white font-semibold text-base mb-2">4. Acceptable use</h2>
+            <h2 className="font-sans text-white font-semibold text-base mb-2">4. Acceptable use</h2>
             <p className="text-gray-400 mb-2">You agree not to:</p>
             <ul className="list-disc pl-5 space-y-1.5 text-gray-400">
               <li>Use Lawgic to generate documents intended to defraud, harass, or mislead another person or a court.</li>
@@ -64,7 +64,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="text-white font-semibold text-base mb-2">5. Lawyer matching</h2>
+            <h2 className="font-sans text-white font-semibold text-base mb-2">5. Lawyer matching</h2>
             <p className="text-gray-400">
               Lawgic may suggest lawyers based on your case details. We don't guarantee the
               availability, quality, or outcome of any engagement with a matched lawyer — that
@@ -73,7 +73,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="text-white font-semibold text-base mb-2">6. Limitation of liability</h2>
+            <h2 className="font-sans text-white font-semibold text-base mb-2">6. Limitation of liability</h2>
             <p className="text-gray-400">
               To the maximum extent permitted by Indian law, Lawgic and its operators are not liable
               for any loss arising from your reliance on AI-generated output, including missed
@@ -84,7 +84,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="text-white font-semibold text-base mb-2">7. Termination</h2>
+            <h2 className="font-sans text-white font-semibold text-base mb-2">7. Termination</h2>
             <p className="text-gray-400">
               You can delete your account at any time. We may suspend or terminate accounts that
               violate these terms, including abuse of the AI systems or non-payment.
@@ -92,7 +92,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="text-white font-semibold text-base mb-2">8. Governing law</h2>
+            <h2 className="font-sans text-white font-semibold text-base mb-2">8. Governing law</h2>
             <p className="text-gray-400">
               These terms are governed by the laws of India. Any dispute will be subject to the
               exclusive jurisdiction of the courts in the city where Lawgic is operated from.
@@ -100,7 +100,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="text-white font-semibold text-base mb-2">9. Changes</h2>
+            <h2 className="font-sans text-white font-semibold text-base mb-2">9. Changes</h2>
             <p className="text-gray-400">
               We may update these terms as the product changes. Continued use after an update means
               you accept the revised terms. Material changes will be flagged on this page.
@@ -108,13 +108,13 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="text-white font-semibold text-base mb-2">Contact</h2>
+            <h2 className="font-sans text-white font-semibold text-base mb-2">Contact</h2>
             <p className="text-gray-400">
-              Questions about these terms: <a href="mailto:legala1.associates@gmail.com" className="text-white hover:underline">legala1.associates@gmail.com</a>
+              Questions about these terms: <a href="mailto:legala1.associates@gmail.com" className="text-white underline underline-offset-4">legala1.associates@gmail.com</a>
             </p>
           </section>
 
-          <p className="text-gray-600 text-xs italic pt-4 border-t border-zinc-900">
+          <p className="text-gray-400 text-xs italic pt-4 border-t border-zinc-900">
             This is a working draft prepared for launch and has not yet been reviewed by a qualified
             lawyer on Lawgic's behalf. Treat it as a strong starting point, not a final, attorney-
             reviewed document — get that review before relying on it in a dispute.

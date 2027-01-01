@@ -1,3 +1,5 @@
+import TopicIcon from '../components/TopicIcon'
+import { Award, BookOpen } from 'lucide-react'
 import { useState } from 'react'
 import { useQuery, useMutation } from '@tanstack/react-query'
 import { educationAPI } from '../lib/api'
@@ -58,10 +60,10 @@ export default function Education() {
     if (quizResult) {
       return (
         <div className="max-w-2xl mx-auto">
-          <button onClick={() => { setQuizMode(false); setQuizResult(null); setAnswers([]) }} className="text-gray-500 hover:text-white text-sm mb-6 transition-colors">← Back to course</button>
+          <button onClick={() => { setQuizMode(false); setQuizResult(null); setAnswers([]) }} className="text-gray-400 hover:text-white text-sm mb-6 transition-colors">← Back to course</button>
           <LawUpdateNotice kind="quiz" id={selectedCourse?.id} />
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 text-center">
-            <div className="text-6xl mb-4">{quizResult.passed ? '🎉' : '📚'}</div>
+          <div className="frame p-8 text-center">
+            {quizResult.passed ? <Award className="h-12 w-12 text-gold mx-auto mb-4" aria-hidden="true" /> : <BookOpen className="h-12 w-12 text-gold mx-auto mb-4" aria-hidden="true" />}
             <h2 className="font-serif text-3xl font-bold text-white mb-2">{quizResult.score}%</h2>
             <p className="text-gray-400 mb-1">{quizResult.correct} of {quizResult.total} correct</p>
             <p className={`text-sm font-medium mb-8 ${quizResult.passed ? 'text-green-400' : 'text-yellow-400'}`}>
@@ -69,7 +71,7 @@ export default function Education() {
             </p>
             <div className="space-y-3 text-left mb-8">
               {quizResult.results?.map((r: any, i: number) => (
-                <div key={i} className={`rounded-xl p-4 ${r.is_correct ? 'bg-green-950 border border-green-900' : 'bg-red-950 border border-red-900'}`}>
+                <div key={i} className={`rounded-sm p-4 ${r.is_correct ? 'bg-green-950 border border-green-900' : 'bg-red-950 border border-red-900'}`}>
                   <p className="text-white text-sm font-medium mb-2">{r.question}</p>
                   <p className="text-xs text-gray-400">
                     Your answer: <span className={r.is_correct ? 'text-green-400' : 'text-red-400'}>{quiz[i]?.options[r.your_answer] || 'Not answered'}</span>
@@ -78,7 +80,7 @@ export default function Education() {
                 </div>
               ))}
             </div>
-            <button onClick={() => { setAnswers([]); setQuizResult(null) }} className="bg-white text-black font-semibold px-8 py-3 rounded-xl text-sm hover:bg-gray-100 transition-colors">
+            <button onClick={() => { setAnswers([]); setQuizResult(null) }} className="cut-btn text-black font-semibold px-8 py-3 text-sm">
               Retry Quiz
             </button>
           </div>
@@ -88,17 +90,17 @@ export default function Education() {
 
     return (
       <div className="max-w-2xl mx-auto">
-        <button onClick={() => setQuizMode(false)} className="text-gray-500 hover:text-white text-sm mb-6 transition-colors">← Back to course</button>
+        <button onClick={() => setQuizMode(false)} className="text-gray-400 hover:text-white text-sm mb-6 transition-colors">← Back to course</button>
         <div className="mb-6">
           <h1 className="font-serif text-2xl font-bold text-white">Knowledge Check</h1>
-          <p className="text-gray-500 text-sm mt-0.5">{courseDetail.title}</p>
+          <p className="text-gray-400 text-sm mt-0.5">{courseDetail.title}</p>
         </div>
         <LawUpdateNotice kind="quiz" id={selectedCourse?.id} />
         <div className="space-y-6">
           {quiz.map((q: any, i: number) => (
-            <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+            <div key={i} className="frame p-5">
               <p className="text-white font-medium mb-4 text-sm">
-                <span className="text-gray-500 mr-2">Q{i + 1}.</span>
+                <span className="text-gray-400 mr-2">Q{i + 1}.</span>
                 {q.question}
               </p>
               <div className="space-y-2">
@@ -110,7 +112,7 @@ export default function Education() {
                       newAnswers[i] = j
                       setAnswers(newAnswers)
                     }}
-                    className={`w-full text-left px-4 py-3 rounded-lg text-sm transition-colors ${
+                    className={`w-full text-left px-4 py-3 rounded-sm text-sm transition-colors ${
                       answers[i] === j
                         ? 'bg-white text-black'
                         : 'bg-zinc-800 text-gray-400 hover:bg-zinc-700 hover:text-white'
@@ -127,7 +129,7 @@ export default function Education() {
           <button
             onClick={() => submitMutation.mutate(answers)}
             disabled={answers.length < quiz.length || submitMutation.isPending}
-            className="w-full bg-white text-black font-semibold py-3 rounded-xl text-sm hover:bg-gray-100 transition-colors disabled:opacity-50"
+            className="cut-btn w-full text-black font-semibold py-3 text-sm disabled:opacity-50"
           >
             {submitMutation.isPending ? 'Submitting...' : `Submit Answers (${answers.filter((a) => a !== undefined).length}/${quiz.length} answered)`}
           </button>
@@ -140,16 +142,16 @@ export default function Education() {
   if (activeLesson) {
     return (
       <div className="max-w-3xl mx-auto">
-        <button onClick={() => setActiveLesson(null)} className="text-gray-500 hover:text-white text-sm mb-6 transition-colors">
+        <button onClick={() => setActiveLesson(null)} className="text-gray-400 hover:text-white text-sm mb-6 transition-colors">
           ← Back to {selectedCourse?.title}
         </button>
         <div className="mb-6">
-          <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">{selectedCourse?.title}</p>
+          <p className="text-gray-400 text-xs uppercase tracking-widest mb-1">{selectedCourse?.title}</p>
           <h1 className="font-serif text-2xl font-bold text-white">{activeLesson.title}</h1>
-          <p className="text-gray-500 text-xs mt-1">~{activeLesson.duration_mins} minutes</p>
+          <p className="text-gray-400 text-xs mt-1">~{activeLesson.duration_mins} minutes</p>
         </div>
         <LawUpdateNotice kind="lesson" id={selectedCourse?.id} lesson={activeLesson.id} />
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 mb-6">
+        <div className="frame p-6 mb-6">
           <div className="prose prose-invert max-w-none">
             {activeLesson.content.split('\n\n').map((para: string, i: number) => {
               if (para.startsWith('**') && para.includes('**:')) {
@@ -179,16 +181,16 @@ export default function Education() {
               return (
                 <>
                   {prev ? (
-                    <button onClick={() => setActiveLesson(prev)} className="text-gray-500 hover:text-white text-sm transition-colors">
+                    <button onClick={() => setActiveLesson(prev)} className="text-gray-400 hover:text-white text-sm transition-colors">
                       ← {prev.title}
                     </button>
                   ) : <div />}
                   {next ? (
-                    <button onClick={() => setActiveLesson(next)} className="bg-white text-black font-semibold px-5 py-2.5 rounded-xl text-sm hover:bg-gray-100 transition-colors">
+                    <button onClick={() => setActiveLesson(next)} className="cut-btn text-black font-semibold px-5 py-2.5 text-sm">
                       Next: {next.title} →
                     </button>
                   ) : (
-                    <button onClick={() => setQuizMode(true)} className="bg-white text-black font-semibold px-5 py-2.5 rounded-xl text-sm hover:bg-gray-100 transition-colors">
+                    <button onClick={() => setQuizMode(true)} className="cut-btn text-black font-semibold px-5 py-2.5 text-sm">
                       Take Quiz →
                     </button>
                   )}
@@ -206,34 +208,34 @@ export default function Education() {
     const lessons = courseDetail.lessons || []
     return (
       <div className="max-w-3xl mx-auto">
-        <button onClick={handleBack} className="text-gray-500 hover:text-white text-sm mb-6 transition-colors">← All courses</button>
+        <button onClick={handleBack} className="text-gray-400 hover:text-white text-sm mb-6 transition-colors">← All courses</button>
         <div className="mb-6">
           <div className="flex items-center gap-3 mb-3">
-            <span className="text-4xl">{courseDetail.image_emoji}</span>
+            <TopicIcon id={courseDetail.id} className="h-9 w-9 text-gold flex-shrink-0" />
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className={`text-xs px-2 py-0.5 rounded-full ${LEVEL_COLORS[courseDetail.level] || 'bg-zinc-800 text-gray-400'}`}>
+                <span className={`text-xs px-2 py-0.5 rounded-sm ${LEVEL_COLORS[courseDetail.level] || 'bg-zinc-800 text-gray-400'}`}>
                   {courseDetail.level}
                 </span>
-                <span className="text-xs text-gray-600">{courseDetail.category}</span>
+                <span className="text-xs text-gray-400">{courseDetail.category}</span>
               </div>
               <h1 className="font-serif text-2xl font-bold text-white">{courseDetail.title}</h1>
             </div>
           </div>
           <p className="text-gray-400 text-sm leading-relaxed">{courseDetail.description}</p>
-          <div className="flex gap-4 mt-3 text-xs text-gray-500">
-            <span>📚 {courseDetail.lessons_count} lessons</span>
-            <span>⏱ {courseDetail.duration_hours} hours</span>
+          <div className="flex gap-4 mt-3 text-xs text-gray-400">
+            <span>{courseDetail.lessons_count} lessons</span>
+            <span>{courseDetail.duration_hours} hours</span>
           </div>
         </div>
 
         <div className="space-y-2 mb-6">
-          <h2 className="text-sm font-medium text-gray-400 uppercase tracking-widest mb-3">Lessons</h2>
+          <h2 className="mb-3 font-sans font-semibold text-white">Lessons</h2>
           {lessons.map((lesson: any, i: number) => (
             <button
               key={lesson.id}
               onClick={() => setActiveLesson(lesson)}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-left hover:border-zinc-600 transition-colors"
+              className="frame frame-sm frame-hover w-full p-4 text-left"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -242,20 +244,20 @@ export default function Education() {
                   </span>
                   <div>
                     <div className="text-white text-sm font-medium">{lesson.title}</div>
-                    <div className="text-gray-600 text-xs mt-0.5">{lesson.duration_mins} min</div>
+                    <div className="text-gray-400 text-xs mt-0.5">{lesson.duration_mins} min</div>
                   </div>
                 </div>
-                <span className="text-gray-600 text-sm ml-3">→</span>
+                <span className="text-gray-400 text-sm ml-3">→</span>
               </div>
             </button>
           ))}
         </div>
 
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 text-center">
-          <p className="text-gray-500 text-sm mb-3">Completed all lessons? Test your knowledge.</p>
+        <div className="frame p-5 text-center">
+          <p className="text-gray-400 text-sm mb-3">Completed all lessons? Test your knowledge.</p>
           <button
             onClick={() => setQuizMode(true)}
-            className="bg-white text-black font-semibold px-8 py-2.5 rounded-xl text-sm hover:bg-gray-100 transition-colors"
+            className="cut-btn text-black font-semibold px-8 py-2.5 text-sm"
           >
             Take Quiz ({courseDetail.quiz?.length || 0} questions)
           </button>
@@ -269,7 +271,7 @@ export default function Education() {
     <div className="max-w-4xl mx-auto">
       <div className="mb-6">
         <h1 className="font-serif text-2xl font-bold text-white">Legal Education</h1>
-        <p className="text-gray-500 text-sm mt-0.5">Learn Indian law through expert courses and quizzes</p>
+        <p className="text-gray-400 text-sm mt-0.5">Learn Indian law through expert courses and quizzes</p>
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -277,20 +279,20 @@ export default function Education() {
           <button
             key={course.id}
             onClick={() => handleSelectCourse(course)}
-            className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 text-left hover:border-zinc-600 transition-colors"
+            className="frame frame-hover p-5 text-left"
           >
-            <div className="text-3xl mb-3">{course.image_emoji}</div>
+            <TopicIcon id={course.id} className="h-7 w-7 text-gold mb-4" />
             <div className="flex items-center gap-2 mb-2">
-              <span className={`text-xs px-2 py-0.5 rounded-full ${LEVEL_COLORS[course.level] || 'bg-zinc-800 text-gray-400'}`}>
+              <span className={`text-xs px-2 py-0.5 rounded-sm ${LEVEL_COLORS[course.level] || 'bg-zinc-800 text-gray-400'}`}>
                 {course.level}
               </span>
-              <span className="text-xs text-gray-600">{course.category}</span>
+              <span className="text-xs text-gray-400">{course.category}</span>
             </div>
-            <h3 className="font-medium text-white text-sm mb-2">{course.title}</h3>
-            <p className="text-gray-500 text-xs leading-relaxed mb-3 line-clamp-2">{course.description}</p>
-            <div className="flex gap-3 text-xs text-gray-600">
-              <span>📚 {course.lessons_count} lessons</span>
-              <span>⏱ {course.duration_hours}h</span>
+            <h3 className="font-sans font-semibold text-white text-sm mb-2">{course.title}</h3>
+            <p className="text-gray-400 text-xs leading-relaxed mb-3 line-clamp-2">{course.description}</p>
+            <div className="flex gap-3 text-xs text-gray-400">
+              <span>{course.lessons_count} lessons</span>
+              <span>{course.duration_hours}h</span>
             </div>
           </button>
         ))}

@@ -7,13 +7,13 @@ export default function FeatureRoute({ feature, children }: { feature: Feature; 
   if (isExplorer) {
     return (
       <>
-        <div className="max-w-5xl mx-auto mb-6 bg-zinc-900 border border-zinc-700 rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="frame frame-sm max-w-5xl mx-auto mb-6 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-gray-300">
             You're exploring. {featureLabel(feature)} needs paid access, from ₹49.
           </p>
           <Link
             to="/access-pending"
-            className="bg-white text-black font-semibold px-4 py-2 rounded-lg text-sm hover:bg-gray-100 transition-colors"
+            className="cut-btn text-black font-semibold px-4 py-2 text-sm"
           >
             Get access
           </Link>
@@ -33,7 +33,7 @@ export default function FeatureRoute({ feature, children }: { feature: Feature; 
       </p>
       <Link
         to="/pricing"
-        className="inline-block mt-6 bg-white text-black font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-gray-100 transition-colors"
+        className="cut-btn inline-block mt-6 text-black font-semibold px-5 py-2.5 text-sm"
       >
         See plans
       </Link>

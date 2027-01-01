@@ -1,22 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import {
-  LayoutDashboard,
-  Compass,
-  Bot,
-  Scale,
-  FileText,
-  Users,
-  Search,
-  GraduationCap,
-  LogOut,
-  CreditCard,
-  Zap,
-  ShieldCheck,
-  HeartHandshake,
-  BookOpenCheck,
-  UserPlus,
-} from 'lucide-react';
+import { LayoutDashboard, Compass, Bot, Scale, FileText, Users, Search, GraduationCap, LogOut, CreditCard, Zap, ShieldCheck, HeartHandshake, BookOpenCheck, UserPlus } from 'lucide-react'
 import { useAppStore } from '../../store';
 import { paymentsAPI, authAPI } from '../../lib/api';
 import { useAccess, usePendingRequests } from '../../lib/features';
@@ -51,8 +35,8 @@ const adminNavItems: any[] = [
 
 const PLAN_BADGE_CLASS: Record<string, string> = {
   free:  'bg-gray-700 text-gray-300',
-  pro:   'bg-blue-600 text-white',
-  firm:  'bg-purple-600 text-white',
+  pro:   'bg-gold text-black',
+  firm:  'bg-white text-black',
 };
 
 export default function Sidebar({ onClose }: SidebarProps) {
@@ -149,7 +133,7 @@ export default function Sidebar({ onClose }: SidebarProps) {
               {isExplorer && (
                 <button
                   onClick={() => { navigate('/access-pending'); onClose?.(); }}
-                  className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-0.5"
+                  className="text-xs text-gold hover:text-white flex items-center gap-0.5"
                 >
                   <Zap className="w-3 h-3" />
                   Get access
@@ -158,16 +142,16 @@ export default function Sidebar({ onClose }: SidebarProps) {
               {user?.user_type !== 'admin' && !isExplorer && (
                 <button
                   onClick={() => { navigate('/access-pending'); onClose?.(); }}
-                  className="text-xs text-gray-400 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
                   title="Buy credits"
                 >
-                  💳 {access?.credit_balance ?? 0}
+                  <CreditCard className="w-3 h-3" aria-hidden="true" /> <span className="sr-only">Credits: </span>{access?.credit_balance ?? 0}
                 </button>
               )}
               {badge === 'free' && (
                 <button
                   onClick={() => { navigate('/pricing'); onClose?.(); }}
-                  className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-0.5"
+                  className="text-xs text-gold hover:text-white flex items-center gap-0.5"
                 >
                   <Zap className="w-3 h-3" />
                   Upgrade

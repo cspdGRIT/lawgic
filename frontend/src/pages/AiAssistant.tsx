@@ -1,3 +1,4 @@
+import { Mic } from 'lucide-react'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
@@ -217,13 +218,13 @@ export default function AiAssistant() {
       <div className="flex items-center justify-between mb-4 flex-shrink-0">
         <div>
           <h1 className="font-serif text-2xl font-bold text-white">AI Legal Assistant</h1>
-          <p className="text-gray-500 text-sm">Specialized in Indian law</p>
+          <p className="text-gray-400 text-sm">Specialized in Indian law</p>
         </div>
         <div className="flex items-center gap-3">
           {messages.length > 1 && (
             <button onClick={newChat} className="text-xs text-gray-400 hover:text-white transition-colors">New chat</button>
           )}
-        <div className={clsx('flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full', connected ? 'bg-green-950 text-green-400' : 'bg-zinc-800 text-gray-500')}>
+        <div className={clsx('flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-sm', connected ? 'bg-green-950 text-green-400' : 'bg-zinc-800 text-gray-400')}>
           <span className={clsx('w-1.5 h-1.5 rounded-full', connected ? 'bg-green-500 animate-pulse' : 'bg-gray-600')} />
           {connected ? 'Live' : 'Connecting...'}
         </div>
@@ -236,11 +237,11 @@ export default function AiAssistant() {
           <div key={msg.id} className={clsx('flex', msg.role === 'user' ? 'justify-end' : 'justify-start')}>
             <div className={clsx('max-w-[80%]', msg.role === 'user' ? 'items-end' : 'items-start', 'flex flex-col gap-1')}>
               {msg.role === 'assistant' && msg.agent && (
-                <span className="text-xs text-gray-600 ml-1">{msg.agent}</span>
+                <span className="text-xs text-gray-400 ml-1">{msg.agent}</span>
               )}
               <div
                 className={clsx(
-                  'rounded-2xl px-4 py-3 text-sm leading-relaxed',
+                  'rounded-sm px-4 py-3 text-sm leading-relaxed',
                   msg.role === 'user'
                     ? 'bg-white text-black rounded-br-sm'
                     : 'bg-zinc-900 border border-zinc-800 text-gray-200 rounded-bl-sm'
@@ -257,7 +258,7 @@ export default function AiAssistant() {
                 )}
               </div>
               {msg.confidence !== undefined && (
-                <span className="text-xs text-gray-700 ml-1">
+                <span className="text-xs text-gray-400 ml-1">
                   Confidence: {Math.round(msg.confidence * 100)}%
                 </span>
               )}
@@ -265,7 +266,7 @@ export default function AiAssistant() {
           </div>
         ))}
         {offer && (
-          <div role="status" className="bg-zinc-900 border border-zinc-700 rounded-2xl p-4 text-sm">
+          <div role="status" className="frame p-4 text-sm">
             <p className="text-white font-semibold">You've used this month's questions</p>
             <p className="text-gray-400 mt-1">
               1 credit gives you {offer.messages_per_credit} more messages, and they don't expire.{' '}
@@ -278,16 +279,16 @@ export default function AiAssistant() {
                 <button
                   onClick={acceptOffer}
                   disabled={!connected}
-                  className="bg-white text-black text-xs font-semibold px-4 py-2 rounded-xl hover:bg-gray-100 transition-colors disabled:opacity-40"
+                  className="cut-btn cut-btn-sm text-black text-xs font-semibold px-4 py-2 disabled:opacity-40"
                 >
                   Use 1 credit and send
                 </button>
               ) : (
-                <Link to="/access-pending" className="bg-white text-black text-xs font-semibold px-4 py-2 rounded-xl hover:bg-gray-100 transition-colors">
+                <Link to="/access-pending" className="cut-btn cut-btn-sm text-black text-xs font-semibold px-4 py-2">
                   Buy credits
                 </Link>
               )}
-              <Link to="/pricing" className="bg-zinc-800 text-white text-xs font-semibold px-4 py-2 rounded-xl hover:bg-zinc-700 transition-colors">
+              <Link to="/pricing" className="cut-btn cut-btn-dark cut-btn-sm text-white text-xs font-semibold px-4 py-2">
                 See plans
               </Link>
             </div>
@@ -299,13 +300,13 @@ export default function AiAssistant() {
       {/* Suggestions */}
       {messages.length <= 1 && (
         <div className="flex-shrink-0 mb-3">
-          <p className="text-xs text-gray-600 mb-2">Try asking:</p>
+          <p className="text-xs text-gray-400 mb-2">Try asking:</p>
           <div className="flex flex-wrap gap-2">
             {SUGGESTIONS.map((s) => (
               <button
                 key={s}
                 onClick={() => setInput(s)}
-                className="text-xs bg-zinc-900 border border-zinc-800 text-gray-400 px-3 py-1.5 rounded-full hover:border-zinc-600 hover:text-white transition-colors"
+                className="text-xs bg-zinc-900 border border-zinc-800 text-gray-400 px-3 py-1.5 rounded-sm hover:border-zinc-600 hover:text-white transition-colors"
               >
                 {s}
               </button>
@@ -315,13 +316,13 @@ export default function AiAssistant() {
       )}
 
       {paidLeft > 0 && (
-        <p className="flex-shrink-0 text-xs text-gray-500 mb-2">
+        <p className="flex-shrink-0 text-xs text-gray-400 mb-2">
           {paidLeft} paid message{paidLeft === 1 ? '' : 's'} left, used after your monthly questions
         </p>
       )}
 
       {/* Input */}
-      <div className="flex-shrink-0 bg-zinc-900 border border-zinc-800 rounded-2xl p-3 flex gap-2 items-end">
+      <div className="frame frame-focus flex-shrink-0 p-3 flex gap-2 items-end">
         <textarea
           ref={inputRef}
           value={input}
@@ -329,7 +330,7 @@ export default function AiAssistant() {
           onKeyDown={handleKeyDown}
           placeholder="Ask about your legal matter... (Enter to send)"
           rows={1}
-          className="flex-1 bg-transparent text-white text-sm resize-none outline-none placeholder-gray-600 max-h-32"
+          className="flex-1 bg-transparent text-white text-sm resize-none outline-none placeholder-gray-400 max-h-32"
           style={{ minHeight: '24px' }}
         />
         {micSupported && (
@@ -338,18 +339,18 @@ export default function AiAssistant() {
             title={listening ? 'Stop dictating' : 'Speak instead of typing'}
             aria-pressed={listening}
             aria-label={listening ? 'Stop dictating' : 'Speak instead of typing'}
-            className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm flex-shrink-0 transition-colors ${
+            className={`w-9 h-9 rounded-sm flex items-center justify-center text-sm flex-shrink-0 transition-colors ${
               listening ? 'bg-red-600 text-white animate-pulse' : 'bg-zinc-800 text-gray-300 hover:bg-zinc-700'
             }`}
           >
-            🎤
+            <Mic className="h-4 w-4" aria-hidden="true" />
             <span className="sr-only" aria-live="polite">{listening ? 'Listening' : ''}</span>
           </button>
         )}
         <button
           onClick={sendMessage}
           disabled={!input.trim() || !connected}
-          className="bg-white text-black text-xs font-semibold px-4 py-2 rounded-xl hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
+          className="cut-btn cut-btn-sm text-black text-xs font-semibold px-4 py-2 disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
         >
           Send
         </button>

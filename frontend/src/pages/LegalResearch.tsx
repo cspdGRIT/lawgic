@@ -1,11 +1,12 @@
+import { Search, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { errorMessage, researchAPI } from '../lib/api'
 
 const CATEGORIES = [
-  { id: 'statute', label: 'Statutes & Acts', icon: '📜' },
-  { id: 'case', label: 'Case Law', icon: '⚖️' },
-  { id: 'principle', label: 'Legal Principles', icon: '🧠' },
+  { id: 'statute', label: 'Statutes & Acts' },
+  { id: 'case', label: 'Case Law' },
+  { id: 'principle', label: 'Legal Principles' },
 ]
 
 const QUICK_SEARCHES = [
@@ -48,23 +49,23 @@ export default function LegalResearch() {
     <div className="max-w-4xl mx-auto">
       <div className="mb-6">
         <h1 className="font-serif text-2xl font-bold text-white">Legal Research</h1>
-        <p className="text-gray-500 text-sm mt-0.5">Search Indian statutes, case law, and legal principles with AI</p>
+        <p className="text-gray-400 text-sm mt-0.5">Search Indian statutes, case law, and legal principles with AI</p>
       </div>
 
       {/* Search bar */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 mb-5">
+      <div className="frame p-5 mb-5">
         <div className="flex gap-3 mb-4">
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
             placeholder="Search statutes, sections, judgments, legal principles..."
-            className="flex-1 bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white transition-colors"
+            className="field min-w-0 flex-1 px-4 py-2.5"
           />
           <button
             onClick={() => handleSearch()}
             disabled={!query.trim() || searchMutation.isPending}
-            className="bg-white text-black font-semibold px-6 py-2.5 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50"
+            className="cut-btn text-black font-semibold px-6 py-2.5 text-sm disabled:opacity-50"
           >
             {searchMutation.isPending ? 'Searching...' : 'Search'}
           </button>
@@ -74,10 +75,10 @@ export default function LegalResearch() {
         )}
 
         <div className="flex flex-wrap gap-2">
-          <span className="text-xs text-gray-600">Filter:</span>
+          <span className="text-xs text-gray-400">Filter:</span>
           <button
             onClick={() => setCategory(undefined)}
-            className={`text-xs px-2.5 py-1 rounded-full transition-colors ${!category ? 'bg-white text-black' : 'bg-zinc-800 text-gray-400 hover:text-white'}`}
+            className={`text-xs px-2.5 py-1 rounded-sm transition-colors ${!category ? 'bg-white text-black' : 'bg-zinc-800 text-gray-400 hover:text-white'}`}
           >
             All
           </button>
@@ -85,9 +86,9 @@ export default function LegalResearch() {
             <button
               key={cat.id}
               onClick={() => setCategory(cat.id === category ? undefined : cat.id)}
-              className={`text-xs px-2.5 py-1 rounded-full transition-colors ${category === cat.id ? 'bg-white text-black' : 'bg-zinc-800 text-gray-400 hover:text-white'}`}
+              className={`text-xs px-2.5 py-1 rounded-sm transition-colors ${category === cat.id ? 'bg-white text-black' : 'bg-zinc-800 text-gray-400 hover:text-white'}`}
             >
-              {cat.icon} {cat.label}
+              {cat.label}
             </button>
           ))}
         </div>
@@ -96,13 +97,13 @@ export default function LegalResearch() {
       {/* Quick searches */}
       {results.length === 0 && !searchMutation.isPending && (
         <div className="mb-8">
-          <p className="text-xs text-gray-600 mb-3">Quick searches:</p>
+          <p className="text-xs text-gray-400 mb-3">Quick searches:</p>
           <div className="flex flex-wrap gap-2">
             {QUICK_SEARCHES.map((s) => (
               <button
                 key={s}
                 onClick={() => handleSearch(s)}
-                className="text-xs bg-zinc-900 border border-zinc-800 text-gray-400 px-3 py-1.5 rounded-full hover:border-zinc-600 hover:text-white transition-colors"
+                className="text-xs bg-zinc-900 border border-zinc-800 text-gray-400 px-3 py-1.5 rounded-sm hover:border-zinc-600 hover:text-white transition-colors"
               >
                 {s}
               </button>
@@ -112,17 +113,17 @@ export default function LegalResearch() {
       )}
 
       {searchMutation.isPending && (
-        <div className="text-center py-12 text-gray-500">
-          <div className="text-4xl mb-3 animate-pulse">🔍</div>
+        <div className="text-center py-12 text-gray-400">
+          <Search className="h-9 w-9 text-gold mx-auto mb-4 animate-pulse" aria-hidden="true" />
           <p>Searching Indian legal database...</p>
         </div>
       )}
 
       {/* AI Summary */}
       {aiSummary && (
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 mb-5">
+        <div className="frame p-5 mb-5">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-sm">🤖</span>
+            <Sparkles className="h-4 w-4 text-gold" aria-hidden="true" />
             <span className="text-sm font-medium text-white">AI Legal Summary</span>
           </div>
           <p className="text-gray-400 text-sm leading-relaxed whitespace-pre-wrap">{aiSummary}</p>
@@ -132,28 +133,28 @@ export default function LegalResearch() {
       {/* Results */}
       {results.length > 0 && (
         <div>
-          <p className="text-xs text-gray-500 mb-3">{results.length} results for "{query}"</p>
+          <p className="text-xs text-gray-400 mb-3">{results.length} results for "{query}"</p>
           <div className="space-y-3">
             {results.map((result, i) => (
-              <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+              <div key={i} className="frame frame-hover">
                 <div
-                  className="p-5 cursor-pointer hover:bg-zinc-800 transition-colors"
+                  className="p-5 cursor-pointer"
                   onClick={() => setExpandedIdx(expandedIdx === i ? null : i)}
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs bg-zinc-800 text-gray-500 px-2 py-0.5 rounded-full capitalize">
+                        <span className="text-xs bg-zinc-800 text-gray-400 px-2 py-0.5 rounded-sm capitalize">
                           {result.category}
                         </span>
                         {result.source && (
-                          <span className="text-xs text-gray-600">{result.source}</span>
+                          <span className="text-xs text-gray-400">{result.source}</span>
                         )}
                       </div>
-                      <h3 className="font-medium text-white">{result.title}</h3>
-                      <p className="text-gray-500 text-sm mt-1 line-clamp-2">{result.content}</p>
+                      <h3 className="font-sans font-semibold text-white">{result.title}</h3>
+                      <p className="text-gray-400 text-sm mt-1 line-clamp-2">{result.content}</p>
                     </div>
-                    <span className="text-gray-600 ml-4 flex-shrink-0">{expandedIdx === i ? '▲' : '▼'}</span>
+                    <span className="text-gray-400 ml-4 flex-shrink-0">{expandedIdx === i ? '▲' : '▼'}</span>
                   </div>
                 </div>
 
@@ -166,7 +167,7 @@ export default function LegalResearch() {
                           <button
                             key={kw}
                             onClick={() => handleSearch(kw)}
-                            className="text-xs bg-zinc-800 hover:bg-zinc-700 text-gray-400 px-2.5 py-1 rounded-full transition-colors"
+                            className="text-xs bg-zinc-800 hover:bg-zinc-700 text-gray-400 px-2.5 py-1 rounded-sm transition-colors"
                           >
                             {kw}
                           </button>
@@ -182,7 +183,7 @@ export default function LegalResearch() {
       )}
 
       {searchMutation.isSuccess && results.length === 0 && (
-        <div className="text-center py-12 bg-zinc-900 border border-zinc-800 rounded-2xl text-gray-500">
+        <div className="frame text-center py-12 text-gray-400">
           <p>No results found. Try different keywords.</p>
         </div>
       )}

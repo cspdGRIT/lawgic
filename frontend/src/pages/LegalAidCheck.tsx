@@ -1,3 +1,4 @@
+import { CircleCheck, Info } from 'lucide-react'
 import { useState } from 'react'
 import { legalAidAPI } from '../lib/api'
 
@@ -50,7 +51,7 @@ export default function LegalAidCheck() {
     <div className="max-w-2xl mx-auto">
       <div className="text-center mb-8">
         <h1 className="font-serif text-2xl font-bold text-white mb-2">Free Legal Aid Check</h1>
-        <p className="text-gray-500 text-sm">
+        <p className="text-gray-400 text-sm">
           India runs a real, government-funded free legal aid program — the National Legal Services
           Authority (NALSA). Many people who qualify have never heard of it. Answer a few questions to
           see if you likely do.
@@ -58,12 +59,12 @@ export default function LegalAidCheck() {
       </div>
 
       {!result ? (
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-4">
-          <p className="text-xs text-gray-600">
+        <div className="frame p-6 space-y-4">
+          <p className="text-xs text-gray-400">
             Nothing here is saved or sent anywhere except to compute this result — these answers aren't stored.
           </p>
           {error && (
-            <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">{error}</div>
+            <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">{error}</div>
           )}
           {CRITERIA.map((c) => (
             <label key={c.key} className="flex items-center gap-3 text-sm text-gray-300 cursor-pointer">
@@ -84,16 +85,16 @@ export default function LegalAidCheck() {
               value={income}
               onChange={(e) => setIncome(e.target.value)}
               placeholder="e.g. 200000"
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white transition-colors"
+              className="field px-4 py-2.5"
             />
           </div>
 
           <div>
             <label className="block text-sm text-gray-400 mb-1.5">Which court would your matter go to?</label>
-            <select
+            <select aria-label="Which court would your matter go to?"
               value={forum}
               onChange={(e) => setForum(e.target.value as typeof forum)}
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white transition-colors"
+              className="field px-4 py-2.5"
             >
               <option value="high_court_or_below">District Court / High Court</option>
               <option value="supreme_court">Supreme Court</option>
@@ -103,17 +104,17 @@ export default function LegalAidCheck() {
           <button
             onClick={handleCheck}
             disabled={loading}
-            className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50"
+            className="cut-btn w-full text-black font-semibold py-3 text-sm disabled:opacity-50"
           >
             {loading ? 'Checking...' : 'Check eligibility'}
           </button>
         </div>
       ) : (
         <div className="space-y-4">
-          <div className={`rounded-2xl p-6 text-center border ${
+          <div className={`rounded-sm p-6 text-center border ${
             result.eligible ? 'bg-green-950 border-green-800' : 'bg-zinc-900 border-zinc-800'
           }`}>
-            <div className="text-4xl mb-3">{result.eligible ? '✅' : 'ℹ️'}</div>
+            {result.eligible ? <CircleCheck className="h-9 w-9 text-green-400 mx-auto mb-3" aria-hidden="true" /> : <Info className="h-9 w-9 text-gold mx-auto mb-3" aria-hidden="true" />}
             <h2 className="font-serif text-lg font-bold text-white mb-2">
               {result.eligible ? 'You likely qualify for free legal aid' : 'You may not automatically qualify'}
             </h2>
@@ -121,8 +122,8 @@ export default function LegalAidCheck() {
           </div>
 
           {result.matched_criteria.length > 0 && (
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-              <h3 className="font-medium text-white mb-3 text-sm">Matched criteria</h3>
+            <div className="frame p-5">
+              <h3 className="font-sans font-semibold text-white mb-3 text-sm">Matched criteria</h3>
               <ul className="space-y-1.5">
                 {result.matched_criteria.map((c, i) => (
                   <li key={i} className="text-gray-400 text-sm flex gap-2"><span className="text-green-500 flex-shrink-0">✓</span>{c}</li>
@@ -131,17 +132,17 @@ export default function LegalAidCheck() {
             </div>
           )}
 
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-            <h3 className="font-medium text-white mb-2 text-sm">Contact NALSA directly</h3>
+          <div className="frame p-5">
+            <h3 className="font-sans font-semibold text-white mb-2 text-sm">Contact NALSA directly</h3>
             <p className="text-gray-400 text-sm mb-3">
               This check is guidance, not a determination — only your local Legal Services Authority can confirm
               eligibility and assign you a free lawyer.
             </p>
             <div className="flex flex-wrap gap-3 text-sm">
-              <a href={`tel:${result.helpline}`} className="bg-white text-black font-semibold px-4 py-2 rounded-lg">
+              <a href={`tel:${result.helpline}`} className="cut-btn text-black font-semibold px-4 py-2">
                 Call {result.helpline} (toll-free)
               </a>
-              <a href={result.website} target="_blank" rel="noreferrer" className="bg-zinc-800 border border-zinc-700 text-white px-4 py-2 rounded-lg">
+              <a href={result.website} target="_blank" rel="noreferrer" className="cut-btn cut-btn-dark text-white px-4 py-2">
                 Visit nalsa.gov.in
               </a>
             </div>
@@ -149,7 +150,7 @@ export default function LegalAidCheck() {
 
           <button
             onClick={() => { setResult(null); setForm({}); setIncome('') }}
-            className="text-sm text-gray-500 hover:text-white transition-colors"
+            className="text-sm text-gray-400 hover:text-white transition-colors"
           >
             ← Check again
           </button>

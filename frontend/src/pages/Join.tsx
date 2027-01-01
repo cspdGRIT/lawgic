@@ -7,7 +7,7 @@ import { useAuthStore } from '../store'
 import type { InviteOffer } from '../types'
 
 const INPUT =
-  'w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors'
+  'field px-4 py-3'
 
 export default function Join() {
   // The token sits after the # so browsers never send it to the web host or in a Referer.
@@ -56,7 +56,7 @@ export default function Join() {
           <p className="mt-3 text-gray-400 text-sm">You've been invited to Lawgic</p>
         </div>
 
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
+        <div className="frame p-8">
           {problem ? (
             <div className="text-center">
               <p className="text-white text-sm">{problem}</p>
@@ -65,15 +65,15 @@ export default function Join() {
               </Link>
             </div>
           ) : isLoading || !offer ? (
-            <p className="text-gray-500 text-sm text-center">Checking your invite...</p>
+            <p className="text-gray-400 text-sm text-center">Checking your invite...</p>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="bg-black border border-zinc-800 rounded-xl p-4">
+              <div className="bg-black border border-zinc-800 rounded-sm p-4">
                 <p className="text-white text-sm font-medium">What's included</p>
                 <ul className="mt-2 space-y-1 text-sm text-gray-400">
                   {describeLimits(offer.limits).map((line) => <li key={line}>{line}</li>)}
                 </ul>
-                <p className="mt-3 text-xs text-gray-500">
+                <p className="mt-3 text-xs text-gray-400">
                   {offer.access_days
                     ? `Lasts ${offer.access_days} days, then your account moves to the Free plan.`
                     : 'No end date.'}
@@ -86,7 +86,7 @@ export default function Join() {
                 </p>
               )}
               {error && (
-                <div role="alert" className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">{error}</div>
+                <div role="alert" className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">{error}</div>
               )}
 
               <div>
@@ -107,7 +107,7 @@ export default function Join() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50"
+                className="cut-btn w-full text-black font-semibold py-3 text-sm disabled:opacity-50"
               >
                 {loading ? 'Creating account...' : 'Create account'}
               </button>

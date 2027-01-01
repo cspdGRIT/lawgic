@@ -2,7 +2,7 @@ import { FEATURES } from '../lib/features'
 import type { AccessOffer, FeatureLimits } from '../types'
 
 export const INPUT =
-  'w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-white transition-colors'
+  'field px-3 py-2'
 
 export const DEFAULT_OFFER: AccessOffer = { plan: 'pro', features: null, user_type: 'client', access_days: 30 }
 
@@ -69,7 +69,7 @@ export function OfferFields({ offer, onChange }: { offer: AccessOffer; onChange:
       </div>
 
       {!offer.plan && (
-        <fieldset className="border border-zinc-800 rounded-xl p-4 space-y-3">
+        <fieldset className="border border-zinc-800 rounded-sm p-4 space-y-3">
           <legend className="text-xs text-gray-400 px-1">Features and monthly limits (-1 = unlimited)</legend>
           {FEATURES.filter((f) => offer.user_type === 'client' || f.key !== 'lawyer_matches').map(({ key, label }) => (
             <div key={key} className="flex items-center justify-between gap-4">

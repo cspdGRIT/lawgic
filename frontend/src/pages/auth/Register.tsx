@@ -88,14 +88,14 @@ export default function Register() {
           <div className="text-center mb-10">
             <Link to="/" className="inline-block">
               <span className="font-serif text-3xl font-bold text-white">Lawgic</span>
-              <span className="text-xs ml-2 text-gray-500 uppercase tracking-widest">AI</span>
+              <span className="text-xs ml-2 text-gray-400 uppercase tracking-widest">AI</span>
             </Link>
             <p className="mt-3 text-gray-400 text-sm">Create your free account</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 space-y-5">
+          <form onSubmit={handleSubmit} className="frame p-8 space-y-5">
             {error && (
-              <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">
+              <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">
                 {error}
               </div>
             )}
@@ -109,7 +109,7 @@ export default function Register() {
                     key={type}
                     type="button"
                     onClick={() => setUserType(type)}
-                    className={`py-2.5 rounded-lg text-sm font-medium capitalize transition-colors ${
+                    className={`py-2.5 rounded-sm text-sm font-medium capitalize transition-colors ${
                       userType === type
                         ? 'bg-white text-black'
                         : 'bg-zinc-800 text-gray-400 hover:bg-zinc-700'
@@ -128,7 +128,7 @@ export default function Register() {
                 value={form.full_name}
                 onChange={(e) => setForm({ ...form, full_name: e.target.value })}
                 required
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors"
+                className="field px-4 py-3"
                 placeholder="Rajesh Kumar"
               />
             </div>
@@ -140,7 +140,7 @@ export default function Register() {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 required
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors"
+                className="field px-4 py-3"
                 placeholder="you@example.com"
               />
             </div>
@@ -151,7 +151,7 @@ export default function Register() {
                 type="tel"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors"
+                className="field px-4 py-3"
                 placeholder="+91 98765 43210"
               />
             </div>
@@ -164,7 +164,7 @@ export default function Register() {
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   required
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors"
+                  className="field px-4 py-3"
                   placeholder="••••••••"
                 />
               </div>
@@ -175,7 +175,7 @@ export default function Register() {
                   value={form.confirm_password}
                   onChange={(e) => setForm({ ...form, confirm_password: e.target.value })}
                   required
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors"
+                  className="field px-4 py-3"
                   placeholder="••••••••"
                 />
               </div>
@@ -184,7 +184,7 @@ export default function Register() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="cut-btn w-full text-black font-semibold py-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? 'Creating account...' : 'Create account'}
             </button>
@@ -193,7 +193,7 @@ export default function Register() {
               <>
                 <div className="flex items-center gap-3">
                   <div className="flex-1 h-px bg-zinc-700" />
-                  <span className="text-xs text-gray-500">or</span>
+                  <span className="text-xs text-gray-400">or</span>
                   <div className="flex-1 h-px bg-zinc-700" />
                 </div>
                 <GoogleSignInButton
@@ -204,9 +204,9 @@ export default function Register() {
               </>
             )}
 
-            <p className="text-center text-sm text-gray-500">
+            <p className="text-center text-sm text-gray-400">
               Already have an account?{' '}
-              <Link to="/login" className="text-white hover:underline">
+              <Link to="/login" className="text-white underline underline-offset-4">
                 Sign in
               </Link>
             </p>

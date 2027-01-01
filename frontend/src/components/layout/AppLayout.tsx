@@ -39,7 +39,7 @@ export default function AppLayout() {
           <button
             onClick={() => setSidebarOpen(true)}
             aria-label="Open menu"
-            className="p-2 rounded-lg text-white hover:bg-zinc-800 transition-colors"
+            className="p-2 rounded-sm text-white hover:bg-zinc-800 transition-colors"
           >
             {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

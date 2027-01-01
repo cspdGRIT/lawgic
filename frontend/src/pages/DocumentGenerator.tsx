@@ -1,3 +1,4 @@
+import { FileText, Lock } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -202,12 +203,12 @@ export default function DocumentGenerator() {
     return (
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center gap-3 mb-6">
-          <button onClick={() => setViewDoc(null)} className="text-gray-500 hover:text-white transition-colors text-sm">← Back</button>
+          <button onClick={() => setViewDoc(null)} className="text-gray-400 hover:text-white transition-colors text-sm">← Back</button>
           <h1 className="font-serif text-xl font-bold text-white">{viewDoc.title}</h1>
         </div>
         <LawUpdateNotice kind="document" id={viewDoc.template_id} />
         {!viewDoc.unlocked && (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 mb-4 flex items-center justify-between gap-4">
+          <div className="frame p-5 mb-4 flex items-center justify-between gap-4">
             <p className="text-gray-400 text-sm">This is a preview — unlock to see the rest and download it.</p>
             <button
               onClick={async () => {
@@ -217,26 +218,26 @@ export default function DocumentGenerator() {
                 })
                 if (doc) { setViewDoc(doc); qc.invalidateQueries({ queryKey: ['documents'] }) }
               }}
-              className="bg-white text-black font-semibold px-4 py-2 rounded-lg text-xs hover:bg-gray-100 transition-colors flex-shrink-0"
+              className="cut-btn cut-btn-sm text-black font-semibold px-4 py-2 text-xs flex-shrink-0"
             >
               Unlock (1 credit)
             </button>
           </div>
         )}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+        <div className="frame p-6">
           <pre className="text-gray-300 text-sm whitespace-pre-wrap leading-relaxed font-mono">{viewDoc.content}</pre>
         </div>
         {viewDoc.unlocked && (
           <div className="flex items-center gap-2 mt-4">
             <button
               onClick={() => downloadPdf(viewDoc.content, viewDoc.title)}
-              className="text-xs bg-white text-black font-semibold hover:bg-gray-100 px-3 py-1.5 rounded-lg transition-colors"
+              className="cut-btn cut-btn-sm text-xs text-black font-semibold px-3 py-1.5"
             >
               Download PDF
             </button>
             <button
               onClick={() => downloadTxt(viewDoc.content, viewDoc.title)}
-              className="text-xs bg-zinc-800 hover:bg-zinc-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors"
+              className="cut-btn cut-btn-dark cut-btn-sm text-xs text-gray-300 px-3 py-1.5"
             >
               .txt
             </button>
@@ -251,10 +252,10 @@ export default function DocumentGenerator() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="font-serif text-2xl font-bold text-white">Document Generator</h1>
-          <p className="text-gray-500 text-sm mt-0.5">AI-drafted legal documents for Indian courts</p>
+          <p className="text-gray-400 text-sm mt-0.5">AI-drafted legal documents for Indian courts</p>
         </div>
         {step > 1 && (
-          <button onClick={handleReset} className="text-gray-500 hover:text-white text-sm transition-colors">
+          <button onClick={handleReset} className="text-gray-400 hover:text-white text-sm transition-colors">
             ← Start over
           </button>
         )}
@@ -267,12 +268,12 @@ export default function DocumentGenerator() {
             <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
               step === n ? 'bg-white text-black' :
               step > n ? 'bg-green-900 text-green-400' :
-              'bg-zinc-800 text-gray-600'
+              'bg-zinc-800 text-gray-400'
             }`}>
               {step > n ? '✓' : n}
             </div>
-            <span className={`text-sm hidden md:block ${step === n ? 'text-white' : 'text-gray-600'}`}>{label}</span>
-            {n < 3 && <span className="text-gray-700 ml-2">→</span>}
+            <span className={`text-sm hidden md:block ${step === n ? 'text-white' : 'text-gray-400'}`}>{label}</span>
+            {n < 3 && <span className="text-gray-400 ml-2">→</span>}
           </div>
         ))}
       </div>
@@ -285,7 +286,7 @@ export default function DocumentGenerator() {
               <button
                 key={cat}
                 onClick={() => setCategory(cat)}
-                className={`text-xs px-3 py-1.5 rounded-full transition-colors ${
+                className={`text-xs px-3 py-1.5 rounded-sm transition-colors ${
                   category === cat ? 'bg-white text-black' : 'bg-zinc-900 border border-zinc-800 text-gray-400 hover:text-white'
                 }`}
               >
@@ -299,12 +300,12 @@ export default function DocumentGenerator() {
               <button
                 key={t.id}
                 onClick={() => { setSelectedTemplate(t); setStep(2) }}
-                className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-left hover:border-zinc-600 transition-colors"
+                className="frame frame-sm frame-hover p-4 text-left"
               >
                 <div className="font-medium text-white text-sm mb-1">{t.name}</div>
-                <div className="text-gray-500 text-xs leading-relaxed">{t.description}</div>
+                <div className="text-gray-400 text-xs leading-relaxed">{t.description}</div>
                 {t.fields?.length > 0 && (
-                  <div className="mt-2 text-xs text-gray-700">{t.fields.length} fields required</div>
+                  <div className="mt-2 text-xs text-gray-400">{t.fields.length} fields required</div>
                 )}
               </button>
             ))}
@@ -313,24 +314,24 @@ export default function DocumentGenerator() {
           {/* My documents */}
           {documents.length > 0 && (
             <div className="mt-10">
-              <h2 className="text-sm font-medium text-gray-400 uppercase tracking-widest mb-4">My Documents</h2>
+              <h2 className="mb-4 font-sans font-semibold text-white">My Documents</h2>
               <div className="space-y-2">
                 {documents.map((d: any) => (
                   <div
                     key={d.id}
-                    className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:border-zinc-600 transition-colors"
+                    className="frame frame-sm frame-hover p-4 flex items-center justify-between cursor-pointer"
                     onClick={() => setViewDoc(d)}
                   >
                     <div>
                       <div className="font-medium text-white text-sm">{d.title}</div>
-                      <div className="text-gray-500 text-xs mt-0.5">{d.document_type} · {formatDate(d.created_at)}</div>
+                      <div className="text-gray-400 text-xs mt-0.5">{d.document_type} · {formatDate(d.created_at)}</div>
                     </div>
                     <div className="flex items-center gap-2 ml-3 flex-shrink-0">
                       {d.is_ai_generated && !d.unlocked && (
-                        <span className="text-xs bg-yellow-950 text-yellow-400 px-2 py-0.5 rounded-full">🔒 Preview</span>
+                        <span className="inline-flex items-center gap-1 text-xs bg-yellow-950 text-yellow-400 px-2 py-0.5 rounded-sm"><Lock className="h-3 w-3" aria-hidden="true" /> Preview</span>
                       )}
                       {d.is_ai_generated && (
-                        <span className="text-xs bg-zinc-800 text-gray-400 px-2 py-0.5 rounded-full">AI</span>
+                        <span className="text-xs bg-zinc-800 text-gray-400 px-2 py-0.5 rounded-sm">AI</span>
                       )}
                     </div>
                   </div>
@@ -344,15 +345,15 @@ export default function DocumentGenerator() {
       {/* Step 2: Form */}
       {step === 2 && selectedTemplate && (
         <div className="max-w-2xl">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 mb-5">
-            <h2 className="font-medium text-white mb-1">{selectedTemplate.name}</h2>
-            <p className="text-gray-500 text-sm">{selectedTemplate.description}</p>
+          <div className="frame p-6 mb-5">
+            <h2 className="font-sans font-semibold text-white mb-1">{selectedTemplate.name}</h2>
+            <p className="text-gray-400 text-sm">{selectedTemplate.description}</p>
           </div>
 
           <LawUpdateNotice kind="document" id={selectedTemplate.id} />
 
           {(location.state as any)?.prefillFacts && (
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 mb-4 text-xs text-gray-400">
+            <div className="frame frame-sm px-4 py-2.5 mb-4 text-xs text-gray-400">
               We've carried over what you described in Issue Navigator into the relevant field below —
               check it, then just fill in the names and dates only you know.
             </div>
@@ -370,14 +371,14 @@ export default function DocumentGenerator() {
                       value={formData[field] || ''}
                       onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
                       rows={3}
-                      className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white transition-colors resize-none"
+                      className="field px-4 py-2.5 resize-none"
                       placeholder={`Enter ${label.toLowerCase()}...`}
                     />
                   ) : (
                     <input
                       value={formData[field] || ''}
                       onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
-                      className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white transition-colors"
+                      className="field px-4 py-2.5"
                       placeholder={`Enter ${label.toLowerCase()}...`}
                     />
                   )}
@@ -388,7 +389,7 @@ export default function DocumentGenerator() {
 
           <button
             onClick={handleGenerate}
-            className="w-full bg-white text-black font-semibold py-3 rounded-xl text-sm hover:bg-gray-100 transition-colors"
+            className="cut-btn w-full text-black font-semibold py-3 text-sm"
           >
             Generate Document with AI →
           </button>
@@ -399,15 +400,15 @@ export default function DocumentGenerator() {
       {step === 3 && (
         <div>
           {isGenerating && !streaming && (
-            <div className="text-center py-12 text-gray-500">
-              <div className="text-4xl mb-4 animate-bounce">📄</div>
+            <div className="text-center py-12 text-gray-400">
+              <FileText className="h-9 w-9 text-gold mx-auto mb-4 animate-pulse" aria-hidden="true" />
               <p>AI is drafting your document...</p>
             </div>
           )}
 
           {!isGenerating && genError && !streaming && (
             <div className="text-center py-12">
-              <div className="bg-red-950 border border-red-800 text-red-300 rounded-xl px-4 py-3 text-sm mb-4 inline-block">{genError}</div>
+              <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm mb-4 inline-block rounded-sm">{genError}</div>
               <div>
                 <button onClick={() => setStep(2)} className="text-sm text-gray-400 hover:text-white transition-colors">
                   ← Back to form
@@ -428,32 +429,32 @@ export default function DocumentGenerator() {
                 </div>
                 {!isGenerating && docUnlocked && (
                   <div className="flex items-center gap-2">
-                    <button onClick={downloadDoc} className="text-xs bg-white text-black font-semibold hover:bg-gray-100 px-3 py-1.5 rounded-lg transition-colors">
+                    <button onClick={downloadDoc} className="cut-btn cut-btn-sm text-xs text-black font-semibold px-3 py-1.5">
                       Download PDF
                     </button>
-                    <button onClick={() => downloadTxt(streaming, selectedTemplate?.name || 'document')} className="text-xs bg-zinc-800 hover:bg-zinc-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors">
+                    <button onClick={() => downloadTxt(streaming, selectedTemplate?.name || 'document')} className="cut-btn cut-btn-dark cut-btn-sm text-xs text-gray-300 px-3 py-1.5">
                       .txt
                     </button>
                   </div>
                 )}
               </div>
-              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 max-h-[60vh] overflow-y-auto">
-                <pre className="text-gray-300 text-sm whitespace-pre-wrap leading-relaxed font-mono">
+              <div className="frame p-1.5">
+                <pre tabIndex={0} aria-label="Document text" className="p-5 max-h-[60vh] overflow-y-auto text-gray-300 text-sm whitespace-pre-wrap leading-relaxed font-mono">
                   {streaming}
                   {isGenerating && <span className="animate-pulse">▋</span>}
                 </pre>
               </div>
 
               {!isGenerating && !docUnlocked && (
-                <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 mt-4 text-center">
+                <div className="frame p-5 mt-4 text-center">
                   <p className="text-gray-400 text-sm mb-3">That's a preview of the real draft — unlock to see the rest and download it.</p>
                   {unlockError && (
-                    <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm mb-3">{unlockError}</div>
+                    <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm mb-3 rounded-sm">{unlockError}</div>
                   )}
                   <button
                     onClick={handleUnlockDoc}
                     disabled={isUnlocking}
-                    className="bg-white text-black font-semibold px-6 py-2.5 rounded-xl text-sm hover:bg-gray-100 transition-colors disabled:opacity-50"
+                    className="cut-btn text-black font-semibold px-6 py-2.5 text-sm disabled:opacity-50"
                   >
                     {isUnlocking ? 'Unlocking...' : 'Unlock full document (1 credit)'}
                   </button>
@@ -462,7 +463,7 @@ export default function DocumentGenerator() {
 
               {!isGenerating && (
                 <div className="flex gap-3 mt-4">
-                  <button onClick={handleReset} className="flex-1 bg-zinc-900 border border-zinc-800 text-white font-semibold py-3 rounded-xl text-sm hover:bg-zinc-800 transition-colors">
+                  <button onClick={handleReset} className="frame frame-sm frame-hover flex-1 text-white font-semibold py-3 text-sm">
                     Generate Another
                   </button>
                 </div>

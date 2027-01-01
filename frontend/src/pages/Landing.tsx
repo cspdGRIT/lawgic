@@ -143,7 +143,7 @@ export default function Landing() {
             <Link to="/login" className="frame frame-sm [--cut:10px] [--frame-cut:10px] text-white font-semibold px-8 py-3.5 text-sm">
               Sign in
             </Link>
-            <Link to="/login?mode=explore" className="text-gray-300 font-semibold px-8 py-3.5 rounded-xl hover:text-white hover:bg-zinc-900 transition-colors text-sm">
+            <Link to="/login?mode=explore" className="text-gray-300 font-semibold px-8 py-3.5 rounded-sm hover:text-white hover:bg-zinc-900 transition-colors text-sm">
               Just explore
             </Link>
           </div>

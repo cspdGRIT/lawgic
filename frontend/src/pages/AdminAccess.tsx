@@ -7,18 +7,18 @@ import { formatDate } from '../lib/utils'
 import type { AccessOffer, FeatureLimits, Invite, ManagedUser } from '../types'
 
 const PRIMARY =
-  'bg-white text-black text-sm font-semibold px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-50'
+  'cut-btn text-black text-sm font-semibold px-4 py-2 disabled:opacity-50'
 const SECONDARY =
-  'bg-zinc-800 text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg hover:bg-zinc-700 transition-colors disabled:opacity-50'
-const CARD = 'bg-zinc-900 border border-zinc-800 rounded-2xl p-5'
-const ERROR = 'bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm'
+  'cut-btn cut-btn-dark cut-btn-sm text-gray-300 text-xs font-medium px-3 py-1.5 disabled:opacity-50'
+const CARD = 'frame p-5'
+const ERROR = 'bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm'
 
 const PLAN_NAMES: Record<string, string> = { free: 'Free', pro: 'Pro', firm: 'Firm' }
 
 function OnceOnly({ title, value }: { title: string; value: string }) {
   const [copied, setCopied] = useState(false)
   return (
-    <div role="status" className="bg-green-950 border border-green-900 rounded-xl p-4">
+    <div role="status" className="bg-green-950 border border-green-900 rounded-sm p-4">
       <p className="text-green-300 text-sm font-medium">{title}</p>
       <p className="text-green-400/80 text-xs mt-0.5">Copy it now. It can't be shown again.</p>
       <div className="flex items-center gap-3 mt-3">
@@ -67,7 +67,7 @@ function InviteLinks() {
   return (
     <div className="space-y-6">
       <form className={`${CARD} space-y-4`} onSubmit={(e) => { e.preventDefault(); create.mutate() }}>
-        <h2 className="text-white font-medium">New invite link</h2>
+        <h2 className="font-sans text-white font-semibold">New invite link</h2>
         <OfferFields offer={offer} onChange={setOffer} />
         <div className="grid sm:grid-cols-3 gap-4">
           <Field label="Link expires in (days)">
@@ -89,15 +89,15 @@ function InviteLinks() {
         {create.data && <OnceOnly key={create.data.id} title="Invite link ready" value={inviteUrl(create.data.token)} />}
       </form>
 
-      {isLoading && <p className="text-gray-500 text-sm">Loading...</p>}
-      {invites?.length === 0 && <p className="text-gray-500 text-sm">No invite links yet.</p>}
+      {isLoading && <p className="text-gray-400 text-sm">Loading...</p>}
+      {invites?.length === 0 && <p className="text-gray-400 text-sm">No invite links yet.</p>}
       <div className="space-y-3">
         {invites?.map((i) => (
           <div key={i.id} className={`${CARD} flex items-start justify-between gap-4`}>
             <div className="min-w-0">
               <p className="text-white text-sm font-medium">{i.note || `Link ${i.id}`}</p>
               <AccessSummary plan={i.plan} limits={i.limits} />
-              <p className="text-gray-500 text-xs mt-2">
+              <p className="text-gray-400 text-xs mt-2">
                 {i.use_count} of {i.max_uses} joined · expires {formatDate(i.expires_at)} ·{' '}
                 {i.access_days ? `${i.access_days} days of access` : 'access has no end date'}
               </p>
@@ -105,7 +105,7 @@ function InviteLinks() {
             {i.status === 'active' ? (
               <button className={SECONDARY} disabled={revoke.isPending} onClick={() => revoke.mutate(i.id)}>Revoke</button>
             ) : (
-              <span className="text-xs text-gray-500 capitalize flex-shrink-0">{i.status.replace('_', ' ')}</span>
+              <span className="text-xs text-gray-400 capitalize flex-shrink-0">{i.status.replace('_', ' ')}</span>
             )}
           </div>
         ))}
@@ -162,7 +162,7 @@ function Users() {
   return (
     <div className="space-y-6">
       <form className={`${CARD} space-y-4`} onSubmit={(e) => { e.preventDefault(); create.mutate() }}>
-        <h2 className="text-white font-medium">New test user</h2>
+        <h2 className="font-sans text-white font-semibold">New test user</h2>
         <div className="grid sm:grid-cols-3 gap-4">
           <Field label="Username or email">
             <input className={INPUT} required autoComplete="off" value={login} onChange={(e) => setLogin(e.target.value)} />
@@ -185,18 +185,18 @@ function Users() {
         )}
       </form>
 
-      {isLoading && <p className="text-gray-500 text-sm">Loading...</p>}
-      {users?.length === 0 && <p className="text-gray-500 text-sm">No test users or invited people yet.</p>}
+      {isLoading && <p className="text-gray-400 text-sm">Loading...</p>}
+      {users?.length === 0 && <p className="text-gray-400 text-sm">No test users or invited people yet.</p>}
       <div className="space-y-3">
         {users?.map((u) => (
           <div key={u.id} className={CARD}>
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <p className="text-white text-sm font-medium">
-                  {u.full_name} <span className="text-gray-500 font-normal">{u.login}</span>
+                  {u.full_name} <span className="text-gray-400 font-normal">{u.login}</span>
                 </p>
                 <AccessSummary plan={u.plan} limits={u.limits} />
-                <p className="text-gray-500 text-xs mt-2">
+                <p className="text-gray-400 text-xs mt-2">
                   {u.is_active ? 'Active' : 'Deactivated'} · {u.invite_link_id ? 'joined by link' : 'created by admin'} ·{' '}
                   {accessPeriod(u)}
                 </p>
@@ -232,13 +232,13 @@ export default function AdminAccess() {
   return (
     <div className="max-w-4xl mx-auto">
       <h1 className="font-serif text-2xl font-bold text-white">Users & Invite Links</h1>
-      <p className="text-gray-500 text-sm mt-0.5 mb-6">Offer someone specific features, by link or with a ready-made account</p>
-      <div className="flex bg-zinc-800 rounded-lg p-1 text-sm mb-6 w-fit">
+      <p className="text-gray-400 text-sm mt-0.5 mb-6">Offer someone specific features, by link or with a ready-made account</p>
+      <div className="flex bg-zinc-800 rounded-sm p-1 text-sm mb-6 w-fit">
         {([['links', 'Invite links'], ['users', 'Users']] as const).map(([key, label]) => (
           <button
             key={key}
             onClick={() => setTab(key)}
-            className={`px-4 py-2 rounded-md transition-colors ${
+            className={`px-4 py-2 rounded-sm transition-colors ${
               tab === key ? 'bg-white text-black font-semibold' : 'text-gray-400 hover:text-white'
             }`}
           >
