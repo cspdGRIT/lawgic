@@ -19,7 +19,7 @@ const LegalMap = optional(() => import('../components/graphs/LegalMap'))
 const FEATURES = [
   { icon: Compass, title: 'Describe your issue', desc: 'Say what happened in your own words, in any language. Learn which forum to approach, what to file and what it may cost.' },
   { icon: Scale, title: 'Case analysis', desc: 'Turn your case facts into strengths, risks, strategy and next steps.' },
-  { icon: FileText, title: '29 legal templates', desc: 'From Vakalatnama to PIL, drafted from your details and ready to review before filing.' },
+  { icon: FileText, title: '30 legal templates', desc: 'From Vakalatnama to PIL, drafted from your details and ready to review before filing.' },
   { icon: Search, title: 'Legal research', desc: 'Search Indian laws and judgments, with summaries in plain language.' },
   { icon: Languages, title: '22 Indian languages', desc: 'Ask questions and translate legal text in every scheduled Indian language.' },
   { icon: HeartHandshake, title: 'Free legal aid check', desc: 'See in two minutes whether you may qualify for a government-funded lawyer.' },
@@ -379,6 +379,7 @@ export default function Landing() {
           </p>
           <div className="flex flex-wrap justify-center items-center gap-4">
             <a href="mailto:legala1.associates@gmail.com" className="hover:text-white transition-colors">Contact us</a>
+            <Link to="/cheque-bounce" className="hover:text-white transition-colors">Cheque bounce kit</Link>
             <Link to="/sections" className="hover:text-white transition-colors">Old and new sections</Link>
             <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>

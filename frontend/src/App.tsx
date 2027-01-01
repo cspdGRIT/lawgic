@@ -32,6 +32,7 @@ const Pricing = lazy(() => import('./pages/Pricing'))
 const LegalAidCheck = lazy(() => import('./pages/LegalAidCheck'))
 const RightsCards = lazy(() => import('./pages/RightsCards'))
 const SectionFinder = lazy(() => import('./pages/SectionFinder'))
+const ChequeBounce = lazy(() => import('./pages/ChequeBounce'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const Terms = lazy(() => import('./pages/Terms'))
 
@@ -94,6 +95,7 @@ const ROUTE_TITLES: [string, string][] = [
   ['/access-pending', 'Access Pending'],
   ['/rights', 'Know Your Rights'],
   ['/sections', 'Old and New Section Numbers'],
+  ['/cheque-bounce', 'Cheque Bounce Deadlines and Drafts'],
   ['/privacy', 'Privacy Policy'],
   ['/terms', 'Terms of Service'],
   ['/register', 'Create Account'],
@@ -153,6 +155,7 @@ export default function App() {
             <Route path="/rights" element={<RightsCards />} />
             <Route path="/rights/:slug" element={<RightsCards />} />
             <Route path="/sections" element={<SectionFinder />} />
+            <Route path="/cheque-bounce" element={<ChequeBounce />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route

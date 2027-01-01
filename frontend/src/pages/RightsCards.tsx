@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { RIGHTS_CARDS } from '../data/rightsCards'
 import { useAuthStore } from '../store'
 
-function ShareButton({ title, url }: { title: string; url: string }) {
+export function ShareButton({ title, url }: { title: string; url: string }) {
   async function share() {
     if (navigator.share) {
       try {
@@ -72,6 +72,13 @@ function CardDetail({ slug }: { slug: string }) {
       </div>
 
       <p className="text-xs text-gray-400 mb-6">Relevant law: {card.law}</p>
+
+      {slug === 'cheque-bounce' && (
+        <p className="text-sm text-gray-300 mb-6">
+          <Link to="/cheque-bounce" className="text-white underline underline-offset-4">Work out your exact deadlines</Link>{' '}
+          and draft the notice. The calculator is free, with no account needed.
+        </p>
+      )}
 
       <div className="flex items-center gap-3 mb-8">
         <ShareButton title={card.title} url={url} />

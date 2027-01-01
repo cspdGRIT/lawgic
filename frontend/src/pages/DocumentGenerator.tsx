@@ -6,6 +6,8 @@ import { documentsAPI, getSSEUrl, getAccessToken } from '../lib/api'
 import { readEvents } from '../lib/sse'
 import { formatDate } from '../lib/utils'
 import LawUpdateNotice from '../components/LawUpdateNotice'
+import { clearDraft, readDraft } from '../lib/draftHandoff'
+import { CHEQUE_FIELDS } from '../data/chequeFields'
 
 function isLongField(field: string): boolean {
   return field.includes('fact') || field.includes('detail') || field.includes('ground') || field.includes('description')
@@ -51,7 +53,7 @@ type Step = 1 | 2 | 3
 const CATEGORIES = ['All', 'Criminal', 'Civil', 'Family', 'Property', 'Consumer', 'Corporate', 'Constitutional']
 
 function getTemplateCategory(id: string): string {
-  if (['bail_application', 'anticipatory_bail', 'fir_complaint', 'vakalatnama'].includes(id)) return 'Criminal'
+  if (['bail_application', 'anticipatory_bail', 'fir_complaint', 'vakalatnama', 'cheque_bounce_complaint'].includes(id)) return 'Criminal'
   if (['rental_agreement', 'sale_deed', 'leave_license', 'agreement_to_sell'].includes(id)) return 'Property'
   if (['divorce_mutual', 'divorce_contested', 'child_custody'].includes(id)) return 'Family'
   if (['consumer_complaint', 'rera_complaint'].includes(id)) return 'Consumer'
@@ -114,6 +116,19 @@ export default function DocumentGenerator() {
     }
     setStep(2)
   }, [location.state, templates, selectedTemplate])
+
+  // The same handoff from the public cheque bounce page, where the visitor may have had
+  // to sign in on the way here.
+  useEffect(() => {
+    const draft = readDraft()
+    if (!draft || templates.length === 0) return
+    clearDraft()
+    const match = templates.find((t: any) => t.id === draft.templateId)
+    if (!match) return
+    setSelectedTemplate(match)
+    setFormData(draft.form)
+    setStep(2)
+  }, [templates])
 
   async function handleGenerate() {
     if (!selectedTemplate) return
@@ -252,7 +267,7 @@ export default function DocumentGenerator() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="font-serif text-2xl font-bold text-white">Document Generator</h1>
-          <p className="text-gray-400 text-sm mt-0.5">AI-drafted legal documents for Indian courts</p>
+          <p className="text-gray-400 text-sm mt-0.5">Draft legal documents for Indian courts</p>
         </div>
         {step > 1 && (
           <button onClick={handleReset} className="text-gray-400 hover:text-white text-sm transition-colors">
@@ -327,7 +342,7 @@ export default function DocumentGenerator() {
                       <div className="text-gray-400 text-xs mt-0.5">{d.document_type} · {formatDate(d.created_at)}</div>
                     </div>
                     <div className="flex items-center gap-2 ml-3 flex-shrink-0">
-                      {d.is_ai_generated && !d.unlocked && (
+                      {!d.unlocked && (
                         <span className="inline-flex items-center gap-1 text-xs bg-yellow-950 text-yellow-400 px-2 py-0.5 rounded-sm"><Lock className="h-3 w-3" aria-hidden="true" /> Preview</span>
                       )}
                       {d.is_ai_generated && (
@@ -360,13 +375,24 @@ export default function DocumentGenerator() {
 
           <div className="space-y-4 mb-6">
             {selectedTemplate.fields?.map((field: string) => {
-              const label = field.replace(/_/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase())
-              const isLong = field.includes('fact') || field.includes('detail') || field.includes('ground') || field.includes('description')
+              const info = selectedTemplate.fixed ? CHEQUE_FIELDS[field] : undefined
+              const label = info?.label ?? field.replace(/_/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase())
+              const isDate = field === 'incident_date' || (selectedTemplate.fixed && field.endsWith('_date'))
               return (
                 <div key={field}>
-                  <label className="block text-sm text-gray-400 mb-1.5">{label}</label>
-                  {isLong ? (
+                  <label htmlFor={`field-${field}`} className="block text-sm text-gray-400 mb-1.5">{label}</label>
+                  {info?.options ? (
+                    <select
+                      id={`field-${field}`}
+                      value={formData[field] || info.options[0]}
+                      onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
+                      className="field px-4 py-2.5 [color-scheme:dark]"
+                    >
+                      {info.options.map((o) => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : isLongField(field) ? (
                     <textarea
+                      id={`field-${field}`}
                       value={formData[field] || ''}
                       onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
                       rows={3}
@@ -375,14 +401,15 @@ export default function DocumentGenerator() {
                     />
                   ) : (
                     <input
-                      type={field === 'incident_date' ? 'date' : 'text'}
-                      aria-label={label}
+                      id={`field-${field}`}
+                      type={isDate ? 'date' : 'text'}
                       value={formData[field] || ''}
                       onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
                       className="field px-4 py-2.5 [color-scheme:dark]"
                       placeholder={`Enter ${label.toLowerCase()}...`}
                     />
                   )}
+                  {info?.help && <p className="text-xs text-gray-400 mt-1.5">{info.help}</p>}
                   {field === 'incident_date' && (
                     <p className="text-xs text-gray-400 mt-1.5">This decides which law applies: the IPC before 1 July 2024, the BNS from that date.</p>
                   )}
@@ -395,7 +422,7 @@ export default function DocumentGenerator() {
             onClick={handleGenerate}
             className="cut-btn w-full text-black font-semibold py-3 text-sm"
           >
-            Generate Document with AI →
+            {selectedTemplate.fixed ? 'Create draft' : 'Generate Document with AI →'}
           </button>
         </div>
       )}
@@ -406,7 +433,7 @@ export default function DocumentGenerator() {
           {isGenerating && !streaming && (
             <div className="text-center py-12 text-gray-400">
               <FileText className="h-9 w-9 text-gold mx-auto mb-4 animate-pulse" aria-hidden="true" />
-              <p>AI is drafting your document...</p>
+              <p>{selectedTemplate?.fixed ? 'Filling in your draft...' : 'AI is drafting your document...'}</p>
             </div>
           )}
 
