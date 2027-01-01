@@ -206,7 +206,7 @@ export default function DocumentGenerator() {
           <button onClick={() => setViewDoc(null)} className="text-gray-400 hover:text-white transition-colors text-sm">← Back</button>
           <h1 className="font-serif text-xl font-bold text-white">{viewDoc.title}</h1>
         </div>
-        <LawUpdateNotice kind="document" id={viewDoc.template_id} />
+        <LawUpdateNotice templateId={viewDoc.template_id} createdAt={viewDoc.created_at} />
         {!viewDoc.unlocked && (
           <div className="frame p-5 mb-4 flex items-center justify-between gap-4">
             <p className="text-gray-400 text-sm">This is a preview — unlock to see the rest and download it.</p>
@@ -350,7 +350,6 @@ export default function DocumentGenerator() {
             <p className="text-gray-400 text-sm">{selectedTemplate.description}</p>
           </div>
 
-          <LawUpdateNotice kind="document" id={selectedTemplate.id} />
 
           {(location.state as any)?.prefillFacts && (
             <div className="frame frame-sm px-4 py-2.5 mb-4 text-xs text-gray-400">
@@ -376,11 +375,16 @@ export default function DocumentGenerator() {
                     />
                   ) : (
                     <input
+                      type={field === 'incident_date' ? 'date' : 'text'}
+                      aria-label={label}
                       value={formData[field] || ''}
                       onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
-                      className="field px-4 py-2.5"
+                      className="field px-4 py-2.5 [color-scheme:dark]"
                       placeholder={`Enter ${label.toLowerCase()}...`}
                     />
+                  )}
+                  {field === 'incident_date' && (
+                    <p className="text-xs text-gray-400 mt-1.5">This decides which law applies: the IPC before 1 July 2024, the BNS from that date.</p>
                   )}
                 </div>
               )
@@ -419,7 +423,6 @@ export default function DocumentGenerator() {
 
           {streaming && (
             <div>
-              <LawUpdateNotice kind="document" id={selectedTemplate?.id} />
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   {isGenerating && <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />}

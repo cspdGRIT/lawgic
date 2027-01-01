@@ -6,6 +6,7 @@ from app.agents.research_agent import legal_research_node
 from app.agents.translator_agent import translation_node
 from app.agents.lawyer_agent import lawyer_matching_node
 from app.services.claude import get_claude_response
+from app.services.law_versions import section_notes
 from app.services.llm import AI_UNAVAILABLE
 
 INTENT_SYSTEM = """You are an intent classifier for Lawgic, an Indian legal AI platform.
@@ -47,7 +48,7 @@ async def general_response_node(state: AgentState, db=None) -> AgentState:
     logs = list(state.get("agent_logs", []))
     logs.append("general_agent: Handling general query")
 
-    messages = [{"role": "user", "content": query}]
+    messages = [{"role": "user", "content": query + section_notes(query)}]
     try:
         response = await get_claude_response(messages, system=SYSTEM_PROMPT)
         return {**state, "final_response": response, "confidence_score": 0.8, "agent_logs": logs}

@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { LayoutDashboard, Compass, Bot, Scale, FileText, Users, Search, GraduationCap, LogOut, CreditCard, Zap, ShieldCheck, HeartHandshake, BookOpenCheck, UserPlus } from 'lucide-react'
+import { LayoutDashboard, Compass, Bot, Scale, FileText, Users, Search, GraduationCap, LogOut, CreditCard, Zap, ShieldCheck, HeartHandshake, BookOpenCheck, ArrowLeftRight, UserPlus } from 'lucide-react'
 import { useAppStore } from '../../store';
 import { paymentsAPI, authAPI } from '../../lib/api';
 import { useAccess, usePendingRequests } from '../../lib/features';
@@ -25,6 +25,7 @@ const navItems = [
   { to: '/research', feature: 'research', icon: Search, label: 'Legal Research' },
   { to: '/education', icon: GraduationCap, label: 'Education' },
   { to: '/rights', icon: BookOpenCheck, label: 'Know Your Rights' },
+  { to: '/sections', icon: ArrowLeftRight, label: 'Old & New Sections' },
   { to: '/pricing', icon: CreditCard, label: 'Plans & Billing' },
 ];
 

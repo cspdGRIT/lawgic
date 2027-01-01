@@ -46,6 +46,14 @@ const PROMISES = [
 ]
 
 // Public page: no enrolment or membership numbers, contact details, or links to pages that show them.
+// Never add the real values for the hidden rows: this repository is public.
+const MEMBER_RECORD: [string, string | null][] = [
+  ['Membership', 'Life member'],
+  ['Membership ID', null],
+  ['Enrolment number', null],
+  ['Phone, email, address', null],
+]
+
 const PEOPLE = [
   { name: 'Darshan Cindula', initials: 'DC', role: 'Founder', detail: 'BTech in Computer Science and Engineering, IIT Kanpur, 2009' },
   { name: 'C Saipriyadarshan', initials: 'CS', role: 'Legal adviser', detail: 'Advocate, enrolled in Telangana' },
@@ -283,6 +291,21 @@ export default function Landing() {
               </li>
             ))}
           </ul>
+          <figure className="frame p-6 sm:p-7 lg:col-start-2 lg:-mt-6">
+            <figcaption className="mb-5">
+              <span className="block font-sans font-semibold text-white">Telangana High Court Advocates' Association</span>
+              <span className="block text-sm text-gold mt-1">Member record: C Saipriyadarshan</span>
+            </figcaption>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-sm">
+              {MEMBER_RECORD.map(([label, value]) => (
+                <div key={label} className="contents">
+                  <dt className="text-gray-400">{label}</dt>
+                  <dd className="text-white">{value ?? <><span aria-hidden="true" className="tracking-widest text-gray-400">••••••••</span><span className="sr-only">Hidden</span></>}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-xs text-gray-400 mt-5">Copied from the association's website on 1 January 2027. Private details are hidden.</p>
+          </figure>
         </div>
       </section>
 
@@ -355,6 +378,8 @@ export default function Landing() {
             Lawgic provides AI-assisted legal information, not legal advice. For complex matters, consult a qualified advocate.
           </p>
           <div className="flex flex-wrap justify-center items-center gap-4">
+            <a href="mailto:legala1.associates@gmail.com" className="hover:text-white transition-colors">Contact us</a>
+            <Link to="/sections" className="hover:text-white transition-colors">Old and new sections</Link>
             <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
             <span>© {new Date().getFullYear()} Lawgic</span>

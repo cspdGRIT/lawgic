@@ -17,6 +17,7 @@ from app.agents.document_agent import TEMPLATES
 from app.agents.lawyer_agent import lawyer_matching_node
 from app.agents.state import AgentState
 from app.services.claude import get_claude_response
+from app.services.law_versions import CURRENT_LAW, section_notes
 
 # Same taxonomy the manual "New Case" form uses (frontend/src/pages/CaseAnalysis.tsx),
 # plus Intellectual Property — the one bucket that app genuinely lacked.
@@ -49,9 +50,10 @@ null if none genuinely fits (don't force a bad match):
 {_TEMPLATE_CATALOG}
 
 Be realistic and specific — name the actual forum (e.g. "District Consumer Disputes Redressal Commission",
-not just "consumer court"; "Magistrate Court under Section 154 CrPC" for an FIR; "Family Court" for
-divorce/custody; "State Human Rights Commission" or "Magistrate under Section 154" for communal violence
-depending on facts). If a limitation period or urgency applies (e.g. 30-day notice for cheque bounce,
+not just "consumer court"; "Police station, under Section 173 BNSS" for an FIR; "Family Court" for
+divorce/custody; the police station or "State Human Rights Commission" for communal violence depending on facts). If the
+police refuse an FIR, the next steps are the Superintendent of Police under Section 173(4) BNSS, then the
+Magistrate under Section 175(3) BNSS. If a limitation period or urgency applies (e.g. 30-day notice for cheque bounce,
 3-month window for POSH complaints, evidence preservation for FIRs), say so plainly in limitation_warning;
 otherwise set it to null.
 
@@ -60,6 +62,8 @@ reasonably estimate) an actual calendar date it falls due, set deadline_date to 
 format — this drives a real reminder email, so only set it when you can genuinely estimate a date from
 what they told you (e.g. "the cheque bounced 20 days ago" + a 30-day notice window = a real date).
 Otherwise, or if the warning is just general urgency with no computable date, set it to null.
+
+{CURRENT_LAW}
 
 Always end disclaimer with a line making clear this is AI guidance, not a substitute for a licensed
 advocate reviewing the actual facts and documents.
@@ -104,6 +108,7 @@ Citizen's description of their problem:
 {f"They are located in/near: {city}" if city else ""}
 
 Analyze this and produce the full triage JSON."""
+    prompt += section_notes(message)
 
     response_text = await get_claude_response([{"role": "user", "content": prompt}], system=ISSUE_NAV_SYSTEM)
     analysis = _extract_json(response_text)

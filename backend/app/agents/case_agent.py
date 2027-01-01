@@ -2,10 +2,11 @@ import json
 import re
 from app.agents.state import AgentState
 from app.services.claude import get_claude_response
+from app.services.law_versions import CURRENT_LAW, section_notes
 
 CASE_ANALYSIS_SYSTEM = """You are a senior Indian litigation attorney with 25 years of experience in all Indian courts.
 You analyze cases with deep knowledge of:
-- IPC, CrPC, CPC, Evidence Act
+- BNS, BNSS, BSA and CPC, and the IPC, CrPC and Evidence Act for earlier cases
 - Constitutional provisions and fundamental rights
 - Landmark Supreme Court and High Court judgments
 - Indian court procedures, timelines, and costs
@@ -31,7 +32,9 @@ ALWAYS return a valid JSON object with EXACTLY this structure:
   "summary": "<brief case summary>"
 }
 
-Return ONLY the JSON object, no other text."""
+Return ONLY the JSON object, no other text.
+
+""" + CURRENT_LAW
 
 
 async def case_analysis_node(state: AgentState, db=None) -> AgentState:
@@ -58,6 +61,7 @@ Opposing Party: {case_ctx.get('opposing_party', 'Not specified')}
 User's specific question/concern: {user_query}
 
 Provide a thorough legal analysis as a senior Indian litigator."""
+    prompt += section_notes(f"{case_ctx} {user_query}")
 
     messages = [{"role": "user", "content": prompt}]
 
@@ -108,7 +112,7 @@ Provide a thorough legal analysis as a senior Indian litigator."""
         logs.append(f"case_agent: Error parsing analysis: {str(e)}")
         fallback_response = await get_claude_response(
             [{"role": "user", "content": f"Please analyze this Indian legal case:\n\n{json.dumps(case_ctx, indent=2)}\n\nUser question: {user_query}"}],
-            system="You are Lawgic AI, an expert in Indian law. Provide a thorough case analysis."
+            system="You are Lawgic AI, an expert in Indian law. Provide a thorough case analysis.\n\n" + CURRENT_LAW
         )
         return {
             **state,

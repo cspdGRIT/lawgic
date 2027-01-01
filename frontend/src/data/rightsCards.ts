@@ -19,7 +19,8 @@ export const RIGHTS_CARDS: RightsCard[] = [
     situation: 'Police have stopped you, are questioning you, or are trying to arrest you.',
     rights: [
       'You have the right to know the grounds of arrest immediately.',
-      'For offences carrying less than 7 years imprisonment, police must first issue a Section 41A notice to appear — arrest is not automatic (Arnesh Kumar v. State of Bihar, 2014).',
+      'For offences punishable with up to 7 years, arrest is not automatic. If it isn\'t needed, police must send you a notice to appear under Section 35(3) BNSS, earlier Section 41A CrPC (Arnesh Kumar v. State of Bihar, 2014).',
+      'If you are infirm or over 60, police need a senior officer\'s permission to arrest you for an offence punishable with less than 3 years (Section 35(7) BNSS).',
       'You must be produced before a magistrate within 24 hours of arrest.',
       'You have the right to inform a friend or relative of your arrest and its location.',
       'You have the right to consult a lawyer of your choice, including during interrogation.',
@@ -32,7 +33,7 @@ export const RIGHTS_CARDS: RightsCard[] = [
       'Note the officer\'s name, badge number, and the police station.',
       'Do not sign any document you have not read and understood.',
     ],
-    law: 'Sections 41, 41A, 50, 57 of the Code of Criminal Procedure (CrPC); Article 22, Constitution of India',
+    law: 'Sections 35, 38, 47, 48 and 58 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS), earlier Sections 41, 41A, 41D, 50, 50A and 57 CrPC; Article 22, Constitution of India',
   },
   {
     slug: 'tenant-rights',
@@ -87,7 +88,7 @@ export const RIGHTS_CARDS: RightsCard[] = [
     whatToDo: [
       'Keep the invoice/receipt, product photos, and all communication with the seller.',
       'Send a written complaint to the seller first, giving a reasonable deadline to respond.',
-      'If unresolved, file a complaint with the District Consumer Disputes Redressal Commission — claims up to ₹1 crore, or the National Commission for higher amounts.',
+      'If unresolved, file a complaint with the consumer commission. The price you paid decides which one: District up to ₹50 lakh, State above ₹50 lakh and up to ₹2 crore, National above ₹2 crore.',
       'You can also complain on the National Consumer Helpline (1800-11-4000) or the INGRAM portal.',
     ],
     law: 'Consumer Protection Act, 2019',
@@ -157,15 +158,16 @@ export const RIGHTS_CARDS: RightsCard[] = [
     rights: [
       'You are entitled to at least the minimum wage notified for your state and category of work.',
       'Wages must be paid on time — delay itself is a violation.',
-      'Termination of a workman generally requires notice or compensation, and in larger establishments, government permission.',
-      'You have the right to raise a dispute before the Labour Court without needing to hire a lawyer initially.',
+      'Ending a worker\'s job generally requires notice and compensation. Factories, mines and plantations with 300 or more workers also need government permission to retrench.',
+      'You have the right to raise a dispute before the labour authorities without needing to hire a lawyer initially.',
     ],
     whatToDo: [
       'Keep any attendance records, payslips, or messages about your work and pay.',
       'Raise a written complaint with the employer first.',
       'File a complaint with the Labour Commissioner\'s office in your area — this is free.',
-      'For unresolved disputes, the matter can be referred to a Labour Court or Industrial Tribunal.',
+      'For unresolved disputes, the matter can go to the Industrial Tribunal, which has taken over from the Labour Court.',
+      'Some states, including Telangana, are still finalising their own rules under the new Labour Codes, so ask which rules apply to you.',
     ],
-    law: 'Minimum Wages Act, 1948; Industrial Disputes Act, 1947; Payment of Wages Act, 1936',
+    law: 'Code on Wages, 2019 and Industrial Relations Code, 2020, in force since 21 November 2025 (earlier Minimum Wages Act, 1948; Payment of Wages Act, 1936; Industrial Disputes Act, 1947)',
   },
 ]
