@@ -100,21 +100,23 @@ export default function Landing() {
     <div className="min-h-screen bg-black text-white">
       {/* Nav */}
       <nav className="fixed top-[var(--banner-h)] left-0 right-0 z-50 border-b border-zinc-900 bg-black/80 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        {/* pr-28 keeps the buttons clear of the fixed Quick Exit button */}
+        <div className="max-w-7xl mx-auto pl-4 sm:pl-6 pr-28 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="font-serif text-2xl font-bold">Lawgic</span>
-            <span className="text-[10px] bg-zinc-800 text-gray-400 px-1.5 py-0.5 rounded uppercase tracking-widest">.com</span>
+            <span className="hidden sm:inline text-[10px] bg-zinc-800 text-gray-400 px-1.5 py-0.5 rounded uppercase tracking-widest">.com</span>
           </div>
           <div className="flex items-center gap-4">
             {isAuthenticated ? (
-              <Link to="/dashboard" className="bg-white text-black text-sm font-semibold px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
-                Go to Dashboard
+              <Link to="/dashboard" className="bg-white text-black text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                <span className="hidden sm:inline">Go to </span>Dashboard
               </Link>
             ) : (
               <>
-                <Link to="/login" className="text-gray-400 text-sm hover:text-white transition-colors">Sign in</Link>
+                <Link to="/login" className="hidden sm:inline text-gray-400 text-sm hover:text-white transition-colors">Sign in</Link>
                 <Link to="/register" className="bg-white text-black text-sm font-semibold px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
-                  Get started free
+                  <span className="sm:hidden">Sign up</span>
+                  <span className="hidden sm:inline">Get started free</span>
                 </Link>
               </>
             )}
