@@ -1,3 +1,4 @@
+import { lazy, Suspense, type ComponentType } from 'react'
 import { Link } from 'react-router-dom'
 import {
   BookOpenCheck, Check, Compass, CreditCard, FileText, HeartHandshake, Languages, LogOut, Scale, Search, UserCheck, Users,
@@ -6,6 +7,14 @@ import AgentFlow from '../components/AgentFlow'
 import { useAuthStore } from '../store'
 import supremeCourt from '../assets/supreme-court-of-india.jpg'
 import telanganaHighCourt from '../assets/telangana-high-court.jpg'
+
+// The graphs bring D3 with them, so they load after the page. If one can't load, the page
+// still works without it.
+const optional = <P extends object>(load: () => Promise<{ default: ComponentType<P> }>) =>
+  lazy(() => load().catch(() => ({ default: (() => null) as ComponentType<P> })))
+const Rosette = optional(() => import('../components/graphs/Rosette'))
+const CourtCases = optional(() => import('../components/graphs/CourtCases'))
+const LegalMap = optional(() => import('../components/graphs/LegalMap'))
 
 const FEATURES = [
   { icon: Compass, title: 'Describe your issue', desc: 'Say what happened in your own words, in any language. Learn which forum to approach, what to file and what it may cost.' },
@@ -16,14 +25,6 @@ const FEATURES = [
   { icon: HeartHandshake, title: 'Free legal aid check', desc: 'See in two minutes whether you may qualify for a government-funded lawyer.' },
   { icon: BookOpenCheck, title: 'Know your rights', desc: 'Free guides on arrest, work, tenancy and more. No account needed.' },
   { icon: Users, title: 'Lawyer matching', desc: "Advocates whose enrolment we've checked.", soon: true },
-]
-
-// Only things anyone can count in the app: no usage or accuracy figures without data behind them.
-const STATS = [
-  { value: '29', label: 'Document templates' },
-  { value: '22', label: 'Indian languages' },
-  { value: '8', label: 'Free rights guides' },
-  { value: '10', label: 'Courses on Indian law' },
 ]
 
 // CC BY-SA 4.0: the credit, source and licence links must stay with the photos.
@@ -100,13 +101,13 @@ export default function Landing() {
           </div>
           <div className="flex items-center gap-4">
             {isAuthenticated ? (
-              <Link to="/dashboard" className="bg-white text-black text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+              <Link to="/dashboard" className="cut-btn [--cut:7px] text-black text-sm font-semibold px-3 sm:px-4 py-2">
                 <span className="hidden sm:inline">Go to </span>Dashboard
               </Link>
             ) : (
               <>
                 <Link to="/login" className="hidden sm:inline text-gray-400 text-sm hover:text-white transition-colors">Sign in</Link>
-                <Link to="/register" className="bg-white text-black text-sm font-semibold px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                <Link to="/register" className="cut-btn [--cut:7px] text-black text-sm font-semibold px-4 py-2">
                   <span className="sm:hidden">Sign up</span>
                   <span className="hidden sm:inline">Get started free</span>
                 </Link>
@@ -120,6 +121,9 @@ export default function Landing() {
       {/* Hero */}
       <section className="relative pt-28 pb-20 px-4 sm:px-6 overflow-hidden">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(201,168,76,0.16),transparent)]" />
+        <Suspense fallback={null}>
+          <Rosette className="absolute left-1/2 top-[-60px] w-[900px] max-w-none -translate-x-1/2 opacity-30 [mask-image:radial-gradient(closest-side,transparent_38%,#000_75%)]" />
+        </Suspense>
         <div className="relative max-w-4xl mx-auto text-center">
           <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.05] mb-4">
             The Legal <span className="text-gold">AI</span>d
@@ -133,10 +137,10 @@ export default function Landing() {
             Tell us what happened. A team of AI agents works out what you need, researches and drafts for you, and shows you what to do next.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/register" className="bg-white text-black font-semibold px-8 py-3.5 rounded-xl hover:bg-gray-200 transition-colors text-sm">
+            <Link to="/register" className="cut-btn text-black font-semibold px-8 py-3.5 text-sm">
               Start for free
             </Link>
-            <Link to="/login" className="bg-zinc-900 border border-zinc-700 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-zinc-800 transition-colors text-sm">
+            <Link to="/login" className="frame frame-sm [--cut:10px] [--frame-cut:10px] text-white font-semibold px-8 py-3.5 text-sm">
               Sign in
             </Link>
             <Link to="/login?mode=explore" className="text-gray-300 font-semibold px-8 py-3.5 rounded-xl hover:text-white hover:bg-zinc-900 transition-colors text-sm">
@@ -150,22 +154,11 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-12 px-6 border-y border-zinc-900">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {STATS.map((s) => (
-            <div key={s.label}>
-              <div className="font-serif text-4xl font-bold text-white mb-1">{s.value}</div>
-              <div className="text-gray-400 text-sm">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Courts */}
-      <section className="pt-20 sm:pt-24 px-4 sm:px-6">
+      <div className="gold-rule" />
+      <section className="py-20 sm:py-24 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="max-w-2xl mb-10 px-2 sm:px-0">
+          <div className="max-w-2xl mb-10">
             <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-3">The courts belong to everyone</h2>
             <p className="text-gray-400 text-lg leading-relaxed">
               From your High Court to the Supreme Court, justice is your right. Lawgic helps you understand the way there.
@@ -174,7 +167,7 @@ export default function Landing() {
           <div className="grid md:grid-cols-2 gap-5">
             {COURTS.map((c) => (
               <figure key={c.name}>
-                <div className="relative overflow-hidden rounded-2xl border border-zinc-800">
+                <div className="frame p-[5px]"><div className="cut-clip relative overflow-hidden">
                   <img
                     src={c.photo} width={c.width} height={c.height} loading="lazy"
                     alt={`${c.name}, ${c.place}`}
@@ -185,7 +178,7 @@ export default function Landing() {
                     <h3 className="font-serif text-xl font-semibold text-white">{c.name}</h3>
                     <p className="text-gray-200 text-sm">{c.place}</p>
                   </div>
-                </div>
+                </div></div>
                 <figcaption className="text-xs text-gray-400 mt-2 px-1">
                   Photo:{' '}
                   <a href={c.source} target="_blank" rel="noreferrer" className="underline hover:text-white">{c.by}, Wikimedia Commons</a>,{' '}
@@ -195,31 +188,47 @@ export default function Landing() {
             ))}
           </div>
           <p className="text-gray-400 text-sm mt-5 px-1">Lawgic is independent and isn't connected with or endorsed by any court.</p>
+          <div className="mt-16 min-h-[815px] sm:min-h-[660px] lg:min-h-[465px]">
+            <Suspense fallback={null}><CourtCases /></Suspense>
+          </div>
         </div>
       </section>
 
+      <div className="gold-rule" />
       {/* Features */}
       <section className="py-20 sm:py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-3">Everything you need to take the next step</h2>
           <p className="text-gray-400 text-lg mb-12">Made for Indian law, and for people who aren't lawyers.</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+          <div className="frame p-px"><div className="cut-clip grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-800">
             {FEATURES.map(({ icon: Icon, title, desc, soon }) => (
-              <div key={title}>
+              <div key={title} className="bg-[#0b0b0d] p-7">
                 <Icon className="h-6 w-6 text-gold mb-4" strokeWidth={1.75} aria-hidden="true" />
                 <h3 className="font-sans font-semibold text-white mb-2">
                   {title}
-                  {soon && <span className="ml-2 text-xs font-medium text-gray-400 border border-zinc-700 rounded-full px-2 py-0.5">Coming soon</span>}
+                  {soon && <span className="ml-2 whitespace-nowrap text-xs font-medium text-gray-400 border border-zinc-700 rounded-full px-2 py-0.5">Coming soon</span>}
                 </h3>
                 <p className="text-gray-400 text-sm leading-relaxed">{desc}</p>
               </div>
             ))}
+          </div></div>
+        </div>
+      </section>
+
+      {/* Everything inside */}
+      <section className="pb-20 sm:pb-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-3">See what's inside</h2>
+          <p className="text-gray-400 text-lg mb-10">Choose an area of law to see its templates, courses and guides.</p>
+          <div className="min-h-[745px] sm:min-h-[945px] lg:min-h-[516px]">
+            <Suspense fallback={null}><LegalMap /></Suspense>
           </div>
         </div>
       </section>
 
       {/* Promises */}
-      <section className="py-16 sm:py-20 px-6 border-t border-zinc-900 bg-zinc-950">
+      <div className="gold-rule" />
+      <section className="py-16 sm:py-20 px-6 bg-zinc-950">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_2fr] gap-10">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold">Careful by design</h2>
           <div className="grid sm:grid-cols-3 gap-8">
@@ -240,14 +249,15 @@ export default function Landing() {
           <h2 className="font-serif text-2xl font-bold mb-6">Ask about</h2>
           <div className="flex flex-wrap justify-center gap-2.5">
             {DOMAINS.map((domain) => (
-              <span key={domain} className="border border-zinc-800 text-gray-300 text-sm px-4 py-2 rounded-full">{domain}</span>
+              <span key={domain} className="frame frame-sm [--cut:8px] [--frame-cut:8px] text-gray-300 text-sm px-4 py-2">{domain}</span>
             ))}
           </div>
         </div>
       </section>
 
       {/* About */}
-      <section id="about" className="py-20 sm:py-24 px-6 border-t border-zinc-900 bg-zinc-950">
+      <div className="gold-rule" />
+      <section id="about" className="py-20 sm:py-24 px-6 bg-zinc-950">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-5">Why we built Lawgic</h2>
@@ -276,8 +286,9 @@ export default function Landing() {
         </div>
       </section>
 
+      <div className="gold-rule" />
       {/* Pricing */}
-      <section className="py-20 sm:py-24 px-6 border-t border-zinc-900">
+      <section className="py-20 sm:py-24 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-3">Simple pricing</h2>
@@ -287,7 +298,7 @@ export default function Landing() {
             {PRICING.map((plan) => (
               <div
                 key={plan.name}
-                className={`flex flex-col rounded-2xl p-6 ${plan.highlight ? 'bg-white text-black' : 'bg-zinc-950 border border-zinc-800 text-white'}`}
+                className={`frame flex flex-col p-7 ${plan.highlight ? 'frame-gold [--frame-bg:#fff] text-black' : 'text-white'}`}
               >
                 <h3 className={`font-sans text-sm font-semibold mb-1 ${plan.highlight ? 'text-gray-600' : 'text-gray-400'}`}>{plan.name}</h3>
                 <div className="flex items-baseline gap-2 mb-6">
@@ -304,8 +315,8 @@ export default function Landing() {
                 </ul>
                 <Link
                   to="/register"
-                  className={`mt-auto block text-center py-2.5 rounded-lg text-sm font-semibold transition-colors ${
-                    plan.highlight ? 'bg-black text-white hover:bg-zinc-800' : 'bg-zinc-800 text-white hover:bg-zinc-700'
+                  className={`mt-auto cut-btn block text-center text-white py-2.5 text-sm font-semibold ${
+                    plan.highlight ? '[--btn-bg:#000] [--btn-hover:#27272a]' : '[--btn-bg:#27272a] [--btn-hover:#3f3f46]'
                   }`}
                 >
                   {plan.cta}
@@ -317,11 +328,15 @@ export default function Landing() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 sm:py-24 px-6 border-t border-zinc-900 text-center bg-[radial-gradient(50%_80%_at_50%_100%,rgba(201,168,76,0.14),transparent)]">
-        <div className="max-w-2xl mx-auto">
+      <div className="gold-rule" />
+      <section className="relative overflow-hidden py-24 sm:py-32 px-6 text-center bg-[radial-gradient(50%_80%_at_50%_100%,rgba(201,168,76,0.14),transparent)]">
+        <Suspense fallback={null}>
+          <Rosette className="absolute left-1/2 top-1/2 w-[760px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-30 [mask-image:radial-gradient(closest-side,transparent_35%,#000_70%)]" />
+        </Suspense>
+        <div className="relative max-w-2xl mx-auto">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-4">Know where you stand today</h2>
           <p className="text-gray-400 mb-8">Understand your rights, see your options and prepare your next step.</p>
-          <Link to="/register" className="inline-block bg-white text-black font-semibold px-10 py-4 rounded-xl hover:bg-gray-200 transition-colors">
+          <Link to="/register" className="cut-btn inline-block text-black font-semibold px-10 py-4">
             Start for free
           </Link>
         </div>

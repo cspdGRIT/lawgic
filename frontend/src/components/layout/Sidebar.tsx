@@ -83,11 +83,11 @@ export default function Sidebar({ onClose }: SidebarProps) {
   };
 
   return (
-    <div className="flex flex-col h-full bg-gray-900 text-white w-64">
+    <div className="flex flex-col h-full bg-[#0b0b0d] border-r border-zinc-800 text-white w-64">
       {/* Logo */}
-      <div className="px-6 py-5 border-b border-gray-700">
+      <div className="px-6 py-5 border-b border-zinc-800">
         <div className="flex items-center gap-2">
-          <Scale className="h-6 w-6 text-white" />
+          <Scale className="h-6 w-6 text-gold" />
           <span className="text-xl font-serif font-bold tracking-wide">LAWGIC</span>
         </div>
         <p className="text-xs text-gray-400 mt-1">The Legal AId</p>
@@ -109,21 +109,21 @@ export default function Sidebar({ onClose }: SidebarProps) {
             onClick={onClose}
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors group',
+                'flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-colors group',
                 isActive
-                  ? 'bg-white text-gray-900'
-                  : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                  ? 'frame frame-sm [--cut:9px] [--frame-cut:9px] [--frame-bg:#18181b] text-white'
+                  : 'rounded text-gray-300 hover:bg-zinc-900 hover:text-white'
               )
             }
           >
             {({ isActive }) => (
               <>
-                <Icon className={cn('h-4 w-4 flex-shrink-0', isActive ? 'text-gray-900' : 'text-gray-400 group-hover:text-white')} />
+                <Icon className={cn('h-4 w-4 flex-shrink-0', isActive ? 'text-gold' : 'text-gray-400 group-hover:text-white')} />
                 <span className="flex-1">{label}</span>
                 {badge && (
                   <span className={cn(
                     'text-xs px-1.5 py-0.5 rounded font-semibold',
-                    isActive ? 'bg-gray-900 text-white' : 'bg-gray-700 text-gray-300'
+                    isActive ? 'bg-zinc-700 text-white' : 'bg-zinc-800 text-gray-300'
                   )}>
                     {badge}
                   </span>
@@ -135,9 +135,9 @@ export default function Sidebar({ onClose }: SidebarProps) {
       </nav>
 
       {/* User section */}
-      <div className="border-t border-gray-700 p-4">
+      <div className="border-t border-zinc-800 p-4">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 bg-gray-600 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
+          <div className="w-9 h-9 border border-gold/60 text-gold rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
             {user?.full_name?.charAt(0)?.toUpperCase() || 'U'}
           </div>
           <div className="flex-1 min-w-0">
@@ -178,7 +178,7 @@ export default function Sidebar({ onClose }: SidebarProps) {
         </div>
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 text-gray-400 hover:text-white text-xs transition-colors w-full px-2 py-1.5 rounded hover:bg-gray-800"
+          className="flex items-center gap-2 text-gray-400 hover:text-white text-xs transition-colors w-full px-2 py-1.5 rounded hover:bg-zinc-900"
         >
           <LogOut className="h-3.5 w-3.5" />
           Sign Out
