@@ -110,7 +110,7 @@ export default function Terms() {
           <section>
             <h2 className="text-white font-semibold text-base mb-2">Contact</h2>
             <p className="text-gray-400">
-              Questions about these terms: <a href="mailto:legal@lawgic.com" className="text-white hover:underline">legal@lawgic.com</a>
+              Questions about these terms: <a href="mailto:legala1.associates@gmail.com" className="text-white hover:underline">legala1.associates@gmail.com</a>
             </p>
           </section>
 
