@@ -35,7 +35,7 @@ const SUGGESTIONS = [
 const WELCOME: Message = {
   id: 'welcome',
   role: 'assistant',
-  content: 'Namaste! I am Lawgic AI, your Indian legal assistant powered by Claude AI and a 6-agent system. I can help you with case analysis, legal research, document drafting, lawyer matching, and translation across 22 Indian languages. What legal matter can I assist you with today?',
+  content: 'Namaste! I am Lawgic AI, your Indian legal assistant. I can help you with case analysis, legal research, document drafting, lawyer matching, and translation across 22 Indian languages. What legal matter can I assist you with today?',
   agent: 'Lawgic AI',
 }
 
@@ -217,7 +217,7 @@ export default function AiAssistant() {
       <div className="flex items-center justify-between mb-4 flex-shrink-0">
         <div>
           <h1 className="font-serif text-2xl font-bold text-white">AI Legal Assistant</h1>
-          <p className="text-gray-500 text-sm">6-agent system · Specialized in Indian law</p>
+          <p className="text-gray-500 text-sm">Specialized in Indian law</p>
         </div>
         <div className="flex items-center gap-3">
           {messages.length > 1 && (
