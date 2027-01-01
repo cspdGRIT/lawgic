@@ -1,5 +1,8 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
+import { Link } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
 import { chatAPI, generateSessionId, getWSUrl, getAccessToken } from '../lib/api'
+import { useAccess } from '../lib/features'
 import { useAuthStore } from '../store'
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition'
 import { clsx } from 'clsx'
@@ -11,6 +14,13 @@ interface Message {
   agent?: string
   confidence?: number
   loading?: boolean
+}
+
+/** Sent when this month's questions are used up. Nothing is spent until the user agrees. */
+interface CreditOffer {
+  message: string
+  credit_balance: number
+  messages_per_credit: number
 }
 
 const SUGGESTIONS = [
@@ -33,6 +43,9 @@ export default function AiAssistant() {
   const [messages, setMessages] = useState<Message[]>([WELCOME])
   const [input, setInput] = useState('')
   const [connected, setConnected] = useState(false)
+  const [offer, setOffer] = useState<CreditOffer | null>(null)
+  const queryClient = useQueryClient()
+  const paidLeft = useAccess().access?.chat_messages_left ?? 0
   // Kept for this browser tab only, and per account, so a reload keeps the conversation
   // but nothing is left behind on a shared computer once the tab is closed.
   const isExplorer = useAuthStore((s) => s.user?.user_type === 'explorer')
@@ -57,6 +70,7 @@ export default function AiAssistant() {
 
   function newChat() {
     setMessages([WELCOME])
+    setOffer(null)
     setSessionId(generateSessionId())
   }
 
@@ -78,7 +92,7 @@ export default function AiAssistant() {
   const scrollToBottom = () => bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   useEffect(() => {
     scrollToBottom()
-  }, [messages])
+  }, [messages, offer])
 
   const reconnectAttemptsRef = useRef(0)
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -143,14 +157,20 @@ export default function AiAssistant() {
               : m
           )
         )
+        queryClient.invalidateQueries({ queryKey: ['access-status'] })
       } else if (data.type === 'error') {
+        queryClient.invalidateQueries({ queryKey: ['access-status'] })
+        if (data.offer) {
+          setOffer(data.offer)
+          return
+        }
         setMessages((prev) => {
           const filtered = prev.filter((m) => !m.loading)
           return [...filtered, { id: Date.now().toString(), role: 'assistant', content: `Error: ${data.content}` }]
         })
       }
     }
-  }, [sessionId])
+  }, [sessionId, queryClient])
 
   useEffect(() => {
     unmountedRef.current = false
@@ -170,9 +190,17 @@ export default function AiAssistant() {
       return
     }
 
+    setOffer(null)
     setMessages((prev) => [...prev, { id: Date.now().toString(), role: 'user', content: text }])
     wsRef.current?.send(JSON.stringify({ message: text }))
     setInput('')
+    inputRef.current?.focus()
+  }
+
+  function acceptOffer() {
+    if (!offer || !connected) return
+    wsRef.current?.send(JSON.stringify({ message: offer.message, use_credit: true }))
+    setOffer(null)
     inputRef.current?.focus()
   }
 
@@ -236,6 +264,35 @@ export default function AiAssistant() {
             </div>
           </div>
         ))}
+        {offer && (
+          <div role="status" className="bg-zinc-900 border border-zinc-700 rounded-2xl p-4 text-sm">
+            <p className="text-white font-semibold">You've used this month's questions</p>
+            <p className="text-gray-400 mt-1">
+              1 credit gives you {offer.messages_per_credit} more messages, and they don't expire.{' '}
+              {offer.credit_balance > 0
+                ? `You have ${offer.credit_balance} credit${offer.credit_balance === 1 ? '' : 's'}.`
+                : 'You have no credits left.'}
+            </p>
+            <div className="flex flex-wrap gap-2 mt-3">
+              {offer.credit_balance > 0 ? (
+                <button
+                  onClick={acceptOffer}
+                  disabled={!connected}
+                  className="bg-white text-black text-xs font-semibold px-4 py-2 rounded-xl hover:bg-gray-100 transition-colors disabled:opacity-40"
+                >
+                  Use 1 credit and send
+                </button>
+              ) : (
+                <Link to="/access-pending" className="bg-white text-black text-xs font-semibold px-4 py-2 rounded-xl hover:bg-gray-100 transition-colors">
+                  Buy credits
+                </Link>
+              )}
+              <Link to="/pricing" className="bg-zinc-800 text-white text-xs font-semibold px-4 py-2 rounded-xl hover:bg-zinc-700 transition-colors">
+                See plans
+              </Link>
+            </div>
+          </div>
+        )}
         <div ref={bottomRef} />
       </div>
 
@@ -255,6 +312,12 @@ export default function AiAssistant() {
             ))}
           </div>
         </div>
+      )}
+
+      {paidLeft > 0 && (
+        <p className="flex-shrink-0 text-xs text-gray-500 mb-2">
+          {paidLeft} paid message{paidLeft === 1 ? '' : 's'} left, used after your monthly questions
+        </p>
       )}
 
       {/* Input */}

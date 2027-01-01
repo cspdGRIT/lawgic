@@ -2,6 +2,7 @@
 import hashlib
 import hmac
 import json
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
 import pytest
@@ -10,9 +11,11 @@ from sqlalchemy import select, update
 import seed_data
 from app.agents import graph, lawyer_agent
 from app.api.v1 import issues, lawyers, research
+from app.core import limits
 from app.core.config import settings
 from app.core.limiter import client_ip
 from app.models.case import Case
+from app.models.credit_transaction import CreditTransaction
 from app.models.lawyer import Lawyer
 from app.models.subscription import Payment, Subscription
 from app.models.usage import MonthlyUsage
@@ -97,9 +100,112 @@ def test_free_plan_has_three_ai_queries_then_credits(user, spent):
     assert spent(user, "ai_queries") == (3, 0)
 
 
-def test_free_chat_stops_after_three(user):
-    codes = [user.post("/chat/message", {"message": "hi"}).status_code for _ in range(4)]
-    assert codes == [200] * 3 + [429]  # chat runs on the plan only, never on credits
+@pytest.fixture
+def wallet(run_db):
+    """(credits, paid chat messages left)"""
+    def go(user):
+        async def read(db):
+            return tuple((await db.execute(
+                select(User.credit_balance, User.chat_messages_left).where(User.id == user.user["id"]))).one())
+        return run_db(read)
+    return go
+
+
+@pytest.fixture
+def set_user(run_db):
+    def go(user, **values):
+        async def write(db):
+            await db.execute(update(User).where(User.id == user.user["id"]).values(**values))
+        run_db(write)
+    return go
+
+
+def chat(user, **extra):
+    return user.post("/chat/message", {"message": "hi", **extra})
+
+
+def use_up_free_chats(user):
+    assert [chat(user, use_credit=True).status_code for _ in range(3)] == [200] * 3
+
+
+def test_chat_never_spends_a_credit_without_asking(user, wallet):
+    use_up_free_chats(user)
+    assert wallet(user) == (3, 0)  # free questions go first, even if the user agreed to pay
+    r = chat(user)
+    assert r.status_code == 402
+    assert r.json()["detail"] == {
+        "error": "chat_credit_needed", "credit_balance": 3, "messages_per_credit": 10,
+        "message": "You've used this month's questions. 1 credit gives you 10 more messages, and you have 3.",
+    }
+    assert wallet(user) == (3, 0)
+
+
+def test_one_credit_buys_ten_chat_messages(user, wallet, run_db):
+    use_up_free_chats(user)
+    assert chat(user, use_credit=True).status_code == 200
+    assert wallet(user) == (2, 9)
+    assert [chat(user).status_code for _ in range(10)] == [200] * 9 + [402]
+    assert wallet(user) == (2, 0)
+    status = user.get("/access/status").json()
+    assert (status["credit_balance"], status["chat_messages_left"]) == (2, 0)
+
+    async def ledger(db):
+        return (await db.execute(
+            select(CreditTransaction.delta, CreditTransaction.reason, CreditTransaction.feature, CreditTransaction.balance_after)
+            .where(CreditTransaction.user_id == user.user["id"]).order_by(CreditTransaction.id))).all()
+    assert [tuple(r) for r in run_db(ledger)][1:] == [(-1, "spend", "chat", 2)]
+
+
+def test_chat_without_credits_is_refused(user, wallet, set_user):
+    use_up_free_chats(user)
+    set_user(user, credit_balance=0)
+    r = chat(user, use_credit=True)
+    assert r.status_code == 402 and "no credits left" in r.json()["detail"]["message"]
+    assert wallet(user) == (0, 0)
+
+
+def test_chat_socket_offers_then_spends_a_credit(client, user, wallet, set_user):
+    use_up_free_chats(user)
+    with client.websocket_connect(f"/api/v1/chat/ws/s?token={user.token}") as ws:
+        def say(**payload):
+            ws.send_text(json.dumps(payload))
+            while (reply := ws.receive_json())["type"] not in ("done", "error"):
+                pass
+            return reply
+        reply = say(message="my question")
+        assert reply["type"] == "error"
+        assert reply["offer"] == {"message": "my question", "credit_balance": 3, "messages_per_credit": 10}
+        assert say(message="x", use_credit="yes")["type"] == "error"  # only a real true counts as agreeing
+        assert wallet(user) == (3, 0)
+        assert say(message="my question", use_credit=True)["type"] == "done"
+        assert wallet(user) == (2, 9)
+        assert say(message="next")["type"] == "done"
+        assert wallet(user) == (2, 8)
+        set_user(user, chat_messages_left=0)
+        assert say(message="more")["offer"]["credit_balance"] == 2  # asks again for the next credit
+
+
+@pytest.mark.parametrize("before", [(3, 0), (3, 4)])
+def test_failed_paid_chat_gives_everything_back(client, user, ai_down, wallet, set_user, run_db, before):
+    async def no_quota(db):
+        db.add(MonthlyUsage(user_id=user.user["id"], month=limits._current_month(), ai_queries=3))
+    run_db(no_quota)
+    set_user(user, credit_balance=before[0], chat_messages_left=before[1])
+    with client.websocket_connect(f"/api/v1/chat/ws/s?token={user.token}") as ws:
+        ws.send_text(json.dumps({"message": "hi", "use_credit": True}))
+        assert ws.receive_json()["type"] == "typing"
+        assert "haven't been charged" in ws.receive_json()["content"]
+    assert wallet(user) == before
+    assert chat(user, use_credit=True).status_code == 503
+    assert wallet(user) == before
+
+
+def test_simultaneous_chats_buy_only_once(user, wallet):
+    use_up_free_chats(user)
+    with ThreadPoolExecutor(6) as pool:
+        codes = list(pool.map(lambda _: chat(user, use_credit=True).status_code, range(6)))
+    assert codes == [200] * 6
+    assert wallet(user) == (2, 4)
 
 
 def test_document_is_charged_once(user, spent):

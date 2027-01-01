@@ -10,6 +10,9 @@ from app.models.user import User
 
 TRIAL_GRANT_CREDITS = 3  # free credits on signup — lets someone feel real output before paying anything
 
+# One chat message is worth far less than a drafted document, so a credit buys several.
+CHAT_MESSAGES_PER_CREDIT = 10
+
 # id -> (credits, price in rupees). Volume discount, standard credit-pack shape.
 CREDIT_PACKS = {
     "single": {"credits": 1, "price_rupees": 49},

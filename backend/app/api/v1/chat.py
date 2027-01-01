@@ -7,7 +7,8 @@ from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
-from app.core.limits import check_and_increment, get_effective_limits, release_quota, require_feature
+from app.core.access import pay_for_chat, refund_chat
+from app.core.limits import get_effective_limits
 from app.core.security import get_current_user, get_current_user_from_token
 from app.models.user import User
 from app.models.message import Message
@@ -49,6 +50,7 @@ async def _run_agents(state: AgentState) -> AgentState | None:
 class ChatRequest(BaseModel):
     message: str
     session_id: Optional[str] = None
+    use_credit: bool = False  # the user agreed to spend a credit if this message needs one
 
 
 @router.websocket("/ws/{session_id}")
@@ -78,26 +80,33 @@ async def websocket_chat(
             try:
                 payload = json.loads(data)
                 user_message = payload.get("message", "")
+                use_credit = payload.get("use_credit") is True
             except json.JSONDecodeError:
                 user_message = data
+                use_credit = False
 
             if not user_message.strip():
                 continue
 
-            # Check plan limit before each message
             refusal = None
             try:
-                await check_and_increment("ai_queries", user, db)
+                charge = await pay_for_chat(user, use_credit, db)
                 blocked_intents = await _blocked_intents(user, db)
             except Exception as e:
                 detail = getattr(e, "detail", e)
-                refusal = detail.get("message") if isinstance(detail, dict) else str(detail)
+                refusal = {"content": detail.get("message") if isinstance(detail, dict) else str(detail)}
+                if isinstance(detail, dict) and detail.get("error") == "chat_credit_needed":
+                    refusal["offer"] = {
+                        "message": user_message,
+                        "credit_balance": detail["credit_balance"],
+                        "messages_per_credit": detail["messages_per_credit"],
+                    }
             finally:
                 # get_db only commits when the socket closes; without this the usage row
                 # stays locked and this user's other requests wait on the open chat.
                 await db.commit()
             if refusal is not None:
-                await websocket.send_text(json.dumps({"type": "error", "content": refusal}))
+                await websocket.send_text(json.dumps({"type": "error", **refusal}))
                 continue
 
             # Save user message
@@ -131,7 +140,7 @@ async def websocket_chat(
 
             final_state = await _run_agents(initial_state)
             if final_state is None:
-                await release_quota("ai_queries", user, db)
+                await refund_chat(user, charge, db)
                 await db.commit()
                 await websocket.send_text(json.dumps({"type": "error", "content": AI_UNAVAILABLE}))
                 continue
@@ -194,9 +203,9 @@ async def chat_message(
     request: ChatRequest,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
-    _limit: None = Depends(require_feature("ai_queries")),
 ):
     """Non-streaming REST endpoint for chat."""
+    await pay_for_chat(current_user, request.use_credit, db)
     session_id = request.session_id or str(uuid.uuid4())
 
     initial_state: AgentState = {

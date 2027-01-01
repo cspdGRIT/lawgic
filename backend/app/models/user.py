@@ -47,6 +47,8 @@ class User(Base):
     # by trial signup, by an admin-approved UPI purchase, or (once wired) an automated
     # Razorpay top-up.
     credit_balance: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    # Chat messages already paid for with a credit (see core/access.py). They don't expire.
+    chat_messages_left: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False
     )

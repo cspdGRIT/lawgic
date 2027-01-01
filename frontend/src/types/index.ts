@@ -20,6 +20,7 @@ export interface AccessStatus {
   user_type: User['user_type'];
   access_status: string;
   credit_balance: number;
+  chat_messages_left?: number; // paid for with a credit; missing until the API is updated
   latest_request: any;
   included_features: Feature[];
   has_grant: boolean;

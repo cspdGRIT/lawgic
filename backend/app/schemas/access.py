@@ -7,6 +7,7 @@ class AccessStatusResponse(BaseModel):
     user_type: str
     access_status: str
     credit_balance: int
+    chat_messages_left: int
     latest_request: Optional["AccessRequestResponse"] = None
     included_features: list[str]  # what the UI should offer; the API enforces the same set
     has_grant: bool = False
