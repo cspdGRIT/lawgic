@@ -9,6 +9,7 @@ export default {
       fontFamily: {
         serif: ['Playfair Display', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        devanagari: ['Tiro Devanagari Sanskrit', 'Kohinoor Devanagari', 'Nirmala UI', 'serif'],
         crimson: ['Crimson Text', 'Georgia', 'serif'],
       },
       colors: {

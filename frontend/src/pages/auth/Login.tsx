@@ -273,7 +273,7 @@ export default function Login() {
           <div className="text-center mb-10">
             <Link to="/" className="inline-block">
               <span className="font-serif text-3xl font-bold text-white">Lawgic</span>
-              <span className="text-xs ml-1 text-gray-500 uppercase tracking-widest">.com</span>
+              <span className="text-xs ml-1 text-gray-500 uppercase tracking-widest">.AI</span>
             </Link>
             <p className="mt-1 text-gray-500 text-xs uppercase tracking-widest">The Legal AId</p>
             <p className="mt-3 text-gray-400 text-sm">{mode === 'explore' ? 'Look around first' : 'Sign in to your account'}</p>

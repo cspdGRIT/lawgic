@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Capacitor } from '@capacitor/core';
-import type { AccessOffer, AccessRequest, Invite, ManagedUser } from '../types';
+import type { AccessOffer, AccessRequest, Invite, ManagedUser, User } from '../types';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
 
@@ -22,8 +22,20 @@ export const api = axios.create({
   withCredentials: true, // send httpOnly refresh cookie on every request
 });
 
+let _startup: Promise<unknown> = Promise.resolve();
+
+/** Signs a returning visitor back in from their refresh cookie. Call once, at startup. */
+export function restoreSession(): Promise<{ access_token: string; user: User }> {
+  const session = api.post('/api/v1/auth/refresh').then((r) => r.data);
+  _startup = session.catch(() => {});
+  return session;
+}
+
 // Attach access token from memory
-api.interceptors.request.use((config) => {
+api.interceptors.request.use(async (config) => {
+  // Pages show before the session is restored, so someone can sign in meanwhile. Wait, or
+  // the restored session's reply could arrive last and replace the account just signed in.
+  if (!config.url?.includes('/auth/refresh')) await _startup;
   if (_accessToken) config.headers.Authorization = `Bearer ${_accessToken}`;
   return config;
 });
@@ -128,7 +140,6 @@ export const authAPI = {
   verifyOtp: (phone: string, otp: string, full_name?: string) =>
     api.post('/api/v1/auth/otp/verify', { phone, otp, full_name }).then((r) => r.data),
   // withCredentials already set on instance — cookie auto-sent
-  refresh: () => api.post('/api/v1/auth/refresh').then((r) => r.data),
   logout: () => api.post('/api/v1/auth/logout').then((r) => r.data),
 };
 
