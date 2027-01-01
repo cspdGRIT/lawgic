@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { RIGHTS_CARDS } from '../data/rightsCards'
 import { useAuthStore } from '../store'
+import LawUpdateNotice from '../components/LawUpdateNotice'
 
 function ShareButton({ title, url }: { title: string; url: string }) {
   async function share() {
@@ -51,6 +52,8 @@ function CardDetail({ slug }: { slug: string }) {
         <h1 className="font-serif text-2xl font-bold text-white">{card.title}</h1>
         <p className="text-gray-500 text-sm mt-2">{card.situation}</p>
       </div>
+
+      <LawUpdateNotice kind="guide" id={slug} />
 
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 mb-4">
         <h2 className="font-medium text-white mb-3 text-sm">Your rights</h2>

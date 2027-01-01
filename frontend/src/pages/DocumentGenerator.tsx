@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { documentsAPI, getSSEUrl, getAccessToken } from '../lib/api'
 import { readEvents } from '../lib/sse'
 import { formatDate } from '../lib/utils'
+import LawUpdateNotice from '../components/LawUpdateNotice'
 
 function isLongField(field: string): boolean {
   return field.includes('fact') || field.includes('detail') || field.includes('ground') || field.includes('description')
@@ -200,6 +201,7 @@ export default function DocumentGenerator() {
           <button onClick={() => setViewDoc(null)} className="text-gray-500 hover:text-white transition-colors text-sm">← Back</button>
           <h1 className="font-serif text-xl font-bold text-white">{viewDoc.title}</h1>
         </div>
+        <LawUpdateNotice kind="document" id={viewDoc.template_id} />
         {!viewDoc.unlocked && (
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 mb-4 flex items-center justify-between gap-4">
             <p className="text-gray-400 text-sm">This is a preview — unlock to see the rest and download it.</p>
@@ -343,6 +345,8 @@ export default function DocumentGenerator() {
             <p className="text-gray-500 text-sm">{selectedTemplate.description}</p>
           </div>
 
+          <LawUpdateNotice kind="document" id={selectedTemplate.id} />
+
           {(location.state as any)?.prefillFacts && (
             <div className="bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 mb-4 text-xs text-gray-400">
               We've carried over what you described in Issue Navigator into the relevant field below —
@@ -410,6 +414,7 @@ export default function DocumentGenerator() {
 
           {streaming && (
             <div>
+              <LawUpdateNotice kind="document" id={selectedTemplate?.id} />
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   {isGenerating && <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />}
