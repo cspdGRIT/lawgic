@@ -295,7 +295,7 @@ export default function Landing() {
             </figcaption>
             <div className="flex flex-col sm:flex-row gap-6">
               <div className="w-32 flex-shrink-0">
-                <img src={memberPhoto} alt="Our advocate in court dress" width={373} height={526} loading="lazy" className="w-full h-auto rounded border border-slate-300" />
+                <img src={memberPhoto} alt="Our advocate in court dress, face blurred" width={373} height={526} loading="lazy" className="w-full h-auto rounded border border-slate-300" />
                 <p className="mt-4 -rotate-3 rounded-full border-2 border-red-900 bg-red-50 text-red-900 text-center text-[11px] font-bold uppercase tracking-wide py-1">Life member</p>
               </div>
               <dl className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-x-5 gap-y-4 flex-1 content-start sm:border-l sm:border-dashed sm:border-slate-300 sm:pl-6">
@@ -310,7 +310,7 @@ export default function Landing() {
                 ))}
               </dl>
             </div>
-            <p className="text-xs text-slate-600 mt-5">From the association's website, 1 January 2027. Private details are hidden.</p>
+            <p className="text-xs text-slate-600 mt-5">From the association's website, 1 January 2027. The face and private details are hidden.</p>
           </figure>
           </div>
         </div>
