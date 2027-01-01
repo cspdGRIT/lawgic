@@ -29,7 +29,7 @@ const AREAS: Area[] = [
   { name: 'Family', items: [...t('Divorce Petition (Mutual Consent)', 'Divorce Petition (Contested)', 'Child Custody Application'), ...c('Family Law in India'), g('domestic-violence', 'Domestic violence or abuse at home')] },
   { name: 'Consumer', items: [...t('Consumer Complaint (NCDRC/SCDRC)'), ...c('Consumer Rights & RERA', 'Cyber Law & Digital Rights'), g('consumer-rights', 'A defective product or bad service')] },
   { name: 'Property', items: [...t('Rental Agreement', 'Leave & License Agreement', 'Sale Deed', 'Agreement to Sell', 'RERA Complaint'), ...c('Property Law in India'), g('tenant-rights', 'Landlord disputes as a tenant')] },
-  { name: 'Money', items: [...t('Cheque Bounce Notice (Sec 138 NI Act)', 'Recovery/Demand Notice'), ...c('Cheque Bounce Law - Section 138 NI Act'), g('cheque-bounce', "Someone's cheque to you has bounced")] },
+  { name: 'Money', items: [...t('Cheque Bounce Notice (Sec 138 NI Act)', 'Cheque Bounce Complaint (Sec 138 NI Act)', 'Recovery/Demand Notice'), ...c('Cheque Bounce Law - Section 138 NI Act'), g('cheque-bounce', "Someone's cheque to you has bounced")] },
   { name: 'Papers', items: t('Legal Notice (General)', 'Affidavit (General)', 'General Power of Attorney', 'Specific Power of Attorney', 'Will & Testament') },
   { name: 'Business', items: [...t('Non-Disclosure Agreement (NDA)', 'Memorandum of Understanding (MOU)', 'Partnership Deed'), ...c('Legal Essentials for Startups')] },
 ]

@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/cheque-bounce", "destination": "/cheque-bounce/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

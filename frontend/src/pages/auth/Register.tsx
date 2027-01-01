@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { GoogleLogin } from '@react-oauth/google'
 import { useAuthStore } from '../../store'
+import { hasDraft } from '../../lib/draftHandoff'
 import { authAPI } from '../../lib/api'
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
@@ -42,7 +43,7 @@ export default function Register() {
 
   async function handleAuth(res: any) {
     authenticate(res.access_token, res.user)
-    navigate('/dashboard')
+    navigate(hasDraft() ? '/documents' : '/dashboard')
   }
 
   async function handleGoogleSuccess(idToken: string) {

@@ -1,12 +1,15 @@
 import json
 from app.agents.state import AgentState
+from app.services.cheque_bounce import BUILDERS, COMPLAINT_FIELDS, NOTICE_FIELDS
 from app.services.claude import get_claude_response
 from app.services.law_versions import CURRENT_LAW, date_note, section_notes
 from app.services.llm import AI_UNAVAILABLE
 
+# "fixed" templates are filled in from set wording by BUILDERS. The rest are drafted by AI.
 TEMPLATES = {
     "legal_notice_general": {"id": "legal_notice_general", "name": "Legal Notice (General)", "category": "Notices", "description": "General legal notice for any dispute or grievance", "fields": ["sender_name", "sender_address", "recipient_name", "recipient_address", "subject", "dispute_details", "demand", "response_deadline_days"], "applicable_law": "General civil law"},
-    "cheque_bounce_138": {"id": "cheque_bounce_138", "name": "Cheque Bounce Notice (Sec 138 NI Act)", "category": "Notices", "description": "Statutory notice for dishonoured cheque under Section 138", "fields": ["sender_name", "sender_address", "drawer_name", "drawer_address", "cheque_number", "cheque_date", "cheque_amount", "bank_name", "dishonour_date", "dishonour_reason"], "applicable_law": "Section 138, Negotiable Instruments Act, 1881"},
+    "cheque_bounce_138": {"id": "cheque_bounce_138", "name": "Cheque Bounce Notice (Sec 138 NI Act)", "category": "Notices", "description": "Demand notice for a bounced cheque, with the last day to send it", "fields": NOTICE_FIELDS, "applicable_law": "Section 138, Negotiable Instruments Act, 1881", "fixed": True},
+    "cheque_bounce_complaint": {"id": "cheque_bounce_complaint", "name": "Cheque Bounce Complaint (Sec 138 NI Act)", "category": "Court Filings", "description": "Complaint to the Magistrate, with the synopsis the Supreme Court requires", "fields": COMPLAINT_FIELDS, "applicable_law": "Sections 138 and 142, Negotiable Instruments Act, 1881", "fixed": True},
     "demand_notice": {"id": "demand_notice", "name": "Recovery/Demand Notice", "category": "Notices", "description": "Formal demand for payment of outstanding dues", "fields": ["sender_name", "sender_address", "debtor_name", "debtor_address", "amount_due", "due_since_date", "nature_of_dues", "payment_deadline_days"], "applicable_law": "Indian Contract Act, 1872"},
     "rental_agreement": {"id": "rental_agreement", "name": "Rental Agreement", "category": "Agreements", "description": "Residential or commercial property rental agreement", "fields": ["landlord_name", "landlord_address", "tenant_name", "tenant_address", "property_address", "monthly_rent", "security_deposit", "lease_start_date", "lease_duration_months", "lock_in_period_months"], "applicable_law": "Transfer of Property Act, 1882"},
     "leave_license": {"id": "leave_license", "name": "Leave & License Agreement", "category": "Agreements", "description": "Leave and license agreement used in Maharashtra and other states", "fields": ["licensor_name", "licensor_address", "licensee_name", "licensee_address", "property_address", "monthly_compensation", "security_deposit", "start_date", "duration_months"], "applicable_law": "Maharashtra Rent Control Act; Indian Easements Act"},
@@ -62,6 +65,10 @@ async def document_generation_node(state: AgentState, db=None) -> AgentState:
     applicable_law = template["applicable_law"] if template else "Indian law"
 
     logs.append(f"document_agent: Generating {template_name}")
+
+    if template_id in BUILDERS:
+        document_text = BUILDERS[template_id](form_data)
+        return {**state, "generated_document": document_text, "final_response": document_text, "confidence_score": 1.0, "agent_logs": logs}
 
     prompt = f"""Generate a complete, legally sound {template_name} for use in India.
 

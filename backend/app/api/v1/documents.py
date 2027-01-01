@@ -222,7 +222,7 @@ async def generate_document(
                 template_id=request.template_id,
                 content=document_text,
                 language=request.language or "English",
-                is_ai_generated=True,
+                is_ai_generated=not template.get("fixed"),
                 unlocked=False,
             )
             db.add(doc)
@@ -232,9 +232,7 @@ async def generate_document(
             # Stream only the free preview portion — the rest is genuinely withheld
             # server-side, not just hidden in the UI.
             preview_text = _preview_words(document_text)
-            words = preview_text.split()
-            for i, word in enumerate(words):
-                chunk = word + (" " if i < len(words) - 1 else "")
+            for chunk in re.findall(r"\s*\S+", preview_text):  # keeps the line breaks
                 yield f"data: {json.dumps({'type': 'token', 'content': chunk})}\n\n"
 
             yield f"data: {json.dumps({'type': 'done', 'document_id': doc.id, 'title': doc.title, 'unlocked': False})}\n\n"
