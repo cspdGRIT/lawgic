@@ -78,7 +78,7 @@ export default function AgentFlow() {
   }
 
   return (
-    <div className="relative rounded-3xl border border-zinc-800 bg-zinc-950/80 p-5 sm:p-8 text-left shadow-2xl">
+    <div className="frame [--cut:28px] [--frame-cut:28px] p-5 sm:p-8 text-left">
       <div className="flex items-center justify-between mb-6">
         <p className="text-sm text-gray-400">
           <span className="text-white font-semibold">Watch the agents work.</span>{' '}
