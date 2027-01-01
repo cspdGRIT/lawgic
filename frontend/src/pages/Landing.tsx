@@ -4,6 +4,8 @@ import {
 } from 'lucide-react'
 import AgentFlow from '../components/AgentFlow'
 import { useAuthStore } from '../store'
+import supremeCourt from '../assets/supreme-court-of-india.jpg'
+import telanganaHighCourt from '../assets/telangana-high-court.jpg'
 
 const FEATURES = [
   { icon: Compass, title: 'Describe your issue', desc: 'Say what happened in your own words, in any language. Learn which forum to approach, what to file and what it may cost.' },
@@ -22,6 +24,18 @@ const STATS = [
   { value: '22', label: 'Indian languages' },
   { value: '8', label: 'Free rights guides' },
   { value: '10', label: 'Courses on Indian law' },
+]
+
+// CC BY-SA 4.0: the credit, source and licence links must stay with the photos.
+const COURTS = [
+  {
+    name: 'Supreme Court of India', place: 'New Delhi', photo: supremeCourt, width: 960, height: 597, by: 'Subhashish Panigrahi',
+    source: 'https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_01.jpg',
+  },
+  {
+    name: 'Telangana High Court', place: 'Hyderabad', photo: telanganaHighCourt, width: 960, height: 639, by: 'iMahesh',
+    source: 'https://commons.wikimedia.org/wiki/File:High_Court_of_Telangana_in_Hyderabad.jpg',
+  },
 ]
 
 const PROMISES = [
@@ -82,7 +96,7 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto pl-4 sm:pl-6 pr-28 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="font-serif text-2xl font-bold">Lawgic</span>
-            <span className="hidden sm:inline text-[10px] bg-zinc-800 text-gray-400 px-1.5 py-0.5 rounded uppercase tracking-widest">.com</span>
+            <span className="hidden sm:inline text-[10px] bg-zinc-800 text-gray-400 px-1.5 py-0.5 rounded uppercase tracking-widest">.AI</span>
           </div>
           <div className="flex items-center gap-4">
             {isAuthenticated ? (
@@ -110,6 +124,10 @@ export default function Landing() {
           <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.05] mb-4">
             The Legal <span className="text-gold">AI</span>d
           </h1>
+          <figure className="mb-6">
+            <blockquote lang="sa" className="font-devanagari text-2xl sm:text-3xl text-gold leading-normal">यतो धर्मस्ततो जयः</blockquote>
+            <figcaption className="text-gray-400 text-sm mt-1">“Where there is dharma, there is victory.” Motto of the Supreme Court of India</figcaption>
+          </figure>
           <p className="text-xl md:text-2xl text-white font-medium mb-3">Agentic AI legal platform by IITians</p>
           <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto mb-7 leading-relaxed">
             Tell us what happened. A team of AI agents works out what you need, researches and drafts for you, and shows you what to do next.
@@ -141,6 +159,42 @@ export default function Landing() {
               <div className="text-gray-400 text-sm">{s.label}</div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Courts */}
+      <section className="pt-20 sm:pt-24 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-10 px-2 sm:px-0">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-3">The courts belong to everyone</h2>
+            <p className="text-gray-400 text-lg leading-relaxed">
+              From your High Court to the Supreme Court, justice is your right. Lawgic helps you understand the way there.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-5">
+            {COURTS.map((c) => (
+              <figure key={c.name}>
+                <div className="relative overflow-hidden rounded-2xl border border-zinc-800">
+                  <img
+                    src={c.photo} width={c.width} height={c.height} loading="lazy"
+                    alt={`${c.name}, ${c.place}`}
+                    className="w-full aspect-[3/2] object-cover"
+                  />
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/90 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <h3 className="font-serif text-xl font-semibold text-white">{c.name}</h3>
+                    <p className="text-gray-200 text-sm">{c.place}</p>
+                  </div>
+                </div>
+                <figcaption className="text-xs text-gray-400 mt-2 px-1">
+                  Photo:{' '}
+                  <a href={c.source} target="_blank" rel="noreferrer" className="underline hover:text-white">{c.by}, Wikimedia Commons</a>,{' '}
+                  <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="underline hover:text-white">CC BY-SA 4.0</a>, cropped and resized
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="text-gray-400 text-sm mt-5 px-1">Lawgic is independent and isn't connected with or endorsed by any court.</p>
         </div>
       </section>
 

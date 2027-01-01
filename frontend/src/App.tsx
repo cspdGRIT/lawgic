@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useState, lazy, Suspense } from 'react'
 import { useAuthStore } from './store'
-import { authAPI } from './lib/api'
+import { restoreSession } from './lib/api'
 import { initVersionCheck } from './lib/versionCheck'
 import NewYearBanner from './components/NewYearBanner'
 import QuickExit from './components/QuickExit'
@@ -48,36 +48,23 @@ const queryClient = new QueryClient({
   },
 })
 
-function AuthInit({ children }: { children: React.ReactNode }) {
-  const { authenticate, logout, setAuthInitialized, authInitialized } = useAuthStore()
+const savedSession = restoreSession()
 
+/** Doesn't hold up the page: the API can take most of a minute to wake up, and public
+ *  pages don't need it. ProtectedRoute waits. */
+function useRestoredSession() {
+  const { authenticate, logout, setAuthInitialized } = useAuthStore()
   useEffect(() => {
-    authAPI
-      .refresh()
-      .then((data) => {
-        authenticate(data.access_token, data.user)
-      })
-      .catch(() => {
-        logout()
-      })
-      .finally(() => {
-        setAuthInitialized()
-      })
-  }, [])
-
-  if (!authInitialized) {
-    return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
-      </div>
-    )
-  }
-
-  return <>{children}</>
+    savedSession
+      .then((data) => authenticate(data.access_token, data.user))
+      .catch(logout)
+      .finally(setAuthInitialized)
+  }, [authenticate, logout, setAuthInitialized])
 }
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
+  const { isAuthenticated, authInitialized } = useAuthStore()
+  if (!authInitialized) return <RouteFallback />
   return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />
 }
 
@@ -115,7 +102,7 @@ function RouteTitle() {
   const { pathname } = useLocation()
   useEffect(() => {
     const match = ROUTE_TITLES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`))
-    document.title = match ? `${match[1]} — Lawgic` : 'Lawgic.com — The Legal AId'
+    document.title = match ? `${match[1]} — Lawgic` : 'Lawgic.AI — The Legal AId'
   }, [pathname])
   return null
 }
@@ -140,6 +127,7 @@ function UpdateBanner() {
 
 export default function App() {
   const [updateAvailable, setUpdateAvailable] = useState(false)
+  useRestoredSession()
 
   useEffect(() => {
     return initVersionCheck(() => setUpdateAvailable(true))
@@ -152,52 +140,50 @@ export default function App() {
         <NewYearBanner />
         <QuickExit />
         {updateAvailable && <UpdateBanner />}
-        <AuthInit>
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<Landing />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/join" element={<Join />} />
-              {/* Public and unauthenticated on purpose — shared rights cards need to
-                  open for anyone who clicks a link, not just logged-in users. */}
-              <Route path="/rights" element={<RightsCards />} />
-              <Route path="/rights/:slug" element={<RightsCards />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route
-                path="/access-pending"
-                element={
-                  <ProtectedRoute>
-                    <AccessPending />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/"
-                element={
-                  <ProtectedRoute>
-                    <AppLayout />
-                  </ProtectedRoute>
-                }
-              >
-                <Route path="dashboard" element={<Dashboard />} />
-                <Route path="issue-navigator" element={<FeatureRoute feature="ai_queries"><IssueNavigator /></FeatureRoute>} />
-                <Route path="legal-aid-check" element={<LegalAidCheck />} />
-                <Route path="assistant" element={<FeatureRoute feature="ai_queries"><AiAssistant /></FeatureRoute>} />
-                <Route path="cases" element={<FeatureRoute feature="cases"><CaseAnalysis /></FeatureRoute>} />
-                <Route path="documents" element={<FeatureRoute feature="documents"><DocumentGenerator /></FeatureRoute>} />
-                <Route path="lawyers" element={<FeatureRoute feature="lawyer_matches"><LawyerMarketplace /></FeatureRoute>} />
-                <Route path="research" element={<FeatureRoute feature="research"><LegalResearch /></FeatureRoute>} />
-                <Route path="education" element={<Education />} />
-                <Route path="pricing" element={<Pricing />} />
-                <Route path="admin/requests" element={<AdminRoute><AdminRequests /></AdminRoute>} />
-                <Route path="admin/access" element={<AdminRoute><AdminAccess /></AdminRoute>} />
-              </Route>
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </AuthInit>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/join" element={<Join />} />
+            {/* Public and unauthenticated on purpose — shared rights cards need to
+                open for anyone who clicks a link, not just logged-in users. */}
+            <Route path="/rights" element={<RightsCards />} />
+            <Route path="/rights/:slug" element={<RightsCards />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route
+              path="/access-pending"
+              element={
+                <ProtectedRoute>
+                  <AccessPending />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <AppLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="issue-navigator" element={<FeatureRoute feature="ai_queries"><IssueNavigator /></FeatureRoute>} />
+              <Route path="legal-aid-check" element={<LegalAidCheck />} />
+              <Route path="assistant" element={<FeatureRoute feature="ai_queries"><AiAssistant /></FeatureRoute>} />
+              <Route path="cases" element={<FeatureRoute feature="cases"><CaseAnalysis /></FeatureRoute>} />
+              <Route path="documents" element={<FeatureRoute feature="documents"><DocumentGenerator /></FeatureRoute>} />
+              <Route path="lawyers" element={<FeatureRoute feature="lawyer_matches"><LawyerMarketplace /></FeatureRoute>} />
+              <Route path="research" element={<FeatureRoute feature="research"><LegalResearch /></FeatureRoute>} />
+              <Route path="education" element={<Education />} />
+              <Route path="pricing" element={<Pricing />} />
+              <Route path="admin/requests" element={<AdminRoute><AdminRequests /></AdminRoute>} />
+              <Route path="admin/access" element={<AdminRoute><AdminAccess /></AdminRoute>} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </QueryClientProvider>
   )
