@@ -7,6 +7,7 @@ import AgentFlow from '../components/AgentFlow'
 import { useAuthStore } from '../store'
 import supremeCourt from '../assets/supreme-court-of-india.jpg'
 import telanganaHighCourt from '../assets/telangana-high-court.jpg'
+import memberPhoto from '../assets/member-photo.jpg'
 
 // The graphs bring D3 with them, so they load after the page. If one can't load, the page
 // still works without it.
@@ -47,16 +48,15 @@ const PROMISES = [
 
 // Public page: no enrolment or membership numbers, contact details, or links to pages that show them.
 // Never add the real values for the hidden rows: this repository is public.
-const MEMBER_RECORD: [string, string | null][] = [
-  ['Membership', 'Life member'],
-  ['Membership ID', null],
-  ['Enrolment number', null],
-  ['Phone, email, address', null],
-]
-
-const PEOPLE = [
-  { name: 'Darshan Cindula', initials: 'DC', role: 'Founder', detail: 'BTech in Computer Science and Engineering, IIT Kanpur, 2009' },
-  { name: 'C Saipriyadarshan', initials: 'CS', role: 'Legal adviser', detail: 'Advocate, enrolled in Telangana' },
+// What may be shown of the association's record. "•" stands for a hidden part: the real
+// values are left out of the code too, because the repository and page source are public.
+const MEMBER_RECORD = [
+  { label: 'Membership ID', value: 'THCAA•••••••••' },
+  { label: 'Full name', value: '••••••••••••' },
+  { label: 'Mobile', value: '••••••••••' },
+  { label: 'Email ID', value: '••••••••••••' },
+  { label: 'Enrolment number', value: 'TS/•••/2026' },
+  { label: 'Address', value: '••••••••, Hyderabad' },
 ]
 
 const DOMAINS = [
@@ -277,35 +277,42 @@ export default function Landing() {
               in your own language, and helps you see what to do next.
             </p>
           </div>
-          <ul className="divide-y divide-zinc-800 border-y border-zinc-800">
-            {PEOPLE.map((p) => (
-              <li key={p.name} className="flex items-center gap-5 py-6">
-                <span aria-hidden="true" className="w-14 h-14 flex-shrink-0 rounded-full border border-gold/60 text-gold font-serif text-lg font-bold flex items-center justify-center">
-                  {p.initials}
-                </span>
-                <div>
-                  <h3 className="font-sans font-semibold text-white">{p.name}</h3>
-                  <p className="text-gold text-sm">{p.role}</p>
-                  <p className="text-gray-400 text-sm mt-1">{p.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <figure className="frame p-6 sm:p-7 lg:col-start-2 lg:-mt-6">
-            <figcaption className="mb-5">
-              <span className="block font-sans font-semibold text-white">Telangana High Court Advocates' Association</span>
-              <span className="block text-sm text-gold mt-1">Member record: C Saipriyadarshan</span>
+          <div className="space-y-8">
+          <div className="flex items-center gap-5 py-6 border-y border-zinc-800">
+            <span aria-hidden="true" className="w-14 h-14 flex-shrink-0 rounded-full border border-gold/60 text-gold font-serif text-lg font-bold flex items-center justify-center">
+              A1
+            </span>
+            <div>
+              <h3 className="font-sans font-semibold text-white">LegalA1Associates</h3>
+              <p className="text-gold text-sm">Founder and legal advisor</p>
+              <p className="text-gray-400 text-sm mt-1">IIT alumni and advocates</p>
+            </div>
+          </div>
+          <figure className="bg-white text-slate-800 rounded-md p-5 sm:p-7">
+            <figcaption className="font-sans font-semibold text-slate-900 mb-5">
+              Telangana High Court Advocates' Association
+              <span className="block text-sm font-normal text-slate-600 mt-0.5">Member record of our advocate</span>
             </figcaption>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-sm">
-              {MEMBER_RECORD.map(([label, value]) => (
-                <div key={label} className="contents">
-                  <dt className="text-gray-400">{label}</dt>
-                  <dd className="text-white">{value ?? <><span aria-hidden="true" className="tracking-widest text-gray-400">••••••••</span><span className="sr-only">Hidden</span></>}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="text-xs text-gray-400 mt-5">Copied from the association's website on 1 January 2027. Private details are hidden.</p>
+            <div className="flex flex-col sm:flex-row gap-6">
+              <div className="w-32 flex-shrink-0">
+                <img src={memberPhoto} alt="Our advocate in court dress" width={373} height={526} loading="lazy" className="w-full h-auto rounded border border-slate-300" />
+                <p className="mt-4 -rotate-3 rounded-full border-2 border-red-900 bg-red-50 text-red-900 text-center text-[11px] font-bold uppercase tracking-wide py-1">Life member</p>
+              </div>
+              <dl className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-x-5 gap-y-4 flex-1 content-start sm:border-l sm:border-dashed sm:border-slate-300 sm:pl-6">
+                {MEMBER_RECORD.map(({ label, value }) => (
+                  <div key={label}>
+                    <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">{label}</dt>
+                    <dd className="font-mono text-sm mt-1 pb-1 border-b border-slate-300">
+                      <span aria-hidden="true">{value}</span>
+                      <span className="sr-only">{value.replace(/•+/g, ' hidden ').trim()}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <p className="text-xs text-slate-600 mt-5">From the association's website, 1 January 2027. Private details are hidden.</p>
           </figure>
+          </div>
         </div>
       </section>
 
