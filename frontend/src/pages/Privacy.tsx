@@ -90,7 +90,7 @@ export default function Privacy() {
           <section>
             <h2 className="text-white font-semibold text-base mb-2">Contact</h2>
             <p className="text-gray-400">
-              Questions about this policy or your data: <a href="mailto:privacy@lawgic.com" className="text-white hover:underline">privacy@lawgic.com</a>
+              Questions about this policy or your data: <a href="mailto:legala1.associates@gmail.com" className="text-white hover:underline">legala1.associates@gmail.com</a>
             </p>
           </section>
         </div>
