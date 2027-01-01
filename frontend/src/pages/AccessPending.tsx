@@ -122,8 +122,8 @@ export default function AccessPending() {
             {justApproved
               ? `You're all set, ${user?.full_name?.split(' ')[0] || 'there'}.`
               : isExplorer
-                ? 'Looking around is free. Using a feature costs one credit, from ₹49.'
-                : 'This one needs a credit — browsing the rest of Lawgic stays free.'}
+                ? 'Looking around is free. Using a feature costs one credit, from ₹49. One credit also buys 10 chat messages.'
+                : 'One credit unlocks one document, analysis or search, or 10 chat messages. Browsing stays free.'}
           </p>
         </div>
 

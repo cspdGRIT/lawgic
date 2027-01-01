@@ -189,7 +189,7 @@ async def try_consume_quota(feature: Feature, user_id: int, db: AsyncSession) ->
 
 
 async def release_quota(feature: Feature, user: User, db: AsyncSession) -> None:
-    """Gives back a unit already committed by check_and_increment when the AI call then
+    """Gives back a unit already committed by pay_for_chat when the AI call then
     failed. Endpoints that charge and answer in one transaction just roll back instead."""
     if user.user_type == "admin" or (await get_effective_limits(user.id, db)).get(feature) == -1:
         return  # nothing was counted

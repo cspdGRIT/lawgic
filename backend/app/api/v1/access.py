@@ -68,6 +68,7 @@ async def get_access_status(
         user_type=current_user.user_type,
         access_status=current_user.access_status,
         credit_balance=current_user.credit_balance,
+        chat_messages_left=current_user.chat_messages_left,
         latest_request=AccessRequestResponse.model_validate(latest) if latest else None,
         included_features=list(included),
         has_grant=grant is not None,
