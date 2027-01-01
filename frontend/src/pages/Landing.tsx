@@ -1,66 +1,38 @@
 import { Link } from 'react-router-dom'
+import {
+  BookOpenCheck, Check, Compass, CreditCard, FileText, HeartHandshake, Languages, LogOut, Scale, Search, UserCheck, Users,
+} from 'lucide-react'
+import AgentFlow from '../components/AgentFlow'
 import { useAuthStore } from '../store'
 
 const FEATURES = [
-  {
-    icon: '🧭',
-    title: 'Describe Your Issue',
-    desc: "Tell us what's happening in your own words, in any language. We tell you which forum to approach, what to file, and what it costs — no legal knowledge required.",
-  },
-  {
-    icon: '⚖️',
-    title: 'AI Case Analysis',
-    desc: 'Upload your case facts and get win probability, legal strategy, relevant statutes, and next steps — in minutes.',
-  },
-  {
-    icon: '📄',
-    title: '29 Legal Templates',
-    desc: 'From Vakalatnama to PIL, draft documents from your own details, ready for you or your advocate to review before filing.',
-  },
-  {
-    icon: '🤖',
-    title: '6 Specialized AI Agents',
-    desc: 'Intent classifier routes your query to specialized agents — case analysis, research, translation, and more.',
-  },
-  {
-    icon: '⚡',
-    title: 'Legal Research Engine',
-    desc: 'Search IPC, CrPC, CPC, Consumer Protection Act, RERA, RTI and other Indian laws with AI-powered summaries.',
-  },
-  {
-    icon: '👨‍⚖️',
-    title: 'Lawyer Matching (coming soon)',
-    desc: "We'll match you with advocates whose enrolment we've checked. Until then, see if you qualify for a free legal aid lawyer.",
-  },
-  {
-    icon: '🤝',
-    title: 'Free Legal Aid Check',
-    desc: 'See in two minutes if you qualify for NALSA free legal aid — a real, government-funded program most people who qualify have never heard of.',
-  },
-  {
-    icon: '📖',
-    title: 'Know Your Rights',
-    desc: 'Free, shareable plain-language guides on your rights during arrest, at work, as a tenant, and more — no account needed.',
-  },
-  {
-    icon: '🇮🇳',
-    title: '22 Indian Languages',
-    desc: 'Access legal information and translate documents in all 22 scheduled Indian languages including Hindi, Tamil, and Bengali.',
-  },
+  { icon: Compass, title: 'Describe your issue', desc: 'Say what happened in your own words, in any language. Learn which forum to approach, what to file and what it may cost.' },
+  { icon: Scale, title: 'Case analysis', desc: 'Turn your case facts into strengths, risks, strategy and next steps.' },
+  { icon: FileText, title: '29 legal templates', desc: 'From Vakalatnama to PIL, drafted from your details and ready to review before filing.' },
+  { icon: Search, title: 'Legal research', desc: 'Search Indian laws and judgments, with summaries in plain language.' },
+  { icon: Languages, title: '22 Indian languages', desc: 'Ask questions and translate legal text in every scheduled Indian language.' },
+  { icon: HeartHandshake, title: 'Free legal aid check', desc: 'See in two minutes whether you may qualify for a government-funded lawyer.' },
+  { icon: BookOpenCheck, title: 'Know your rights', desc: 'Free guides on arrest, work, tenancy and more. No account needed.' },
+  { icon: Users, title: 'Lawyer matching', desc: "Advocates whose enrolment we've checked.", soon: true },
 ]
 
 // Only things anyone can count in the app: no usage or accuracy figures without data behind them.
 const STATS = [
-  { value: '29', label: 'Document Templates' },
-  { value: '22', label: 'Indian Languages' },
-  { value: '8', label: 'Free Rights Guides' },
-  { value: '10', label: 'Courses on Indian Law' },
+  { value: '29', label: 'Document templates' },
+  { value: '22', label: 'Indian languages' },
+  { value: '8', label: 'Free rights guides' },
+  { value: '10', label: 'Courses on Indian law' },
 ]
 
-const HOW_IT_WORKS = [
-  { step: '01', title: 'Describe your situation', desc: 'Tell our AI about your legal problem in plain language — no legal jargon needed.' },
-  { step: '02', title: 'AI agents analyze', desc: 'Our 6-agent LangGraph system routes your query to the right specialist AI for deep analysis.' },
-  { step: '03', title: 'Get actionable guidance', desc: 'Receive case strategy, documents, and next steps — ready to act immediately.' },
+const PROMISES = [
+  { icon: UserCheck, title: 'You stay in charge', desc: 'Lawgic gives you information and drafts. You, or your advocate, decide what to do with them.' },
+  { icon: CreditCard, title: 'Pay only for answers', desc: "If the AI can't answer, you aren't charged." },
+  { icon: LogOut, title: 'Leave in one tap', desc: 'Quick Exit is on every page, for anyone who needs to close Lawgic in a hurry.' },
+]
+
+const DOMAINS = [
+  'Criminal law', 'Civil procedure', 'Consumer protection', 'Property and RERA', 'Family and matrimonial', 'Labour law',
+  'Cheque bounce', 'Right to Information', 'Workplace harassment', 'Cyber law', 'GST and tax', 'Insolvency', 'Constitutional law',
 ]
 
 // Mirrors backend/app/api/v1/payments.py PLANS_META exactly — this used to show
@@ -88,7 +60,7 @@ const PRICING = [
     price: '₹1,999',
     period: 'per month',
     features: ['Unlimited AI queries', 'Unlimited cases', 'Unlimited documents', 'Unlimited research', 'Dedicated support'],
-    cta: 'Contact sales',
+    cta: 'Choose Firm',
     highlight: false,
   },
 ]
@@ -124,25 +96,21 @@ export default function Landing() {
         </div>
       </nav>
 
+      <main>
       {/* Hero */}
-      <section className="pt-32 pb-20 px-6 text-center">
-        <div className="max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-full px-4 py-1.5 text-xs text-gray-400 mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            Powered by Groq + Claude + LangGraph Multi-Agent System
-          </div>
-          <h1 className="font-serif text-5xl md:text-7xl font-bold leading-tight mb-4">
-            The Legal <span className="text-gray-400">AI</span>d
+      <section className="relative pt-28 pb-20 px-4 sm:px-6 overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(201,168,76,0.16),transparent)]" />
+        <div className="relative max-w-4xl mx-auto text-center">
+          <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.05] mb-4">
+            The Legal <span className="text-gold">AI</span>d
           </h1>
-          <p className="text-gray-400 text-base md:text-lg max-w-xl mx-auto mb-3 leading-relaxed font-medium">
-            India's AI-powered legal platform
-          </p>
-          <p className="text-gray-500 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-            Analyze your case, draft court documents, and learn your rights — free to start, built for India.
+          <p className="text-xl md:text-2xl text-white font-medium mb-3">Agentic AI legal platform by IITians</p>
+          <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto mb-7 leading-relaxed">
+            Tell us what happened. A team of AI agents works out what you need, researches and drafts for you, and shows you what to do next.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/register" className="bg-white text-black font-semibold px-8 py-3.5 rounded-xl hover:bg-gray-100 transition-colors text-sm">
-              Start for free — no credit card
+            <Link to="/register" className="bg-white text-black font-semibold px-8 py-3.5 rounded-xl hover:bg-gray-200 transition-colors text-sm">
+              Start for free
             </Link>
             <Link to="/login" className="bg-zinc-900 border border-zinc-700 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-zinc-800 transition-colors text-sm">
               Sign in
@@ -151,53 +119,55 @@ export default function Landing() {
               Just explore
             </Link>
           </div>
+          <p className="text-gray-400 text-sm mt-4">No credit card needed</p>
+        </div>
+        <div className="relative max-w-6xl mx-auto mt-10">
+          <AgentFlow />
         </div>
       </section>
 
       {/* Stats */}
       <section className="py-12 px-6 border-y border-zinc-900">
-        <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {STATS.map((s) => (
             <div key={s.label}>
               <div className="font-serif text-4xl font-bold text-white mb-1">{s.value}</div>
-              <div className="text-gray-500 text-sm">{s.label}</div>
+              <div className="text-gray-400 text-sm">{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
       {/* Features */}
-      <section className="py-20 px-6">
+      <section className="py-20 sm:py-24 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="font-serif text-4xl font-bold mb-3">Everything you need</h2>
-            <p className="text-gray-500 text-lg">Built specifically for Indian law and Indian users</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 hover:border-zinc-600 transition-colors">
-                <div className="text-3xl mb-4">{f.icon}</div>
-                <h3 className="font-semibold text-white mb-2">{f.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-3">Everything you need to take the next step</h2>
+          <p className="text-gray-400 text-lg mb-12">Made for Indian law, and for people who aren't lawyers.</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+            {FEATURES.map(({ icon: Icon, title, desc, soon }) => (
+              <div key={title}>
+                <Icon className="h-6 w-6 text-gold mb-4" strokeWidth={1.75} aria-hidden="true" />
+                <h3 className="font-sans font-semibold text-white mb-2">
+                  {title}
+                  {soon && <span className="ml-2 text-xs font-medium text-gray-400 border border-zinc-700 rounded-full px-2 py-0.5">Coming soon</span>}
+                </h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="py-20 px-6 border-t border-zinc-900">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="font-serif text-4xl font-bold mb-3">How it works</h2>
-            <p className="text-gray-500">Three simple steps to legal clarity</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {HOW_IT_WORKS.map((h) => (
-              <div key={h.step} className="text-center">
-                <div className="font-serif text-6xl font-bold text-zinc-800 mb-4">{h.step}</div>
-                <h3 className="font-semibold text-white mb-2">{h.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{h.desc}</p>
+      {/* Promises */}
+      <section className="py-16 sm:py-20 px-6 border-t border-zinc-900 bg-zinc-950">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_2fr] gap-10">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold">Careful by design</h2>
+          <div className="grid sm:grid-cols-3 gap-8">
+            {PROMISES.map(({ icon: Icon, title, desc }) => (
+              <div key={title}>
+                <Icon className="h-5 w-5 text-gold mb-3" aria-hidden="true" />
+                <h3 className="font-sans font-semibold mb-1.5">{title}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
@@ -207,55 +177,45 @@ export default function Landing() {
       {/* Legal domains */}
       <section className="py-16 px-6 border-t border-zinc-900">
         <div className="max-w-5xl mx-auto text-center">
-          <p className="text-gray-600 text-sm uppercase tracking-widest mb-6">Covers all major Indian legal domains</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {['IPC & Criminal Law', 'CrPC', 'CPC Civil Procedure', 'Consumer Protection Act', 'RTI Act', 'RERA', 'IBC Insolvency', 'NI Act 138', 'IT Act', 'GST & Tax', 'Labour Law', 'Family & Matrimonial', 'Property Law', 'Constitutional Law', 'POSH Act'].map((domain) => (
-              <span key={domain} className="bg-zinc-900 border border-zinc-800 text-gray-400 text-xs px-3 py-1.5 rounded-full">
-                {domain}
-              </span>
+          <h2 className="font-serif text-2xl font-bold mb-6">Ask about</h2>
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {DOMAINS.map((domain) => (
+              <span key={domain} className="border border-zinc-800 text-gray-300 text-sm px-4 py-2 rounded-full">{domain}</span>
             ))}
           </div>
         </div>
       </section>
 
       {/* Pricing */}
-      <section className="py-20 px-6 border-t border-zinc-900">
+      <section className="py-20 sm:py-24 px-6 border-t border-zinc-900">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="font-serif text-4xl font-bold mb-3">Simple pricing</h2>
-            <p className="text-gray-500">Start free, upgrade when you need more</p>
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-3">Simple pricing</h2>
+            <p className="text-gray-400">Start free, upgrade when you need more</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {PRICING.map((plan) => (
               <div
                 key={plan.name}
-                className={`rounded-2xl p-6 ${
-                  plan.highlight
-                    ? 'bg-white text-black'
-                    : 'bg-zinc-900 border border-zinc-800 text-white'
-                }`}
+                className={`flex flex-col rounded-2xl p-6 ${plan.highlight ? 'bg-white text-black' : 'bg-zinc-950 border border-zinc-800 text-white'}`}
               >
-                <div className="mb-6">
-                  <div className={`text-sm font-medium mb-1 ${plan.highlight ? 'text-gray-600' : 'text-gray-400'}`}>{plan.name}</div>
-                  <div className="flex items-baseline gap-1">
-                    <span className="font-serif text-4xl font-bold">{plan.price}</span>
-                    <span className={`text-sm ${plan.highlight ? 'text-gray-500' : 'text-gray-500'}`}>/{plan.period}</span>
-                  </div>
+                <h3 className={`font-sans text-sm font-semibold mb-1 ${plan.highlight ? 'text-gray-600' : 'text-gray-400'}`}>{plan.name}</h3>
+                <div className="flex items-baseline gap-2 mb-6">
+                  <span className="font-serif text-4xl font-bold">{plan.price}</span>
+                  <span className={`text-sm ${plan.highlight ? 'text-gray-600' : 'text-gray-400'}`}>{plan.period}</span>
                 </div>
                 <ul className="space-y-2.5 mb-8">
                   {plan.features.map((f) => (
-                    <li key={f} className={`flex items-start gap-2 text-sm ${plan.highlight ? 'text-gray-700' : 'text-gray-400'}`}>
-                      <span className={`mt-0.5 ${plan.highlight ? 'text-black' : 'text-white'}`}>✓</span>
+                    <li key={f} className={`flex items-start gap-2 text-sm ${plan.highlight ? 'text-gray-700' : 'text-gray-300'}`}>
+                      <Check className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
                       {f}
                     </li>
                   ))}
                 </ul>
                 <Link
                   to="/register"
-                  className={`block text-center py-2.5 rounded-lg text-sm font-semibold transition-colors ${
-                    plan.highlight
-                      ? 'bg-black text-white hover:bg-zinc-800'
-                      : 'bg-zinc-800 text-white hover:bg-zinc-700'
+                  className={`mt-auto block text-center py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                    plan.highlight ? 'bg-black text-white hover:bg-zinc-800' : 'bg-zinc-800 text-white hover:bg-zinc-700'
                   }`}
                 >
                   {plan.cta}
@@ -267,30 +227,32 @@ export default function Landing() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-6 border-t border-zinc-900 text-center">
+      <section className="py-20 sm:py-24 px-6 border-t border-zinc-900 text-center bg-[radial-gradient(50%_80%_at_50%_100%,rgba(201,168,76,0.14),transparent)]">
         <div className="max-w-2xl mx-auto">
-          <h2 className="font-serif text-4xl font-bold mb-4">Ready to take legal action?</h2>
-          <p className="text-gray-500 mb-8">Understand your rights, see your options and prepare your next step.</p>
-          <Link to="/register" className="inline-block bg-white text-black font-semibold px-10 py-4 rounded-xl hover:bg-gray-100 transition-colors">
-            Get started for free
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-4">Know where you stand today</h2>
+          <p className="text-gray-400 mb-8">Understand your rights, see your options and prepare your next step.</p>
+          <Link to="/register" className="inline-block bg-white text-black font-semibold px-10 py-4 rounded-xl hover:bg-gray-200 transition-colors">
+            Start for free
           </Link>
         </div>
       </section>
 
+      </main>
+
       {/* Footer */}
       <footer className="border-t border-zinc-900 py-10 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-serif font-bold">Lawgic</span>
-            <span className="text-gray-600 text-xs">AI-powered legal tech for India</span>
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-gray-400">
+          <div>
+            <span className="font-serif font-bold text-base text-white">Lawgic</span>
+            <span className="ml-2">Agentic AI legal platform by IITians</span>
           </div>
-          <p className="text-gray-600 text-xs text-center">
+          <p className="text-center max-w-md">
             Lawgic provides AI-assisted legal information, not legal advice. For complex matters, consult a qualified advocate.
           </p>
-          <div className="flex items-center gap-4">
-            <Link to="/privacy" className="text-gray-600 hover:text-white text-xs transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="text-gray-600 hover:text-white text-xs transition-colors">Terms of Service</Link>
-            <p className="text-gray-700 text-xs">© 2026 Lawgic. All rights reserved.</p>
+          <div className="flex flex-wrap justify-center items-center gap-4">
+            <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+            <span>© {new Date().getFullYear()} Lawgic</span>
           </div>
         </div>
       </footer>

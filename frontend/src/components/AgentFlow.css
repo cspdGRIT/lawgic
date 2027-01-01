@@ -1,0 +1,66 @@
+.af-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.af-box {
+  align-self: center;
+  border: 1px solid #27272a;
+  border-radius: 1rem;
+  background: #111113;
+  padding: 1rem 1.1rem;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.af-label { color: #a1a1aa; font-size: 0.75rem; margin-bottom: 0.4rem; }
+.af-agent {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #27272a;
+  border-radius: 0.75rem;
+  background: #111113;
+  color: #a1a1aa;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  transition: border-color 0.4s, box-shadow 0.4s, color 0.4s;
+}
+.af-agent:hover { color: #fff; border-color: #52525b; }
+.af-on { border-color: #c9a84c; box-shadow: 0 0 0 1px #c9a84c, 0 0 32px rgb(201 168 76 / 0.22); }
+.af-agent.af-on { color: #fff; }
+.af-specialists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+
+/* Every example sits in the same cell, so the box never changes size between them */
+.af-stack { display: grid; }
+.af-stack > * { grid-area: 1 / 1; }
+.af-result { transition: opacity 0.5s; }
+.af-hidden { opacity: 0; visibility: hidden; transition: none; }
+
+.af-lines { position: relative; }
+.af-lines svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.af-lines path { fill: none; stroke: #34343a; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.af-beam { animation: af-draw 0.6s ease-out both; }
+.af-beam path { stroke: #c9a84c; stroke-width: 2; }
+@keyframes af-draw { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px 0 -4px 0); } }
+
+/* Stacked on small screens: a short line joins each step to the next */
+@media (max-width: 1023px) {
+  .af-lines { display: none; }
+  .af-agent:last-child { grid-column: 1 / -1; }
+  .af-grid { gap: 1.5rem; }
+  .af-grid > :not(.af-lines) { position: relative; align-self: auto; }
+  .af-grid > :not(.af-lines):not(:first-child)::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -1.5rem;
+    height: 1.5rem;
+    width: 2px;
+    background: linear-gradient(#3f3f46, #c9a84c);
+  }
+}
+@media (min-width: 1024px) {
+  .af-grid { grid-template-columns: 1.15fr 44px 0.85fr 72px 1fr 72px 1.25fr; }
+  .af-specialists { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 0; }
+  .af-agent { margin: 0.3rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .af-beam { animation: none; }
+}
