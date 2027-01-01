@@ -30,6 +30,12 @@ const PROMISES = [
   { icon: LogOut, title: 'Leave in one tap', desc: 'Quick Exit is on every page, for anyone who needs to close Lawgic in a hurry.' },
 ]
 
+// Public page: no enrolment or membership numbers, contact details, or links to pages that show them.
+const PEOPLE = [
+  { name: 'Darshan Cindula', initials: 'DC', role: 'Founder', detail: 'BTech in Computer Science and Engineering, IIT Kanpur, 2009' },
+  { name: 'C Saipriyadarshan', initials: 'CS', role: 'Legal adviser', detail: 'Advocate, enrolled in Telangana' },
+]
+
 const DOMAINS = [
   'Criminal law', 'Civil procedure', 'Consumer protection', 'Property and RERA', 'Family and matrimonial', 'Labour law',
   'Cheque bounce', 'Right to Information', 'Workplace harassment', 'Cyber law', 'GST and tax', 'Insolvency', 'Constitutional law',
@@ -183,6 +189,36 @@ export default function Landing() {
               <span key={domain} className="border border-zinc-800 text-gray-300 text-sm px-4 py-2 rounded-full">{domain}</span>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="py-20 sm:py-24 px-6 border-t border-zinc-900 bg-zinc-950">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-5">Why we built Lawgic</h2>
+            <p className="text-gray-300 text-lg leading-relaxed mb-4">
+              Getting justice shouldn't depend on already knowing the law, or knowing whom to ask.
+            </p>
+            <p className="text-gray-400 leading-relaxed">
+              We started Lawgic to make India's justice system easier to reach. It explains your rights in plain words,
+              in your own language, and helps you see what to do next.
+            </p>
+          </div>
+          <ul className="divide-y divide-zinc-800 border-y border-zinc-800">
+            {PEOPLE.map((p) => (
+              <li key={p.name} className="flex items-center gap-5 py-6">
+                <span aria-hidden="true" className="w-14 h-14 flex-shrink-0 rounded-full border border-gold/60 text-gold font-serif text-lg font-bold flex items-center justify-center">
+                  {p.initials}
+                </span>
+                <div>
+                  <h3 className="font-sans font-semibold text-white">{p.name}</h3>
+                  <p className="text-gold text-sm">{p.role}</p>
+                  <p className="text-gray-400 text-sm mt-1">{p.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
