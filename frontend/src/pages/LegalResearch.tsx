@@ -1,5 +1,6 @@
 import { Search, Sparkles } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useMutation } from '@tanstack/react-query'
 import { errorMessage, researchAPI } from '../lib/api'
 
@@ -10,9 +11,9 @@ const CATEGORIES = [
 ]
 
 const QUICK_SEARCHES = [
-  'Section 302 IPC Murder', 'Section 138 NI Act cheque bounce', 'Article 21 right to life',
-  'Section 498A dowry harassment', 'RERA builder delay compensation', 'Consumer Protection Act 2019',
-  'RTI Act exemptions', 'Section 376 rape punishment', 'Maneka Gandhi judgment', 'Shreya Singhal case',
+  'Section 103 BNS murder', 'Section 138 NI Act cheque bounce', 'Article 21 right to life',
+  'Section 85 BNS cruelty by husband', 'RERA builder delay compensation', 'Consumer Protection Act 2019',
+  'RTI Act exemptions', 'Section 64 BNS rape punishment', 'Maneka Gandhi judgment', 'Shreya Singhal case',
 ]
 
 interface SearchResult {
@@ -93,6 +94,11 @@ export default function LegalResearch() {
           ))}
         </div>
       </div>
+
+      <p className="text-sm text-gray-400 mb-6">
+        Only need the new number for an old IPC or CrPC section?{' '}
+        <Link to="/sections" className="text-white underline underline-offset-4">Look it up free</Link>
+      </p>
 
       {/* Quick searches */}
       {results.length === 0 && !searchMutation.isPending && (

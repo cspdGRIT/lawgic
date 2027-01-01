@@ -3,7 +3,6 @@ import { Award, BookOpen } from 'lucide-react'
 import { useState } from 'react'
 import { useQuery, useMutation } from '@tanstack/react-query'
 import { educationAPI } from '../lib/api'
-import LawUpdateNotice from '../components/LawUpdateNotice'
 
 const LEVEL_COLORS: Record<string, string> = {
   Beginner: 'bg-green-950 text-green-400',
@@ -61,7 +60,6 @@ export default function Education() {
       return (
         <div className="max-w-2xl mx-auto">
           <button onClick={() => { setQuizMode(false); setQuizResult(null); setAnswers([]) }} className="text-gray-400 hover:text-white text-sm mb-6 transition-colors">← Back to course</button>
-          <LawUpdateNotice kind="quiz" id={selectedCourse?.id} />
           <div className="frame p-8 text-center">
             {quizResult.passed ? <Award className="h-12 w-12 text-gold mx-auto mb-4" aria-hidden="true" /> : <BookOpen className="h-12 w-12 text-gold mx-auto mb-4" aria-hidden="true" />}
             <h2 className="font-serif text-3xl font-bold text-white mb-2">{quizResult.score}%</h2>
@@ -95,7 +93,6 @@ export default function Education() {
           <h1 className="font-serif text-2xl font-bold text-white">Knowledge Check</h1>
           <p className="text-gray-400 text-sm mt-0.5">{courseDetail.title}</p>
         </div>
-        <LawUpdateNotice kind="quiz" id={selectedCourse?.id} />
         <div className="space-y-6">
           {quiz.map((q: any, i: number) => (
             <div key={i} className="frame p-5">
@@ -150,7 +147,6 @@ export default function Education() {
           <h1 className="font-serif text-2xl font-bold text-white">{activeLesson.title}</h1>
           <p className="text-gray-400 text-xs mt-1">~{activeLesson.duration_mins} minutes</p>
         </div>
-        <LawUpdateNotice kind="lesson" id={selectedCourse?.id} lesson={activeLesson.id} />
         <div className="frame p-6 mb-6">
           <div className="prose prose-invert max-w-none">
             {activeLesson.content.split('\n\n').map((para: string, i: number) => {

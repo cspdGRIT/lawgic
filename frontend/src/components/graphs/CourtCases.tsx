@@ -69,7 +69,9 @@ export default function CourtCases() {
         </ul>
       </div>
       <p className="lg:col-span-2 text-xs text-gray-400">
-        Cases pending on {AS_ON}. Source: Government reply in the Lok Sabha, 7 August 2026, using the National Judicial Data Grid.{' '}
+        Cases pending on {AS_ON}. Source: Lok Sabha Unstarred Question 3295, answered 7 August 2026, using the National
+        Judicial Data Grid, as{' '}
+        <a href="https://clauseaudit.com/in/data/pending-court-cases-india-statistics" target="_blank" rel="noreferrer" className="underline hover:text-white">listed by ClauseAudit</a>.{' '}
         <a href="https://njdg.ecourts.gov.in/" target="_blank" rel="noreferrer" className="underline hover:text-white">See the latest count</a>
       </p>
     </div>

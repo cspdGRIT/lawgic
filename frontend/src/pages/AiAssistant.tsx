@@ -28,7 +28,7 @@ const SUGGESTIONS = [
   'What are my rights if I receive a cheque bounce notice?',
   'How do I file an FIR if police refuse to register it?',
   'My builder delayed possession by 2 years. What can I do under RERA?',
-  'Explain Section 498A of IPC',
+  'Explain Section 85 of BNS (earlier 498A IPC)',
   'How do I draft a legal notice for property dispute?',
   'What documents do I need for a mutual consent divorce?',
 ]

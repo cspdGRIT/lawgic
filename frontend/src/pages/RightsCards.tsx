@@ -2,7 +2,6 @@ import TopicIcon from '../components/TopicIcon'
 import { Link, useParams } from 'react-router-dom'
 import { RIGHTS_CARDS } from '../data/rightsCards'
 import { useAuthStore } from '../store'
-import LawUpdateNotice from '../components/LawUpdateNotice'
 
 function ShareButton({ title, url }: { title: string; url: string }) {
   async function share() {
@@ -53,8 +52,6 @@ function CardDetail({ slug }: { slug: string }) {
         <h1 className="font-serif text-2xl font-bold text-white">{card.title}</h1>
         <p className="text-gray-400 text-sm mt-2">{card.situation}</p>
       </div>
-
-      <LawUpdateNotice kind="guide" id={slug} />
 
       <div className="frame p-6 mb-4">
         <h2 className="font-sans font-semibold text-white mb-3 text-sm">Your rights</h2>
@@ -117,6 +114,10 @@ function CardList() {
           </Link>
         ))}
       </div>
+      <p className="text-center text-sm text-gray-400 mt-8">
+        Have an old IPC or CrPC section number?{' '}
+        <Link to="/sections" className="text-white underline underline-offset-4">Find the new one</Link>
+      </p>
       {!isAuthenticated && (
         <div className="text-center mt-10">
           <Link to="/login" className="text-sm text-gray-400 hover:text-white transition-colors">

@@ -1,31 +1,32 @@
 from app.agents.state import AgentState
 from app.services.claude import get_claude_response
+from app.services.law_versions import CURRENT_LAW, section_notes
 from app.services.llm import AI_UNAVAILABLE
 
 KNOWLEDGE_BASE = [
     {
-        "id": "ipc_302", "title": "IPC Section 302 - Murder", "type": "statute",
-        "excerpt": "Punishment for murder. Whoever commits murder shall be punished with death, or imprisonment for life, and shall also be liable to fine.",
-        "full_text": "Section 302, Indian Penal Code, 1860: Punishment for murder — Whoever commits murder shall be punished with death, or imprisonment for life, and shall also be liable to fine.",
-        "keywords": ["murder", "homicide", "death", "302", "ipc"],
+        "id": "bns_103", "title": "Section 103 BNS - Murder (earlier Section 302 IPC)", "type": "statute",
+        "excerpt": "Punishment for murder: death, or imprisonment for life, and fine.",
+        "full_text": "Section 103(1), Bharatiya Nyaya Sanhita, 2023 (earlier Section 302 IPC): Whoever commits murder shall be punished with death, or imprisonment for life, and shall also be liable to fine.\n\nSection 103(2) is new: it covers murder by a group of five or more people acting together on grounds such as race, caste or community, sex, place of birth, language or personal belief.\n\nFor an incident before 1 July 2024, Section 302 IPC still applies.",
+        "keywords": ["murder", "homicide", "death", "302", "103", "ipc", "bns"],
     },
     {
-        "id": "ipc_376", "title": "IPC Section 376 - Rape", "type": "statute",
-        "excerpt": "Punishment for rape. Shall be punished with rigorous imprisonment for not less than 10 years, extendable to life imprisonment.",
-        "full_text": "Section 376, IPC: Whoever commits rape shall be punished with rigorous imprisonment for a term not less than ten years, which may extend to imprisonment for life.",
-        "keywords": ["rape", "sexual assault", "376", "ipc", "pocso"],
+        "id": "bns_64", "title": "Section 64 BNS - Rape (earlier Section 376 IPC)", "type": "statute",
+        "excerpt": "Punishment for rape: rigorous imprisonment for not less than 10 years, which may extend to life, and fine.",
+        "full_text": "Section 64, Bharatiya Nyaya Sanhita, 2023 (earlier Section 376 IPC): rigorous imprisonment for not less than ten years, which may extend to imprisonment for life, and fine. Section 65 gives higher punishments where the victim is under 16 or under 12, and Section 70 covers gang rape.\n\nFor an incident before 1 July 2024, Section 376 IPC still applies.",
+        "keywords": ["rape", "sexual assault", "376", "section 64", "ipc", "bns", "pocso"],
     },
     {
-        "id": "ipc_420", "title": "IPC Section 420 - Cheating", "type": "statute",
-        "excerpt": "Cheating and dishonestly inducing delivery of property. Punishment: imprisonment up to 7 years and fine.",
-        "full_text": "Section 420, IPC: Whoever cheats and thereby dishonestly induces the person deceived to deliver any property to any person, shall be punished with imprisonment of either description for a term up to 7 years, and also liable to fine.",
-        "keywords": ["cheating", "fraud", "420", "ipc", "property", "dishonest"],
+        "id": "bns_318", "title": "Section 318(4) BNS - Cheating (earlier Section 420 IPC)", "type": "statute",
+        "excerpt": "Cheating and dishonestly inducing delivery of property: imprisonment up to 7 years and fine.",
+        "full_text": "Section 318(4), Bharatiya Nyaya Sanhita, 2023 (earlier Section 420 IPC): Whoever cheats and thereby dishonestly induces the person deceived to deliver any property to any person shall be punished with imprisonment for up to 7 years, and shall also be liable to fine. Section 318(1) defines cheating (earlier Section 415 IPC).\n\nFor an incident before 1 July 2024, Section 420 IPC still applies.",
+        "keywords": ["cheating", "fraud", "420", "318", "ipc", "bns", "dishonest"],
     },
     {
-        "id": "ipc_498a", "title": "IPC Section 498A - Cruelty by Husband", "type": "statute",
-        "excerpt": "Husband or relative of husband of a woman subjecting her to cruelty. Imprisonment up to 3 years and fine.",
-        "full_text": "Section 498A, IPC: Whoever, being the husband or the relative of the husband of a woman, subjects such woman to cruelty shall be punished with imprisonment for up to 3 years and fine. Cognizable, non-bailable, triable by Magistrate.",
-        "keywords": ["498a", "cruelty", "domestic violence", "husband", "dowry", "matrimonial"],
+        "id": "bns_85", "title": "Section 85 BNS - Cruelty by Husband or Relatives (earlier Section 498A IPC)", "type": "statute",
+        "excerpt": "Cruelty to a woman by her husband or his relative: imprisonment up to 3 years and fine.",
+        "full_text": "Section 85, Bharatiya Nyaya Sanhita, 2023 (earlier Section 498A IPC): Whoever, being the husband or the relative of the husband of a woman, subjects her to cruelty shall be punished with imprisonment for up to 3 years and fine. Section 86 defines cruelty. The offence is non-bailable, and the police can register it when the woman, a close relative or a notified public servant reports it. It is tried by a Magistrate of the first class.\n\nFor an incident before 1 July 2024, Section 498A IPC still applies.",
+        "keywords": ["498a", "section 85", "cruelty", "domestic violence", "husband", "dowry", "matrimonial"],
     },
     {
         "id": "ni_act_138", "title": "Section 138 NI Act - Cheque Bounce", "type": "statute",
@@ -36,7 +37,7 @@ KNOWLEDGE_BASE = [
     {
         "id": "consumer_2019", "title": "Consumer Protection Act, 2019", "type": "statute",
         "excerpt": "Provides for protection of consumers from unfair trade practices. Establishes NCDRC, SCDRC, DCDRC for consumer dispute redressal.",
-        "full_text": "The Consumer Protection Act, 2019 provides a three-tier quasi-judicial consumer dispute redressal mechanism: District Consumer Disputes Redressal Commission (DCDRC) for claims up to ₹1 crore; State Consumer Disputes Redressal Commission (SCDRC) for ₹1-10 crore; National Consumer Disputes Redressal Commission (NCDRC) for above ₹10 crore.",
+        "full_text": "The Consumer Protection Act, 2019 provides a three-tier quasi-judicial consumer dispute redressal mechanism: District Consumer Disputes Redressal Commission (DCDRC) where the price paid is up to ₹50 lakh; State Consumer Disputes Redressal Commission (SCDRC) above ₹50 lakh and up to ₹2 crore; National Consumer Disputes Redressal Commission (NCDRC) above ₹2 crore. These limits have applied since December 2021, and depend on the price paid, not the compensation claimed.",
         "keywords": ["consumer", "consumer protection", "NCDRC", "SCDRC", "unfair trade", "deficiency of service"],
     },
     {
@@ -94,16 +95,16 @@ KNOWLEDGE_BASE = [
         "keywords": ["Article 21", "Maneka Gandhi", "fair procedure", "natural justice", "fundamental rights"],
     },
     {
-        "id": "industrial_disputes", "title": "Industrial Disputes Act, 1947", "type": "statute",
-        "excerpt": "Governs industrial relations, strikes, lockouts, layoffs, retrenchment. Chapter VB requires government permission for layoffs in establishments with 100+ workers.",
-        "full_text": "The Industrial Disputes Act, 1947 provides for investigation and settlement of industrial disputes. Section 25F: retrenchment compensation (15 days' wages per year of service). Chapter VB: establishments with 100+ workers require government permission for retrenchment/closure. Labour Court/Industrial Tribunal for disputes.",
-        "keywords": ["labour law", "retrenchment", "termination", "industrial dispute", "workman", "compensation"],
+        "id": "industrial_relations_code", "title": "Industrial Relations Code, 2020 (earlier Industrial Disputes Act, 1947)", "type": "statute",
+        "excerpt": "Governs layoffs, retrenchment, closure, strikes and lockouts. Factories, mines and plantations with 300 or more workers need government permission to retrench.",
+        "full_text": "The Industrial Relations Code, 2020 took effect on 21 November 2025 and replaced the Industrial Disputes Act, 1947. Retrenchment of a worker with at least one year's continuous service needs one month's notice, or pay instead, and compensation of 15 days' average pay for each completed year. Factories, mines and plantations with 300 or more workers (earlier 100) also need government permission. Disputes go to conciliation and then to the Industrial Tribunal.\n\nState rules are still being finalised in some states, including Telangana. The 1947 Act stays relevant for earlier disputes.",
+        "keywords": ["labour law", "retrenchment", "termination", "industrial dispute", "industrial relations", "workman", "compensation"],
     },
     {
-        "id": "crpc_41a", "title": "CrPC Section 41A - Notice to Appear", "type": "statute",
-        "excerpt": "Police must issue Section 41A notice before arrest in cases carrying less than 7 years imprisonment. Arnesh Kumar judgment mandates this.",
-        "full_text": "Section 41A, CrPC (post-2009 amendment): The police officer shall, in all cases where arrest of a person is not required, issue a notice directing the person to appear before him or at such other place as specified. Non-compliance is then grounds for arrest. Arnesh Kumar v. State of Bihar (2014) mandated this in all Section 498A cases.",
-        "keywords": ["41A", "notice", "arrest", "police", "Arnesh Kumar", "498A", "bail"],
+        "id": "bnss_35", "title": "Section 35 BNSS - Notice to Appear (earlier Section 41A CrPC)", "type": "statute",
+        "excerpt": "If arrest isn't required, police must issue a notice to appear instead. Arnesh Kumar applies this to offences punishable with up to 7 years.",
+        "full_text": "Section 35(3) to (6), Bharatiya Nagarik Suraksha Sanhita, 2023 (earlier Section 41A CrPC): where arrest is not required, the police officer shall issue a notice directing the person to appear. Someone who complies shall not be arrested for that offence unless the officer records reasons. Arnesh Kumar v. State of Bihar (2014) applies to offences punishable with up to 7 years, including cruelty cases.\n\nSection 35(7) is new: for an offence punishable with less than 3 years, arresting someone who is infirm or over 60 needs permission from an officer not below the rank of Deputy Superintendent of Police.",
+        "keywords": ["41a", "section 35", "notice", "arrest", "police", "arnesh kumar", "498a", "bail"],
     },
     {
         "id": "companies_act_248", "title": "Companies Act, 2013 - Section 248 Strike Off", "type": "statute",
@@ -125,14 +126,16 @@ KNOWLEDGE_BASE = [
     },
 ]
 
-RESEARCH_SYSTEM = """You are Lawgic AI, an expert in Indian law research with access to IPC, CrPC, CPC, Consumer Protection Act, RTI Act, RERA, Companies Act, IBC, family law, and constitutional law.
+RESEARCH_SYSTEM = """You are Lawgic AI, an expert in Indian law research with access to BNS, BNSS, BSA, CPC, the older IPC, CrPC and Evidence Act for earlier cases, Consumer Protection Act, RTI Act, RERA, Companies Act, IBC, family law, and constitutional law.
 
 When answering research queries:
 1. Identify the most relevant statutes and sections
 2. Cite landmark Supreme Court and High Court judgments with year
 3. Explain practical implications for the user
 4. Be precise about section numbers and case citations
-5. Note any recent amendments or landmark judgments"""
+5. Note any recent amendments or landmark judgments
+
+""" + CURRENT_LAW
 
 
 async def legal_research_node(state: AgentState, db=None) -> AgentState:
@@ -145,7 +148,7 @@ async def legal_research_node(state: AgentState, db=None) -> AgentState:
     query_lower = query.lower()
     results = []
     for item in KNOWLEDGE_BASE:
-        score = sum(1 for kw in item["keywords"] if kw in query_lower)
+        score = sum(1 for kw in item["keywords"] if kw.lower() in query_lower)
         if score > 0:
             results.append({**item, "relevance_score": score})
 
@@ -167,6 +170,7 @@ Provide a comprehensive legal research response covering:
 3. Practical guidance for this situation
 4. Any important recent developments
 5. Recommended next steps"""
+    prompt += section_notes(query)
 
     messages = [{"role": "user", "content": prompt}]
     try:
@@ -202,7 +206,7 @@ def search_knowledge_base(query: str, category: str = None) -> list:
     for item in KNOWLEDGE_BASE:
         if category and item["type"] != category:
             continue
-        score = sum(1 for kw in item["keywords"] if kw in query_lower)
+        score = sum(1 for kw in item["keywords"] if kw.lower() in query_lower)
         if score > 0:
             results.append({**item, "relevance_score": round(score / 5.0, 2)})
     results.sort(key=lambda x: x["relevance_score"], reverse=True)

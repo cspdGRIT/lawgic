@@ -31,6 +31,7 @@ const Education = lazy(() => import('./pages/Education'))
 const Pricing = lazy(() => import('./pages/Pricing'))
 const LegalAidCheck = lazy(() => import('./pages/LegalAidCheck'))
 const RightsCards = lazy(() => import('./pages/RightsCards'))
+const SectionFinder = lazy(() => import('./pages/SectionFinder'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const Terms = lazy(() => import('./pages/Terms'))
 
@@ -92,6 +93,7 @@ const ROUTE_TITLES: [string, string][] = [
   ['/join', 'Join'],
   ['/access-pending', 'Access Pending'],
   ['/rights', 'Know Your Rights'],
+  ['/sections', 'Old and New Section Numbers'],
   ['/privacy', 'Privacy Policy'],
   ['/terms', 'Terms of Service'],
   ['/register', 'Create Account'],
@@ -150,6 +152,7 @@ export default function App() {
                 open for anyone who clicks a link, not just logged-in users. */}
             <Route path="/rights" element={<RightsCards />} />
             <Route path="/rights/:slug" element={<RightsCards />} />
+            <Route path="/sections" element={<SectionFinder />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route
