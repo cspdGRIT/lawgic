@@ -1,3 +1,4 @@
+import { Mic, Square, Clock } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getAccessToken, getSSEUrl } from '../lib/api'
@@ -136,7 +137,7 @@ export default function IssueNavigator() {
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between gap-3 mb-6">
           <div>
-            <div className="text-xs text-gray-500 uppercase tracking-widest mb-1">Your action plan</div>
+            <div className="text-xs text-gray-400 uppercase tracking-widest mb-1">Your action plan</div>
             <h1 className="font-serif text-2xl font-bold text-white">{result.case_title}</h1>
           </div>
           <button onClick={reset} className="text-sm text-gray-400 hover:text-white transition-colors flex-shrink-0">
@@ -145,33 +146,33 @@ export default function IssueNavigator() {
         </div>
 
         <div className="flex flex-wrap gap-2 mb-6">
-          <span className="text-xs bg-zinc-800 text-gray-300 px-3 py-1 rounded-full">{result.issue_type}</span>
-          <span className={`text-xs px-3 py-1 rounded-full ${urgencyClass(result.urgency)}`}>{result.urgency}</span>
-          <span className="text-xs bg-zinc-800 text-gray-500 px-3 py-1 rounded-full">
+          <span className="text-xs bg-zinc-800 text-gray-300 px-3 py-1 rounded-sm">{result.issue_type}</span>
+          <span className={`text-xs px-3 py-1 rounded-sm ${urgencyClass(result.urgency)}`}>{result.urgency}</span>
+          <span className="text-xs bg-zinc-800 text-gray-400 px-3 py-1 rounded-sm">
             Detected language: {result.detected_language}
           </span>
         </div>
 
         {result.limitation_warning && (
-          <div className="bg-red-950 border border-red-800 text-red-300 rounded-xl px-4 py-3 text-sm mb-6 flex gap-2">
-            <span className="flex-shrink-0">⏰</span>
+          <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm mb-6 flex gap-2 rounded-sm">
+            <Clock className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
             <span>{result.limitation_warning}</span>
           </div>
         )}
 
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 mb-6">
-          <h3 className="font-medium text-white mb-2 text-sm">What you told us</h3>
+        <div className="frame p-6 mb-6">
+          <h3 className="font-sans font-semibold text-white mb-2 text-sm">What you told us</h3>
           <p className="text-gray-400 text-sm leading-relaxed">{result.plain_summary}</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-4 mb-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-            <div className="text-xs text-gray-500 mb-1">Where to file — recommended forum</div>
+          <div className="frame p-5">
+            <div className="text-xs text-gray-400 mb-1">Where to file — recommended forum</div>
             <div className="text-white font-semibold mb-2">{result.recommended_forum}</div>
             <p className="text-gray-400 text-sm leading-relaxed">{result.forum_reasoning}</p>
           </div>
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-            <div className="text-xs text-gray-500 mb-1">What to file</div>
+          <div className="frame p-5">
+            <div className="text-xs text-gray-400 mb-1">What to file</div>
             <div className="text-white font-semibold mb-2">{result.petition_or_document}</div>
             {result.document_template_id && (
               <button
@@ -187,7 +188,7 @@ export default function IssueNavigator() {
                     },
                   })
                 }
-                className="text-xs bg-white text-black font-semibold px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors"
+                className="cut-btn cut-btn-sm text-xs text-black font-semibold px-3 py-1.5"
               >
                 Draft this document →
               </button>
@@ -196,24 +197,24 @@ export default function IssueNavigator() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-4 mb-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-            <div className="text-xs text-gray-500 mb-1">Estimated court/filing fee</div>
+          <div className="frame p-5">
+            <div className="text-xs text-gray-400 mb-1">Estimated court/filing fee</div>
             <div className="text-white font-semibold">{result.estimated_court_fee}</div>
           </div>
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-            <div className="text-xs text-gray-500 mb-1">Estimated lawyer fee</div>
+          <div className="frame p-5">
+            <div className="text-xs text-gray-400 mb-1">Estimated lawyer fee</div>
             <div className="text-white font-semibold">{result.estimated_lawyer_fee}</div>
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-4 mb-6">
           {result.documents_needed?.length ? (
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-              <h3 className="font-medium text-white mb-3 text-sm">Documents you'll need</h3>
+            <div className="frame p-5">
+              <h3 className="font-sans font-semibold text-white mb-3 text-sm">Documents you'll need</h3>
               <ul className="space-y-1.5">
                 {result.documents_needed.map((d, i) => (
                   <li key={i} className="text-gray-400 text-sm flex gap-2">
-                    <span className="text-blue-500 flex-shrink-0">☐</span>{d}
+                    <Square className="h-4 w-4 text-gold flex-shrink-0 mt-0.5" aria-hidden="true" />{d}
                   </li>
                 ))}
               </ul>
@@ -221,8 +222,8 @@ export default function IssueNavigator() {
           ) : null}
 
           {result.next_steps?.length ? (
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-              <h3 className="font-medium text-white mb-3 text-sm">Next steps</h3>
+            <div className="frame p-5">
+              <h3 className="font-sans font-semibold text-white mb-3 text-sm">Next steps</h3>
               <ol className="space-y-1.5">
                 {result.next_steps.map((s, i) => (
                   <li key={i} className="text-gray-400 text-sm flex gap-2">
@@ -235,11 +236,11 @@ export default function IssueNavigator() {
         </div>
 
         {result.relevant_statutes?.length ? (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 mb-6">
-            <h3 className="font-medium text-white mb-3 text-sm">Relevant laws</h3>
+          <div className="frame p-5 mb-6">
+            <h3 className="font-sans font-semibold text-white mb-3 text-sm">Relevant laws</h3>
             <ul className="flex flex-wrap gap-2">
               {result.relevant_statutes.map((s, i) => (
-                <li key={i} className="text-xs bg-zinc-800 text-gray-300 px-3 py-1.5 rounded-full">§ {s}</li>
+                <li key={i} className="text-xs bg-zinc-800 text-gray-300 px-3 py-1.5 rounded-sm">§ {s}</li>
               ))}
             </ul>
           </div>
@@ -247,25 +248,25 @@ export default function IssueNavigator() {
 
         {result.matched_lawyers?.length ? (
           <div className="mb-6">
-            <h3 className="font-medium text-white mb-3 text-sm">Lawyers who can help with this</h3>
+            <h3 className="font-sans font-semibold text-white mb-3 text-sm">Lawyers who can help with this</h3>
             <div className="grid md:grid-cols-2 gap-4">
               {result.matched_lawyers.map((l) => (
-                <div key={l.id} className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                <div key={l.id} className="frame p-5">
                   <div className="flex items-start justify-between gap-2 mb-1">
                     <div className="text-white font-semibold">{l.full_name}</div>
-                    <div className="text-xs text-gray-500 flex-shrink-0">★ {l.rating.toFixed(1)}</div>
+                    <div className="text-xs text-gray-400 flex-shrink-0">★ {l.rating.toFixed(1)}</div>
                   </div>
-                  <div className="text-xs text-gray-500 mb-2">{l.city}, {l.state}</div>
+                  <div className="text-xs text-gray-400 mb-2">{l.city}, {l.state}</div>
                   {l.specializations?.length ? (
                     <div className="text-xs text-gray-400 mb-2">{l.specializations.join(', ')}</div>
                   ) : null}
-                  <div className="text-xs text-gray-500 mb-3">
+                  <div className="text-xs text-gray-400 mb-3">
                     Consultation ₹{l.consultation_fee.toLocaleString('en-IN')} · ₹{l.hourly_rate.toLocaleString('en-IN')}/hr
                   </div>
                   {l.match_reason && <p className="text-gray-400 text-xs leading-relaxed mb-3">{l.match_reason}</p>}
                   <button
                     onClick={() => navigate('/lawyers')}
-                    className="text-xs bg-zinc-800 border border-zinc-700 text-white px-3 py-1.5 rounded-lg hover:bg-zinc-700 transition-colors"
+                    className="cut-btn cut-btn-dark cut-btn-sm text-xs text-white px-3 py-1.5"
                   >
                     View lawyers →
                   </button>
@@ -275,7 +276,7 @@ export default function IssueNavigator() {
           </div>
         ) : null}
 
-        <p className="text-xs text-gray-600 leading-relaxed border-t border-zinc-800 pt-4">{result.disclaimer}</p>
+        <p className="text-xs text-gray-400 leading-relaxed border-t border-zinc-800 pt-4">{result.disclaimer}</p>
       </div>
     )
   }
@@ -284,16 +285,16 @@ export default function IssueNavigator() {
     <div className="max-w-2xl mx-auto">
       <div className="text-center mb-8">
         <h1 className="font-serif text-2xl font-bold text-white mb-2">Describe your issue</h1>
-        <p className="text-gray-500 text-sm">
+        <p className="text-gray-400 text-sm">
           Tell us what's going on, in your own words, in any language. We'll tell you exactly what to
           do next — which forum to approach, what to file, what documents you need, roughly what it
           costs, and lawyers who can help.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="frame p-6 space-y-4">
         {error && (
-          <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">{error}</div>
+          <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">{error}</div>
         )}
 
         <div className="relative">
@@ -304,7 +305,7 @@ export default function IssueNavigator() {
             rows={6}
             disabled={loading}
             placeholder="e.g. My landlord is refusing to return my security deposit two months after I vacated..."
-            className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 pr-12 text-white text-sm focus:outline-none focus:border-white transition-colors resize-none disabled:opacity-60"
+            className="field px-4 py-3 pr-12 resize-none disabled:opacity-60"
           />
           {micSupported && (
             <button
@@ -318,38 +319,38 @@ export default function IssueNavigator() {
                 listening ? 'bg-red-600 text-white animate-pulse' : 'bg-zinc-700 text-gray-300 hover:bg-zinc-600'
               }`}
             >
-              🎤
+              <Mic className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only" aria-live="polite">{listening ? 'Listening' : ''}</span>
             </button>
           )}
         </div>
 
         <div>
-          <label className="block text-sm text-gray-400 mb-1.5">City / state <span className="text-gray-600">(optional, helps find the right forum and nearby lawyers)</span></label>
+          <label className="block text-sm text-gray-400 mb-1.5">City / state <span className="text-gray-400">(optional, helps find the right forum and nearby lawyers)</span></label>
           <input
             value={city}
             onChange={(e) => setCity(e.target.value)}
             disabled={loading}
             placeholder="e.g. Pune, Maharashtra"
-            className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors disabled:opacity-60"
+            className="field px-4 py-3 disabled:opacity-60"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading || !message.trim()}
-          className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="cut-btn w-full text-black font-semibold py-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? 'Analyzing your issue...' : 'Get my action plan'}
         </button>
 
         {loading && streaming && (
-          <p className="text-gray-500 text-xs leading-relaxed italic">{streaming}</p>
+          <p className="text-gray-400 text-xs leading-relaxed italic">{streaming}</p>
         )}
       </form>
 
       <div className="mt-6">
-        <div className="text-xs text-gray-600 uppercase tracking-widest mb-2">Try an example</div>
+        <div className="text-xs text-gray-400 uppercase tracking-widest mb-2">Try an example</div>
         <div className="flex flex-col gap-2">
           {EXAMPLES.map((ex, i) => (
             <button
@@ -357,7 +358,7 @@ export default function IssueNavigator() {
               type="button"
               onClick={() => setMessage(ex)}
               disabled={loading}
-              className="text-left text-sm text-gray-400 hover:text-white bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-lg px-4 py-2.5 transition-colors disabled:opacity-60"
+              className="frame frame-sm frame-hover text-left text-sm text-gray-400 hover:text-white px-4 py-2.5 disabled:opacity-60"
             >
               {ex}
             </button>

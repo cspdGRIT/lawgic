@@ -16,7 +16,7 @@ export default function NotificationBell({ className }: { className?: string }) 
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-label={`Notifications: ${pending.length} waiting for review`}
-        className={cn('relative p-2 rounded-lg transition-colors', className)}
+        className={cn('relative p-2 rounded-sm transition-colors', className)}
       >
         <Bell className="h-5 w-5" />
         {pending.length > 0 && (
@@ -29,7 +29,7 @@ export default function NotificationBell({ className }: { className?: string }) 
       {open && (
         <>
           <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 mt-2 z-40 w-72 bg-zinc-900 border border-zinc-700 rounded-xl shadow-2xl overflow-hidden">
+          <div className="absolute right-0 mt-2 z-40 w-72 bg-zinc-900 border border-zinc-700 rounded-sm shadow-2xl overflow-hidden">
             {pending.length === 0 && <p className="p-4 text-sm text-gray-400">Nothing waiting for review.</p>}
             {pending.slice(0, 5).map((r) => (
               <Link

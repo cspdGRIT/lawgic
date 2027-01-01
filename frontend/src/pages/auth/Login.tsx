@@ -88,28 +88,28 @@ function MobileOtpForm({ onAuthenticated }: { onAuthenticated: (res: any) => voi
             required
             autoFocus
             placeholder="98765 43210"
-            className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors"
+            className="field px-4 py-3"
           />
         </div>
         <div>
           <label className="block text-sm text-gray-400 mb-1.5">
-            Name <span className="text-gray-600">(only needed the first time)</span>
+            Name <span className="text-gray-400">(only needed the first time)</span>
           </label>
           <input
             type="text"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your name"
-            className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors"
+            className="field px-4 py-3"
           />
         </div>
         {error && (
-          <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">{error}</div>
+          <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">{error}</div>
         )}
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="cut-btn w-full text-black font-semibold py-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? 'Sending...' : 'Send code'}
         </button>
@@ -134,16 +134,16 @@ function MobileOtpForm({ onAuthenticated }: { onAuthenticated: (res: any) => voi
           required
           autoFocus
           placeholder="••••••"
-          className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm tracking-widest text-center focus:outline-none focus:border-white transition-colors"
+          className="field px-4 py-3 tracking-widest text-center"
         />
       </div>
       {error && (
-        <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">{error}</div>
+        <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">{error}</div>
       )}
       <button
         type="submit"
         disabled={loading || otp.length < 4}
-        className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="cut-btn w-full text-black font-semibold py-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? 'Verifying...' : 'Verify & continue'}
       </button>
@@ -155,7 +155,7 @@ function MobileOtpForm({ onAuthenticated }: { onAuthenticated: (res: any) => voi
             setOtp('')
             setError('')
           }}
-          className="text-gray-500 hover:text-white transition-colors"
+          className="text-gray-400 hover:text-white transition-colors"
         >
           Change number
         </button>
@@ -163,7 +163,7 @@ function MobileOtpForm({ onAuthenticated }: { onAuthenticated: (res: any) => voi
           type="button"
           disabled={cooldown > 0 || loading}
           onClick={sendOtp}
-          className="text-gray-500 hover:text-white transition-colors disabled:opacity-40 disabled:hover:text-gray-500"
+          className="text-gray-400 hover:text-white transition-colors disabled:opacity-40 disabled:hover:text-gray-500"
         >
           {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
         </button>
@@ -178,7 +178,7 @@ function ExploreForm({ onAuthenticated }: { onAuthenticated: (res: any) => void 
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const input =
-    'w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors'
+    'field px-4 py-3'
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -206,16 +206,16 @@ function ExploreForm({ onAuthenticated }: { onAuthenticated: (res: any) => void 
         <input type="tel" autoComplete="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="98765 43210" className={input} />
       </label>
       {error && (
-        <div role="alert" className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">{error}</div>
+        <div role="alert" className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">{error}</div>
       )}
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="cut-btn w-full text-black font-semibold py-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? 'Opening...' : 'Start exploring'}
       </button>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-gray-400">
         We'll only use these to contact you about access. See our{' '}
         <Link to="/privacy" className="underline hover:text-white">Privacy Policy</Link>.
       </p>
@@ -273,33 +273,33 @@ export default function Login() {
           <div className="text-center mb-10">
             <Link to="/" className="inline-block">
               <span className="font-serif text-3xl font-bold text-white">Lawgic</span>
-              <span className="text-xs ml-1 text-gray-500 uppercase tracking-widest">.AI</span>
+              <span className="text-xs ml-1 text-gray-400 uppercase tracking-widest">.AI</span>
             </Link>
-            <p className="mt-1 text-gray-500 text-xs uppercase tracking-widest">The Legal AId</p>
+            <p className="mt-1 text-gray-400 text-xs uppercase tracking-widest">The Legal AId</p>
             <p className="mt-3 text-gray-400 text-sm">{mode === 'explore' ? 'Look around first' : 'Sign in to your account'}</p>
           </div>
 
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 space-y-5">
+          <div className="frame p-8 space-y-5">
             {/* Mode tabs */}
-            <div className="flex bg-zinc-800 rounded-lg p-1 text-sm">
+            <div className="flex bg-zinc-800 rounded-sm p-1 text-sm">
               <button
                 type="button"
                 onClick={() => { setMode('email'); setError('') }}
-                className={`flex-1 py-2 rounded-md transition-colors ${mode === 'email' ? 'bg-white text-black font-semibold' : 'text-gray-400 hover:text-white'}`}
+                className={`flex-1 py-2 rounded-sm transition-colors ${mode === 'email' ? 'bg-white text-black font-semibold' : 'text-gray-400 hover:text-white'}`}
               >
                 Email
               </button>
               <button
                 type="button"
                 onClick={() => { setMode('otp'); setError('') }}
-                className={`flex-1 py-2 rounded-md transition-colors ${mode === 'otp' ? 'bg-white text-black font-semibold' : 'text-gray-400 hover:text-white'}`}
+                className={`flex-1 py-2 rounded-sm transition-colors ${mode === 'otp' ? 'bg-white text-black font-semibold' : 'text-gray-400 hover:text-white'}`}
               >
                 Mobile OTP
               </button>
               <button
                 type="button"
                 onClick={() => { setMode('explore'); setError('') }}
-                className={`flex-1 py-2 rounded-md transition-colors ${mode === 'explore' ? 'bg-white text-black font-semibold' : 'text-gray-400 hover:text-white'}`}
+                className={`flex-1 py-2 rounded-sm transition-colors ${mode === 'explore' ? 'bg-white text-black font-semibold' : 'text-gray-400 hover:text-white'}`}
               >
                 Explore
               </button>
@@ -308,7 +308,7 @@ export default function Login() {
             {mode === 'email' ? (
               <form onSubmit={handleSubmit} className="space-y-5">
                 {error && (
-                  <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">
+                  <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">
                     {error}
                   </div>
                 )}
@@ -322,7 +322,7 @@ export default function Login() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     required
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors"
+                    className="field px-4 py-3"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -334,7 +334,7 @@ export default function Login() {
                     value={form.password}
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
                     required
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white transition-colors"
+                    className="field px-4 py-3"
                     placeholder="••••••••"
                   />
                 </div>
@@ -342,7 +342,7 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="cut-btn w-full text-black font-semibold py-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? 'Signing in...' : 'Sign in'}
                 </button>
@@ -352,7 +352,7 @@ export default function Login() {
             ) : (
               <>
                 {error && (
-                  <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">
+                  <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">
                     {error}
                   </div>
                 )}
@@ -364,7 +364,7 @@ export default function Login() {
               <>
                 <div className="flex items-center gap-3">
                   <div className="flex-1 h-px bg-zinc-700" />
-                  <span className="text-xs text-gray-500">or</span>
+                  <span className="text-xs text-gray-400">or</span>
                   <div className="flex-1 h-px bg-zinc-700" />
                 </div>
                 <GoogleSignInButton
@@ -375,9 +375,9 @@ export default function Login() {
               </>
             )}
 
-            <p className="text-center text-sm text-gray-500">
+            <p className="text-center text-sm text-gray-400">
               Don't have an account?{' '}
-              <Link to="/register" className="text-white hover:underline">
+              <Link to="/register" className="text-white underline underline-offset-4">
                 Create account
               </Link>
             </p>

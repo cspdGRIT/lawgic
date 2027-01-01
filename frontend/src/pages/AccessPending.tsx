@@ -1,3 +1,4 @@
+import { CircleCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -88,11 +89,11 @@ export default function AccessPending() {
   const credits = status?.credit_balance ?? 0
   const loginMissing = needsLogin && (!name.trim() || password.length < 8)
   const inputClass =
-    'w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white transition-colors'
+    'field px-4 py-2.5'
 
   const noteField = (
     <label className="block">
-      <span className="block text-sm text-gray-400 mb-1.5">Note <span className="text-gray-600">(optional)</span></span>
+      <span className="block text-sm text-gray-400 mb-1.5">Note <span className="text-gray-400">(optional)</span></span>
       <textarea
         value={note}
         onChange={(e) => setNote(e.target.value)}
@@ -108,10 +109,10 @@ export default function AccessPending() {
     <div className="min-h-screen bg-black flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-lg">
         <div className="flex items-center justify-between mb-4">
-          <button onClick={() => navigate(isExplorer ? '/dashboard' : -1 as any)} className="text-sm text-gray-500 hover:text-white transition-colors">
+          <button onClick={() => navigate(isExplorer ? '/dashboard' : -1 as any)} className="text-sm text-gray-400 hover:text-white transition-colors">
             ← Back
           </button>
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-gray-400">
             Credit balance: <span className="text-white font-semibold">{credits}</span>
           </span>
         </div>
@@ -127,19 +128,19 @@ export default function AccessPending() {
           </p>
         </div>
 
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 space-y-6">
+        <div className="frame p-8 space-y-6">
           {justApproved ? (
             <div className="text-center space-y-4">
-              <div className="text-4xl">✅</div>
+              <CircleCheck className="h-9 w-9 text-gold mx-auto mb-4" aria-hidden="true" />
               <h2 className="font-serif text-lg font-bold text-white">{isAccessRequest ? 'Access approved' : 'Credits added'}</h2>
-              <p className="text-gray-500 text-sm">
+              <p className="text-gray-400 text-sm">
                 {isAccessRequest
                   ? 'You can use your new features now.'
                   : `${latest?.credits} credit${latest?.credits === 1 ? '' : 's'} landed in your account — head back and pick up where you left off.`}
               </p>
               <button
                 onClick={() => navigate('/dashboard')}
-                className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors"
+                className="cut-btn w-full text-black font-semibold py-3 text-sm"
               >
                 Continue
               </button>
@@ -148,20 +149,20 @@ export default function AccessPending() {
             <div className="text-center space-y-3">
               <div className="text-4xl">⏳</div>
               <h2 className="font-serif text-lg font-bold text-white">Submitted — awaiting review</h2>
-              <p className="text-gray-500 text-sm">
+              <p className="text-gray-400 text-sm">
                 {isAccessRequest
                   ? "We've told our team you'd like access, and they'll contact you by phone or email."
                   : `${latest?.credits} credit${latest?.credits === 1 ? '' : 's'} for ₹${latest?.amount_rupees}, under review.`}{' '}
                 This page unlocks as soon as it's approved. You can also close it and sign in again later.
               </p>
               {latest?.utr_reference && (
-                <p className="text-gray-600 text-xs">Reference you submitted: {latest.utr_reference}</p>
+                <p className="text-gray-400 text-xs">Reference you submitted: {latest.utr_reference}</p>
               )}
             </div>
           ) : (
             <>
               {isRejected && (
-                <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">
+                <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">
                   {isAccessRequest
                     ? "Your last request wasn't approved. You can send another below."
                     : "Your last request wasn't approved. Double-check the payment went through and submit again below."}
@@ -169,7 +170,7 @@ export default function AccessPending() {
               )}
 
               {plan ? (
-                <div className="bg-zinc-800 rounded-xl p-4 flex items-center justify-between gap-3 text-sm">
+                <div className="p-4 flex items-center justify-between gap-3 text-sm bg-zinc-900 border border-zinc-800 rounded-sm">
                   <span className="text-white font-semibold capitalize">{plan} plan</span>
                   <button onClick={() => setParams({})} className="text-gray-400 hover:text-white">Buy credits instead</button>
                 </div>
@@ -180,14 +181,14 @@ export default function AccessPending() {
                   <button
                     key={key}
                     onClick={() => setPack(key)}
-                    className={`rounded-xl border p-3 text-center transition-colors ${
-                      pack === key ? 'border-white bg-zinc-800' : 'border-zinc-800 hover:border-zinc-600'
+                    className={`rounded-sm border p-3 text-center transition-colors ${
+                      pack === key ? 'border-gold bg-zinc-900 ring-1 ring-gold' : 'border-zinc-800 hover:border-zinc-600'
                     }`}
                   >
                     <div className="text-white font-semibold text-sm">{p.credits} credit{p.credits > 1 ? 's' : ''}</div>
-                    <div className="text-gray-500 text-xs mt-0.5">₹{p.price_rupees}</div>
+                    <div className="text-gray-400 text-xs mt-0.5">₹{p.price_rupees}</div>
                     {p.credits > 1 && (
-                      <div className="text-gray-600 text-[10px] mt-0.5">₹{Math.round(p.price_rupees / p.credits)}/ea</div>
+                      <div className="text-gray-400 text-[10px] mt-0.5">₹{Math.round(p.price_rupees / p.credits)}/ea</div>
                     )}
                   </button>
                 ))}
@@ -212,7 +213,7 @@ export default function AccessPending() {
 
               {paymentUnavailable || plan ? (
                 <>
-                  <p className="bg-zinc-800 rounded-xl p-4 text-gray-300 text-sm">
+                  <p className="p-4 text-gray-300 text-sm bg-zinc-900 border border-zinc-800 rounded-sm">
                     Send a request and we'll contact you about payment and access. Please don't pay anything yet.
                   </p>
                   {noteField}
@@ -228,17 +229,17 @@ export default function AccessPending() {
                   <img
                     src={payment.qr_data_uri}
                     alt="UPI payment QR code"
-                    className="mx-auto rounded-xl border border-zinc-700 bg-white p-2"
+                    className="mx-auto rounded-sm border border-zinc-700 bg-white p-2"
                     width={220}
                     height={220}
                   />
                 ) : (
-                  <div className="h-[220px] flex items-center justify-center text-gray-600 text-sm">
+                  <div className="h-[220px] flex items-center justify-center text-gray-400 text-sm">
                     Loading payment details...
                   </div>
                 )}
                 {payment?.upi_id && (
-                  <p className="text-gray-500 text-xs mt-3">
+                  <p className="text-gray-400 text-xs mt-3">
                     UPI ID: <span className="text-gray-300 font-mono">{payment.upi_id}</span>
                   </p>
                 )}
@@ -246,13 +247,13 @@ export default function AccessPending() {
 
               <div>
                 <label className="block text-sm text-gray-400 mb-1.5">
-                  UPI transaction ref <span className="text-gray-600">(optional, speeds up review)</span>
+                  UPI transaction ref <span className="text-gray-400">(optional, speeds up review)</span>
                 </label>
                 <input
                   value={utr}
                   onChange={(e) => setUtr(e.target.value)}
                   placeholder="e.g. 12-digit UTR from your payment app"
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white transition-colors"
+                  className="field px-4 py-2.5"
                 />
               </div>
               {noteField}
@@ -260,7 +261,7 @@ export default function AccessPending() {
               <button
                 onClick={() => submitMutation.mutate('payment')}
                 disabled={submitMutation.isPending || loginMissing || !payment}
-                className="w-full bg-white text-black font-semibold py-3 rounded-lg text-sm hover:bg-gray-100 transition-colors disabled:opacity-50"
+                className="cut-btn w-full text-black font-semibold py-3 text-sm disabled:opacity-50"
               >
                 {submitMutation.isPending ? 'Submitting...' : "I've paid — submit for approval"}
               </button>
@@ -268,15 +269,15 @@ export default function AccessPending() {
               )}
 
               {error && (
-                <div role="alert" className="bg-red-950 border border-red-800 text-red-300 rounded-lg px-4 py-3 text-sm">{error}</div>
+                <div role="alert" className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 text-sm rounded-sm">{error}</div>
               )}
               <button
                 onClick={() => submitMutation.mutate('access')}
                 disabled={submitMutation.isPending || loginMissing}
-                className={`w-full font-semibold py-3 rounded-lg text-sm transition-colors disabled:opacity-50 ${
+                className={`cut-btn w-full font-semibold py-3 text-sm disabled:opacity-50 ${
                   paymentUnavailable || plan
-                    ? 'bg-white text-black hover:bg-gray-100'
-                    : 'bg-zinc-800 border border-zinc-700 text-white hover:bg-zinc-700'
+                    ? 'text-black'
+                    : 'cut-btn-dark text-white'
                 }`}
               >
                 {paymentUnavailable || plan ? 'Request access' : "Haven't paid? Request access"}
@@ -284,19 +285,19 @@ export default function AccessPending() {
 
               <div className="flex items-center gap-3">
                 <div className="flex-1 h-px bg-zinc-800" />
-                <span className="text-xs text-gray-600">or</span>
+                <span className="text-xs text-gray-400">or</span>
                 <div className="flex-1 h-px bg-zinc-800" />
               </div>
               <button
                 onClick={() => navigate('/pricing')}
-                className="w-full bg-zinc-800 border border-zinc-700 text-white font-semibold py-3 rounded-lg text-sm hover:bg-zinc-700 transition-colors"
+                className="cut-btn cut-btn-dark w-full text-white font-semibold py-3 text-sm"
               >
                 See monthly plans
               </button>
             </>
           )}
 
-          <div className="flex items-center justify-between text-xs text-gray-600 pt-2 border-t border-zinc-800">
+          <div className="flex items-center justify-between text-xs text-gray-400 pt-2 border-t border-zinc-800">
             <button onClick={refreshSession} className="hover:text-white transition-colors">
               Check again
             </button>

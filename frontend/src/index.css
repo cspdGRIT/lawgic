@@ -48,11 +48,18 @@
   .frame::after { inset: 1px; --cut: calc(var(--frame-cut, 20px) - 0.6px); background: var(--frame-bg); }
   .frame-sm { --cut: 12px; --frame-cut: 12px; }
   .frame-gold { --frame-edge: linear-gradient(135deg, #f0d78c, #c9a84c 45%, #8a7335); }
-  a.frame:hover, .frame-hover:hover { --frame-edge: linear-gradient(135deg, #f0d78c, #8a7335 50%, #c9a84c); }
+  a.frame:hover, .frame-hover:hover, .frame-focus:focus-within { --frame-edge: linear-gradient(135deg, #f0d78c, #8a7335 50%, #c9a84c); }
 
   .cut-btn { --cut: 10px; }
   .cut-btn::before { background: var(--btn-bg, #fff); transition: background-color 0.15s; }
   .cut-btn:hover::before { background: var(--btn-hover, #e5e7eb); }
+
+  .cut-btn-dark { --btn-bg: #27272a; --btn-hover: #3f3f46; }
+  .cut-btn-sm { --cut: 7px; }
+
+  .field {
+    @apply w-full bg-zinc-900 border border-zinc-600 rounded-sm text-white text-sm transition-colors focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold;
+  }
 
   /* For photos and grids that have no focusable parts inside */
   .cut-clip { clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px); }

@@ -122,7 +122,7 @@ export default function Dashboard() {
             {cases.length === 0 && (
               <div className="frame frame-sm p-6 text-center text-gray-400 text-sm">
                 No cases yet.{' '}
-                <Link to="/cases" className="text-white hover:underline">
+                <Link to="/cases" className="text-white underline underline-offset-4">
                   Analyze your first case
                 </Link>
               </div>
@@ -152,7 +152,7 @@ export default function Dashboard() {
             {documents.length === 0 && (
               <div className="frame frame-sm p-6 text-center text-gray-400 text-sm">
                 No documents yet.{' '}
-                <Link to="/documents" className="text-white hover:underline">
+                <Link to="/documents" className="text-white underline underline-offset-4">
                   Draft your first document
                 </Link>
               </div>

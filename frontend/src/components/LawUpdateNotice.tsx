@@ -33,7 +33,7 @@ function isOutdated(p: Props): boolean {
 export default function LawUpdateNotice(props: Props) {
   if (!isOutdated(props)) return null
   return (
-    <div role="note" className="flex gap-3 bg-yellow-950/60 border border-yellow-800 rounded-xl px-4 py-3 mb-4 text-sm leading-relaxed">
+    <div role="note" className="flex gap-3 bg-yellow-950/60 border border-yellow-800 rounded-sm px-4 py-3 mb-4 text-sm leading-relaxed">
       <TriangleAlert aria-hidden="true" className="w-5 h-5 flex-shrink-0 mt-0.5 text-yellow-400" />
       <p className="text-yellow-100">
         <strong className="font-semibold">We're updating this {props.kind === 'document' ? 'template' : props.kind}.</strong>{' '}
