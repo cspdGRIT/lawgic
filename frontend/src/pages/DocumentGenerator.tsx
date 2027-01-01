@@ -149,10 +149,14 @@ export default function DocumentGenerator() {
       setGenError('Something went wrong while generating. Please try again.')
     } finally {
       setIsGenerating(false)
+      // Only marked stale here: the API commits just after the stream ends, so refetching
+      // now could miss the new document. handleReset, or reopening the page, refetches.
+      qc.invalidateQueries({ queryKey: ['documents'], refetchType: 'none' })
     }
   }
 
   function handleReset() {
+    qc.invalidateQueries({ queryKey: ['documents'] })
     setStep(1)
     setSelectedTemplate(null)
     setFormData({})
