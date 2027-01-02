@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
+import PastPapers from '../components/PastPapers'
 import StudyHelper from '../components/StudyHelper'
 import { BLOG_HOME, BLOG_LINKS, SYLLABUS, getSubject, semesterOf, semesterPapers, type Course, type Subject } from '../data/lawSchool'
 import { useAuthStore } from '../store'
@@ -173,6 +174,8 @@ function SubjectNotes({ subject }: { subject: Subject }) {
           ))}
         </dl>
       </section>
+
+      {subject.past && <PastPapers past={subject.past} onAsk={practise} />}
 
       <section className="mt-10" aria-labelledby="practice">
         <h2 id="practice" className="font-serif text-xl font-bold text-white mb-1">Practise</h2>

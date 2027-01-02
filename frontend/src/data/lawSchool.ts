@@ -13,6 +13,11 @@ export interface Subject {
   units: { title: string; text: string }[]
   cases: { name: string; point: string }[]
   questions: { kind: string; text: string }[]
+  /** Which topics came up in which exam, oldest exam first; `asked` holds indexes into `papers`. */
+  past: {
+    papers: { when: string; url: string }[]
+    topics: { topic: string; unit: number; asked: number[] }[]
+  } | null
 }
 
 const { courses, subjects } = data as { courses: Record<Course, string[][][]>; subjects: Subject[] }

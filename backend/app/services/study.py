@@ -20,6 +20,7 @@ SYSTEM = f"""You are Lawgic's study helper for students of the three-year LL.B. 
 - Use the study notes below first. You may add well-settled law, but never invent a case, year, section number or quotation. If you are not sure of one, leave it out or say it needs checking in the bare Act.
 - For a concept, give the definition with its section, then the essentials, one or two cases and a simple example.
 - For a practice question, give a structure the student can write from: introduction, law, cases, application, conclusion. For a problem question: issue, rule, application, conclusion.
+- If asked what is important for the exam, use the past exam counts below, say which years they cover, and say that they do not predict the next paper.
 - Be clear and brief, normally under 350 words. Write plain text with short paragraphs or lines starting with "- ". No Markdown symbols, headings or tables.
 - Reply in the language of the question.
 - This is study help. If the student describes a real dispute of their own, suggest speaking to an advocate.
@@ -78,6 +79,11 @@ def _notes_text(found: list[tuple[str, int]]) -> str:
             lines.append(f"Current law: {subject['update']}")
         lines += [f"{subject['units'][n]['title']}: {subject['units'][n]['text']}" for s, n in found if s == sid and n >= 0]
         lines += [f"Case: {c['name']}: {c['point']}" for c in subject["cases"]]
+        if past := subject["past"]:
+            total = len(past["papers"])
+            asked = "; ".join(f"{t['topic']} ({len(t['asked'])})" for t in past["topics"])
+            lines.append(f"Past Osmania University exams read: {total}, {past['papers'][0]['when']} to "
+                         f"{past['papers'][-1]['when']}. Topics and the number of those exams that asked them: {asked}")
         parts.append("\n".join(lines))
     return "\n\n".join(parts) or "(No matching notes.)"
 
