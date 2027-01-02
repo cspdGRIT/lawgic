@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import {
   calendarFile, chequeTooOld, daysBetween, fileBy, fileFrom, noticeDeadline, paymentDeadline, showDate, today,
 } from '../lib/chequeDates'
+import { countOnce } from '../lib/count'
 import { saveDraft } from '../lib/draftHandoff'
 import { useAuthStore } from '../store'
 import { ShareButton } from './RightsCards'
@@ -154,7 +155,10 @@ export default function ChequeBounce() {
                   id={`date-${i.id}`}
                   type="date"
                   value={dates[i.id]}
-                  onChange={(e) => setDates({ ...dates, [i.id]: e.target.value })}
+                  onChange={(e) => {
+                    setDates({ ...dates, [i.id]: e.target.value })
+                    if (e.target.value) countOnce('cheque-dates')
+                  }}
                   aria-describedby={i.help ? `help-${i.id}` : undefined}
                   className="field px-4 py-2.5 [color-scheme:dark]"
                 />

@@ -6,7 +6,7 @@ export default function Privacy() {
       <div className="max-w-3xl mx-auto px-6 py-16">
         <Link to="/" className="text-sm text-gray-400 hover:text-white transition-colors">← Back to Lawgic</Link>
         <h1 className="font-serif text-3xl font-bold text-white mt-6 mb-2">Privacy Policy</h1>
-        <p className="text-gray-400 text-sm mb-10">Last updated: December 2026</p>
+        <p className="text-gray-400 text-sm mb-10">Last updated: January 2027</p>
 
         <div className="space-y-8 text-sm leading-relaxed">
           <p className="text-gray-400">
@@ -24,6 +24,7 @@ export default function Privacy() {
               <li><span className="text-gray-300">OTP codes</span> sent to your phone number for mobile sign-in — these are short-lived and single-use.</li>
               <li><span className="text-gray-300">Payment records</span> for subscriptions and credit purchases. We do not store your card or UPI PIN — payments are handled by Razorpay or via direct UPI transfer, and we only keep the transaction reference and amount.</li>
               <li><span className="text-gray-300">Usage data</span> — which features you use and how often, to improve the product and enforce plan limits.</li>
+              <li><span className="text-gray-300">Visit counts</span> — daily totals of how many times our public pages are opened and the cheque bounce calculator is used. They contain no name, IP address, cookie or other detail about you. Your browser only remembers, until you close the tab, that it has been counted.</li>
             </ul>
           </section>
 
