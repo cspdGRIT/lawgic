@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/cheque-bounce", "destination": "/cheque-bounce/index.html" },
+    { "source": "/law-students", "destination": "/law-students/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

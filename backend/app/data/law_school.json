@@ -1,0 +1,2939 @@
+{
+ "courses": {
+  "general": [
+   [
+    [
+     "contract-1"
+    ],
+    [
+     "family-1"
+    ],
+    [
+     "constitution-1"
+    ],
+    [
+     "torts"
+    ],
+    [
+     "environment"
+    ]
+   ],
+   [
+    [
+     "contract-2"
+    ],
+    [
+     "family-2"
+    ],
+    [
+     "constitution-2"
+    ],
+    [
+     "crimes"
+    ],
+    [
+     "evidence"
+    ]
+   ],
+   [
+    [
+     "jurisprudence"
+    ],
+    [
+     "property"
+    ],
+    [
+     "administrative"
+    ],
+    [
+     "company"
+    ],
+    [
+     "labour-1"
+    ]
+   ],
+   [
+    [
+     "labour-2"
+    ],
+    [
+     "pil"
+    ],
+    [
+     "interpretation"
+    ],
+    [
+     "land-laws"
+    ],
+    [
+     "ip"
+    ]
+   ],
+   [
+    [
+     "cpc"
+    ],
+    [
+     "bnss"
+    ],
+    [
+     "banking"
+    ],
+    [
+     "adr"
+    ],
+    [
+     "ethics"
+    ]
+   ],
+   [
+    [
+     "taxation"
+    ],
+    [
+     "it-law"
+    ],
+    [
+     "women",
+     "human-rights",
+     "investments"
+    ],
+    [
+     "drafting"
+    ],
+    [
+     "moot"
+    ]
+   ]
+  ],
+  "honours": [
+   [
+    [
+     "contract-1"
+    ],
+    [
+     "family-1"
+    ],
+    [
+     "constitution-1"
+    ],
+    [
+     "torts"
+    ],
+    [
+     "environment"
+    ],
+    [
+     "legal-history"
+    ]
+   ],
+   [
+    [
+     "contract-2"
+    ],
+    [
+     "family-2"
+    ],
+    [
+     "constitution-2"
+    ],
+    [
+     "crimes"
+    ],
+    [
+     "human-rights"
+    ],
+    [
+     "consumer"
+    ]
+   ],
+   [
+    [
+     "jurisprudence"
+    ],
+    [
+     "property"
+    ],
+    [
+     "administrative"
+    ],
+    [
+     "company"
+    ],
+    [
+     "labour-1"
+    ],
+    [
+     "pil"
+    ]
+   ],
+   [
+    [
+     "labour-2"
+    ],
+    [
+     "insurance"
+    ],
+    [
+     "interpretation"
+    ],
+    [
+     "land-laws"
+    ],
+    [
+     "ip"
+    ],
+    [
+     "private-intl"
+    ]
+   ],
+   [
+    [
+     "evidence"
+    ],
+    [
+     "cpc"
+    ],
+    [
+     "bnss"
+    ],
+    [
+     "taxation"
+    ],
+    [
+     "legislation"
+    ],
+    [
+     "adr"
+    ],
+    [
+     "ethics"
+    ]
+   ],
+   [
+    [
+     "it-law"
+    ],
+    [
+     "banking"
+    ],
+    [
+     "equity-trusts"
+    ],
+    [
+     "drafting"
+    ],
+    [
+     "moot"
+    ],
+    [
+     "women",
+     "insolvency"
+    ],
+    [
+     "ihl",
+     "citizenship"
+    ]
+   ]
+  ]
+ },
+ "subjects": [
+  {
+   "id": "contract-1",
+   "title": "Law of Contract I",
+   "subtitle": null,
+   "about": "How a binding promise is made, what can spoil it, how it ends and what the court gives you when it is broken.",
+   "update": null,
+   "units": [
+    {
+     "title": "Offer, acceptance and consideration",
+     "text": "An agreement enforceable by law is a contract (Section 2(h), Indian Contract Act, 1872). You need an offer, an absolute acceptance (Section 7), consideration (Section 2(d)) and an intention to create legal relations. An agreement without consideration is void, subject to the exceptions in Section 25. Consideration may come from a third person, but usually only a party can sue (privity)."
+    },
+    {
+     "title": "Capacity, free consent and lawful object",
+     "text": "A minor's agreement is void from the start (Section 11). Consent must be free of coercion, undue influence, fraud, misrepresentation and mistake (Sections 13 to 22): the first four make a contract voidable, a mistake of fact by both sides makes it void. Sections 23 to 30 cover unlawful, uncertain and wagering agreements."
+    },
+    {
+     "title": "Discharge of contract",
+     "text": "A contract ends by performance, agreement (novation, remission, Sections 62 and 63), impossibility (Section 56, the doctrine of frustration) or breach. Under Section 56 the performance must become impossible or unlawful; it is not enough that it became costlier. In anticipatory breach (Section 39) the other side may sue at once or wait."
+    },
+    {
+     "title": "Quasi-contracts and damages",
+     "text": "Sections 68 to 72 stop a person keeping a benefit unfairly even without an agreement. Section 73 gives damages that arise naturally or were in both sides' contemplation, never remote loss. Section 74 limits a fixed sum or penalty to reasonable compensation."
+    },
+    {
+     "title": "Specific relief",
+     "text": "Since the 2018 amendment to the Specific Relief Act, 1963, specific performance is enforced as a rule, not as a discretion, subject to Sections 11(2), 14 and 16 (Section 10). Section 20 allows substituted performance at the defaulter's cost. Injunctions are in Sections 36 to 42."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Carlill v. Carbolic Smoke Ball Co. (1893)",
+     "point": "A public advertisement can be an offer to the world, accepted by doing what it asks."
+    },
+    {
+     "name": "Lalman Shukla v. Gauri Datt (1913)",
+     "point": "You cannot accept an offer you did not know about."
+    },
+    {
+     "name": "Mohori Bibee v. Dharmodas Ghose (1903)",
+     "point": "A minor's agreement is void, not voidable."
+    },
+    {
+     "name": "Satyabrata Ghose v. Mugneeram Bangur (1954)",
+     "point": "'Impossible' in Section 56 includes a change that destroys the very foundation of the contract."
+    },
+    {
+     "name": "Hadley v. Baxendale (1854)",
+     "point": "Two limbs of remoteness, reflected in Section 73."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Explain privity of contract and its exceptions."
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish coercion from undue influence."
+    },
+    {
+     "kind": "long",
+     "text": "'An agreement without consideration is void.' Discuss with exceptions and decided cases."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the doctrine of frustration under Section 56."
+    },
+    {
+     "kind": "problem",
+     "text": "A, aged 17, mortgages his house to B and receives ₹5 lakh. B sues on the mortgage. Advise B."
+    }
+   ]
+  },
+  {
+   "id": "family-1",
+   "title": "Family Law I",
+   "subtitle": "Hindu law",
+   "about": "Joint family, marriage, divorce, adoption, maintenance and succession among Hindus.",
+   "update": null,
+   "units": [
+    {
+     "title": "Sources, schools and the joint family",
+     "text": "Hindu law draws on ancient sources (Shruti, Smriti, commentaries, custom) and modern ones (legislation, precedent). Under Mitakshara a coparcener took an interest by birth; under Dayabhaga a son takes only on the father's death. The Karta manages the property and can alienate it for legal necessity or benefit of the estate."
+    },
+    {
+     "title": "Hindu marriage",
+     "text": "Section 5 of the Hindu Marriage Act, 1955 sets the conditions: no living spouse, valid consent, age (21 and 18), no prohibited degrees and no sapinda relationship unless custom allows. Section 7 covers ceremonies and Section 8 registration. Bigamy, prohibited degrees and sapinda relationship make a marriage void (Section 11)."
+    },
+    {
+     "title": "Matrimonial remedies",
+     "text": "Restitution of conjugal rights (Section 9), judicial separation (Section 10), void and voidable marriages (Sections 11 and 12), divorce (Section 13) and divorce by mutual consent (Section 13B). Section 24 gives interim maintenance and Section 25 permanent alimony."
+    },
+    {
+     "title": "Adoption, maintenance and guardianship",
+     "text": "The Hindu Adoptions and Maintenance Act, 1956 sets who may adopt, give and be adopted (Sections 6 to 11). A valid adoption cannot be cancelled (Section 15). Under the Hindu Minority and Guardianship Act, 1956 the minor's welfare is paramount (Section 13)."
+    },
+    {
+     "title": "Succession",
+     "text": "A male's property goes first to Class I heirs together (Section 8, Hindu Succession Act, 1956). A female Hindu's property follows Section 15. Section 14 makes a limited estate absolute. The 2005 amendment to Section 6 makes a daughter a coparcener by birth, like a son."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Vineeta Sharma v. Rakesh Sharma (2020)",
+     "point": "A daughter is a coparcener by birth; her father need not have been alive on 9 September 2005."
+    },
+    {
+     "name": "Githa Hariharan v. Reserve Bank of India (1999)",
+     "point": "The mother can be the natural guardian during the father's lifetime when he is absent from the child's care."
+    },
+    {
+     "name": "Saroj Rani v. Sudarshan Kumar Chadha (1984)",
+     "point": "Section 9 on restitution of conjugal rights is constitutionally valid."
+    },
+    {
+     "name": "Shilpa Sailesh v. Varun Sreenivasan (2023)",
+     "point": "The Supreme Court can grant divorce for irretrievable breakdown under Article 142."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Who is a Karta? State his powers."
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish void and voidable marriages."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the rights of daughters in coparcenary property after the 2005 amendment."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the grounds of divorce under the Hindu Marriage Act, 1955."
+    },
+    {
+     "kind": "problem",
+     "text": "H dies without a will, leaving his mother, widow, one son and one daughter. Divide his separate property."
+    }
+   ]
+  },
+  {
+   "id": "constitution-1",
+   "title": "Constitutional Law I",
+   "subtitle": null,
+   "about": "How the Constitution was made, and the rights, directives and duties in Parts III, IV and IVA.",
+   "update": null,
+   "units": [
+    {
+     "title": "Making of the Constitution",
+     "text": "Trace the Government of India Acts of 1919 and 1935, the Constituent Assembly and its Drafting Committee. The Constitution was adopted on 26 November 1949 and came into force on 26 January 1950."
+    },
+    {
+     "title": "Preamble, citizenship, State and Article 13",
+     "text": "Article 12 defines 'State' for Part III. Article 13 makes laws void so far as they take away fundamental rights; the doctrines of eclipse, severability and waiver grow from it. Citizenship at commencement is in Articles 5 to 11."
+    },
+    {
+     "title": "Equality, freedoms, life and liberty",
+     "text": "Article 14 forbids arbitrariness and allows only reasonable classification. Article 19(1) freedoms are limited by the reasonable restrictions in clauses (2) to (6). Article 20 bars ex post facto punishment, double jeopardy and self-incrimination. Article 21 requires a just, fair and reasonable procedure; Article 21A covers education and Article 22 arrest."
+    },
+    {
+     "title": "Other rights and remedies",
+     "text": "Articles 23 and 24 (exploitation), 25 to 28 (religion), 29 and 30 (culture and education of minorities) and 32 (constitutional remedies). Know the five writs, and how Articles 358 and 359 affect rights in an emergency."
+    },
+    {
+     "title": "Directive principles and duties",
+     "text": "Directive principles are not enforceable in court but are fundamental in governing the country (Article 37). Courts read them together with fundamental rights. Fundamental duties are in Article 51A, added by the 42nd Amendment, 1976."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Kesavananda Bharati v. State of Kerala (1973)",
+     "point": "Parliament cannot amend away the basic structure. The Preamble is part of the Constitution."
+    },
+    {
+     "name": "Maneka Gandhi v. Union of India (1978)",
+     "point": "Articles 14, 19 and 21 work together; procedure must be fair."
+    },
+    {
+     "name": "K.S. Puttaswamy v. Union of India (2017)",
+     "point": "Privacy is a fundamental right."
+    },
+    {
+     "name": "Minerva Mills v. Union of India (1980)",
+     "point": "Harmony between rights and directive principles is part of the basic structure."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Define 'State' under Article 12."
+    },
+    {
+     "kind": "short",
+     "text": "Explain the doctrine of severability."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss how the meaning of Article 21 has widened."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the relationship between fundamental rights and directive principles."
+    },
+    {
+     "kind": "problem",
+     "text": "A State law bans all public meetings in a city for one year. A citizens' group challenges it. Decide."
+    }
+   ]
+  },
+  {
+   "id": "torts",
+   "title": "Law of Torts",
+   "subtitle": "Torts, motor accidents and consumer law",
+   "about": "Civil wrongs: when you must pay for harm you caused, and the consumer's remedies.",
+   "update": "Use the Consumer Protection Act, 2019. It replaced the 1986 Act from July 2020. District Commissions now hear claims where the price paid is up to ₹50 lakh.",
+   "units": [
+    {
+     "title": "Nature of tort",
+     "text": "A tort is a civil wrong, independent of contract, remedied by unliquidated damages. Injuria sine damno (a legal right infringed without loss) is actionable; damnum sine injuria (loss without infringement) is not."
+    },
+    {
+     "title": "Defences, vicarious, strict and absolute liability",
+     "text": "Learn consent (volenti non fit injuria), act of God, private defence, statutory authority and inevitable accident. A master answers for a servant's torts in the course of employment. Strict liability has exceptions; absolute liability for hazardous industry has none."
+    },
+    {
+     "title": "Torts to person and property",
+     "text": "Assault is the apprehension of force and battery its use. False imprisonment is total restraint without lawful reason. Trespass to land is direct and actionable without damage; private nuisance needs unreasonable interference. Motor accident claims go to the Claims Tribunal under the Motor Vehicles Act, 1988 (no fault liability is now in Section 164)."
+    },
+    {
+     "title": "Defamation, negligence and remedies",
+     "text": "Negligence needs a duty of care, its breach and resulting damage. Res ipsa loquitur lets the facts speak. Defamation needs a false, defamatory statement about the claimant that is published. Damages must not be too remote: the test is reasonable foresight."
+    },
+    {
+     "title": "Consumer protection",
+     "text": "The 2019 Act covers defects, deficiency, unfair trade practices and unfair contracts, adds product liability (Chapter VI), the Central Consumer Protection Authority, e-filing and mediation. Complaints must be filed within two years (Section 69)."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Donoghue v. Stevenson (1932)",
+     "point": "The neighbour principle: the base of modern negligence."
+    },
+    {
+     "name": "Rylands v. Fletcher (1868)",
+     "point": "Strict liability for a dangerous thing that escapes."
+    },
+    {
+     "name": "M.C. Mehta v. Union of India (1987)",
+     "point": "The Oleum gas case: absolute liability for hazardous industries."
+    },
+    {
+     "name": "Ashby v. White (1703)",
+     "point": "Breach of a legal right is actionable without proof of loss."
+    },
+    {
+     "name": "Indian Medical Association v. V.P. Shantha (1995)",
+     "point": "Paid medical services fall within consumer law."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Explain injuria sine damno with a case."
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish assault and battery."
+    },
+    {
+     "kind": "long",
+     "text": "Compare strict liability with absolute liability."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the essentials of negligence."
+    },
+    {
+     "kind": "problem",
+     "text": "A snail is found in a soft drink bought by a friend for you. Whom can you sue, and under what law in India today?"
+    }
+   ]
+  },
+  {
+   "id": "environment",
+   "title": "Environmental Law",
+   "subtitle": null,
+   "about": "Pollution control, forests and wildlife, constitutional duties and the main international agreements.",
+   "update": "The syllabus still refers to the IPC and CrPC for public nuisance. Use Section 270 BNS (earlier 268 IPC) and Section 152 BNSS (earlier 133 CrPC). The National Green Tribunal took the place of the earlier Tribunal and Appellate Authority in 2010.",
+   "units": [
+    {
+     "title": "Environment and pollution",
+     "text": "Section 2(a) of the Environment (Protection) Act, 1986 defines environment to include water, air, land and their relationship with living things. Know the kinds, causes and effects of pollution, ozone depletion and climate change."
+    },
+    {
+     "title": "Common law and general remedies",
+     "text": "Nuisance, negligence, trespass, and strict and absolute liability. Public nuisance can also be stopped by a Magistrate under the BNSS or a civil suit under Section 91 CPC. Noise is governed by the 2000 Rules."
+    },
+    {
+     "title": "Statutes and authorities",
+     "text": "The Water Act 1974, Air Act 1981 and Environment (Protection) Act 1986 run on consents, standards and Pollution Control Boards. Add the Wild Life (Protection) Act 1972, the Biological Diversity Act 2002 and the forest conservation law. The National Green Tribunal Act, 2010 gives civil jurisdiction, relief and compensation."
+    },
+    {
+     "title": "Constitution and the courts",
+     "text": "Articles 48A and 51A(g) put duties on the State and citizens. Courts read a right to a wholesome environment into Article 21 and adopted polluter pays, the precautionary principle and public trust."
+    },
+    {
+     "title": "International law",
+     "text": "Stockholm 1972, Rio 1992 (biodiversity and climate conventions), Kyoto 1997 and Paris 2015. Know Ramsar on wetlands and the principle of common but differentiated responsibilities."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Vellore Citizens' Welfare Forum v. Union of India (1996)",
+     "point": "Polluter pays and the precautionary principle are part of Indian law."
+    },
+    {
+     "name": "M.C. Mehta v. Kamal Nath (1997)",
+     "point": "The public trust doctrine protects natural resources."
+    },
+    {
+     "name": "Municipal Council, Ratlam v. Vardhichand (1980)",
+     "point": "Lack of funds does not excuse a local body from removing a public nuisance."
+    },
+    {
+     "name": "Subhash Kumar v. State of Bihar (1991)",
+     "point": "Article 21 includes pollution-free water and air."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is the precautionary principle?"
+    },
+    {
+     "kind": "short",
+     "text": "State the jurisdiction of the National Green Tribunal."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the role of the Indian judiciary in protecting the environment."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the powers of the Central Government under the Environment (Protection) Act, 1986."
+    },
+    {
+     "kind": "problem",
+     "text": "A factory releases untreated waste into a village lake. What remedies do the villagers have?"
+    }
+   ]
+  },
+  {
+   "id": "legal-history",
+   "title": "Legal and Constitutional History of India",
+   "subtitle": null,
+   "about": "How courts, legislatures and the legal profession grew from the Company's time to the Constitution.",
+   "update": null,
+   "units": [
+    {
+     "title": "Early courts and the Adalat system",
+     "text": "Study the Mayor's Courts, Warren Hastings' plan of 1772 (civil and criminal adalats), the Regulating Act 1773 and the Supreme Court at Calcutta, its conflicts with the Council, the Act of Settlement 1781, and the reforms of Cornwallis in 1787, 1790 and 1793."
+    },
+    {
+     "title": "High Courts and the Privy Council",
+     "text": "The Indian High Courts Act, 1861 merged the Supreme Courts and Sadar Adalats. Follow the High Courts through the Acts of 1911, 1915 and 1935. Appeals to the Privy Council ended in 1949."
+    },
+    {
+     "title": "Early legislatures",
+     "text": "Charter of 1600, Regulating Act 1773, and the Charter Acts of 1813 and 1833. The 1833 Act created one legislature for British India and the first Law Commission under Macaulay."
+    },
+    {
+     "title": "Councils to federation",
+     "text": "Indian Councils Act 1861, 1892 and 1909 (separate electorates), the 1919 Act (dyarchy in the provinces, two houses at the Centre) and the 1935 Act (provincial autonomy, a federal scheme and a Federal Court)."
+    },
+    {
+     "title": "Legal profession",
+     "text": "From vakils and attorneys under the Regulations to the Legal Practitioners Acts, the Indian Bar Councils Act, 1926 and finally the Advocates Act, 1961, which created one class of advocates."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Trial of Raja Nandakumar (1775)",
+     "point": "Shows the early clash over the Supreme Court's jurisdiction and the use of English law."
+    },
+    {
+     "name": "The Patna case (1777 to 1779)",
+     "point": "Exposed the conflict between the Supreme Court and the Adalats."
+    },
+    {
+     "name": "The Cossijurah case (1779 to 1780)",
+     "point": "The Council used force against the Supreme Court's process, leading to the 1781 Act."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Write a note on the Act of Settlement, 1781."
+    },
+    {
+     "kind": "short",
+     "text": "What was dyarchy?"
+    },
+    {
+     "kind": "long",
+     "text": "Discuss Warren Hastings' judicial plan of 1772 and its defects."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the main features of the Government of India Act, 1935."
+    }
+   ]
+  },
+  {
+   "id": "contract-2",
+   "title": "Law of Contract II",
+   "subtitle": null,
+   "about": "Special contracts: indemnity, guarantee, bailment, agency, sale of goods and partnership.",
+   "update": null,
+   "units": [
+    {
+     "title": "Indemnity, guarantee, bailment and pledge",
+     "text": "Indemnity has two parties (Section 124); guarantee has three (Section 126). A surety's liability is co-extensive with the debtor's (Section 128) and ends on a change made without consent (Section 133). Bailment is delivery for a purpose (Section 148); pledge is bailment as security (Section 172)."
+    },
+    {
+     "title": "Agency",
+     "text": "Agency can arise by express or implied authority, necessity, estoppel or ratification. The agent must follow instructions, use skill and not profit secretly. Agency coupled with interest cannot be ended to the agent's prejudice (Section 202)."
+    },
+    {
+     "title": "Sale of goods: formation",
+     "text": "Sale passes property now; an agreement to sell passes it later (Section 4, Sale of Goods Act, 1930). Breach of a condition allows rejection, breach of a warranty only damages (Section 12). Caveat emptor and its exceptions are in Section 16."
+    },
+    {
+     "title": "Passing of property and the unpaid seller",
+     "text": "Property in specific goods passes when the parties intend (Sections 18 to 24). No one can give a better title than they have, with exceptions (Sections 27 to 30). An unpaid seller has lien, stoppage in transit and resale (Section 46)."
+    },
+    {
+     "title": "Partnership and LLP",
+     "text": "Partnership needs an agreement, a business, sharing of profits and mutual agency (Section 4, Partnership Act, 1932). Non-registration bars most suits (Section 69). An LLP is a separate legal person under the 2008 Act, with limited liability."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Bank of Bihar v. Damodar Prasad (1969)",
+     "point": "A creditor may sue the surety without first exhausting remedies against the debtor."
+    },
+    {
+     "name": "Cox v. Hickman (1860)",
+     "point": "Sharing profit is evidence of partnership, but mutual agency is the real test."
+    },
+    {
+     "name": "Rowland v. Divall (1923)",
+     "point": "If the seller had no title, the buyer recovers the full price."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Distinguish indemnity and guarantee."
+    },
+    {
+     "kind": "short",
+     "text": "What is pledge by a non-owner?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain when a surety is discharged."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss caveat emptor and its exceptions."
+    },
+    {
+     "kind": "problem",
+     "text": "A lends his car to B, who sells it to C, an honest buyer. Who owns the car?"
+    }
+   ]
+  },
+  {
+   "id": "family-2",
+   "title": "Family Law II",
+   "subtitle": "Muslim law and other personal laws",
+   "about": "Marriage, dower, divorce, maintenance, gifts, wills and waqf, with the Special Marriage Act and Christian law.",
+   "update": "The waqf law changed in 2025. The Waqf (Amendment) Act, 2025 came into force in April 2025, and the Supreme Court stayed some of its provisions in September 2025. Check the position before your exam.",
+   "units": [
+    {
+     "title": "Sources, marriage and dower",
+     "text": "Primary sources are the Quran, Sunnah, Ijma and Qiyas. Nikah is a civil contract: proposal and acceptance in one meeting, with witnesses in Sunni law. Know valid, void and irregular marriage. Dower (mahr) is the wife's right, prompt or deferred."
+    },
+    {
+     "title": "Divorce and maintenance",
+     "text": "Know talaq-e-ahsan, hasan, khula, mubarat and a wife's grounds under the Dissolution of Muslim Marriages Act, 1939. Instant triple talaq is void and punishable under the 2019 Act. The 1986 Act gives reasonable and fair provision, and Section 144 BNSS (earlier 125 CrPC) is also open."
+    },
+    {
+     "title": "Parentage, guardianship, gifts and wills",
+     "text": "A gift (hiba) needs declaration, acceptance and delivery of possession. A will is limited to one-third without the heirs' consent, and under Sunni law a bequest to an heir needs the other heirs' consent."
+    },
+    {
+     "title": "Waqf and succession",
+     "text": "Waqf is a permanent dedication for a purpose recognised as pious, religious or charitable, managed by a mutawalli. In inheritance, sharers take fixed shares first and residuaries take the rest. A daughter with a son takes half his share."
+    },
+    {
+     "title": "Special Marriage Act, Christian and other law",
+     "text": "The Special Marriage Act, 1954 allows a civil marriage regardless of religion after notice. The Divorce Act, 1869 covers Christians, with mutual consent divorce in Section 10A. The Indian Succession Act, 1925 governs Christian intestate succession."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Shayara Bano v. Union of India (2017)",
+     "point": "Instant triple talaq was set aside by a 3:2 majority."
+    },
+    {
+     "name": "Mohd. Ahmed Khan v. Shah Bano Begum (1985)",
+     "point": "A divorced Muslim woman can claim maintenance under the general criminal procedure law."
+    },
+    {
+     "name": "Danial Latifi v. Union of India (2001)",
+     "point": "Upheld the 1986 Act by reading it to require provision for the wife's future, made within iddat."
+    },
+    {
+     "name": "Mohd. Abdul Samad v. State of Telangana (2024)",
+     "point": "A divorced Muslim woman may use Section 125 CrPC as well as the 1986 Act."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Define mahr and its kinds."
+    },
+    {
+     "kind": "short",
+     "text": "What are the essentials of a valid hiba?"
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the law on triple talaq before and after 2017."
+    },
+    {
+     "kind": "long",
+     "text": "Explain a divorced Muslim woman's right to maintenance."
+    },
+    {
+     "kind": "problem",
+     "text": "A Sunni man wills half his property to a friend. His heirs object. What can the friend take?"
+    }
+   ]
+  },
+  {
+   "id": "constitution-2",
+   "title": "Constitutional Law II",
+   "subtitle": null,
+   "about": "The organs of the State, federal relations, emergency and amendment.",
+   "update": null,
+   "units": [
+    {
+     "title": "Legislature and executive",
+     "text": "Articles 52 to 78 and 153 to 167 cover the executive; 79 to 122 and 168 to 212 the legislatures. The President acts on ministerial advice (Article 74). Know parliamentary privileges (Articles 105 and 194) and the anti-defection law in the Tenth Schedule."
+    },
+    {
+     "title": "Judiciary",
+     "text": "Supreme Court jurisdiction: original (131), writ (32), appellate (132 to 136), advisory (143). High Court writs are under Article 226 and supervision under 227. Judges are appointed through the collegium system."
+    },
+    {
+     "title": "Centre and States",
+     "text": "Legislative relations (Articles 245 to 255 and the three lists), administrative (256 to 263) and financial (264 to 293). Use pith and substance, colourable legislation and repugnancy (Article 254). The 73rd and 74th Amendments created panchayats and municipalities."
+    },
+    {
+     "title": "State liability, trade and services",
+     "text": "Article 299 sets the form of government contracts and Article 300 deals with suits. Trade is free under Article 301. Civil servants are protected by Article 311, which requires an inquiry before dismissal. Election Commission: Article 324."
+    },
+    {
+     "title": "Emergency and amendment",
+     "text": "National (Article 352), State (356) and financial (360) emergency. Articles 20 and 21 cannot be suspended. Article 368 gives the power to amend, limited by the basic structure."
+    }
+   ],
+   "cases": [
+    {
+     "name": "S.R. Bommai v. Union of India (1994)",
+     "point": "President's Rule is open to judicial review; majority is tested on the floor of the House."
+    },
+    {
+     "name": "Supreme Court Advocates-on-Record Association v. Union of India (2015)",
+     "point": "Struck down the National Judicial Appointments Commission."
+    },
+    {
+     "name": "Kihoto Hollohan v. Zachillhu (1992)",
+     "point": "Upheld the Tenth Schedule; the Speaker's decision can be judicially reviewed."
+    },
+    {
+     "name": "L. Chandra Kumar v. Union of India (1997)",
+     "point": "Judicial review by the High Courts and Supreme Court is part of the basic structure."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is pith and substance?"
+    },
+    {
+     "kind": "short",
+     "text": "Explain the ordinance-making power."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the limits on Parliament's power to amend the Constitution."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the legislative relations between the Centre and the States."
+    },
+    {
+     "kind": "problem",
+     "text": "The Governor recommends President's Rule without a floor test. Advise the Chief Minister."
+    }
+   ]
+  },
+  {
+   "id": "crimes",
+   "title": "Law of Crimes",
+   "subtitle": "Bharatiya Nyaya Sanhita, 2023",
+   "about": "Elements of crime and the main offences, taught on the BNS with the IPC for comparison.",
+   "update": "Answer with BNS sections and give the IPC number in brackets. The BNS applies to offences on or after 1 July 2024. It has no equivalent of Section 377 or adultery (497 IPC), and it adds organised crime, terrorist act, snatching and community service.",
+   "units": [
+    {
+     "title": "Crime, stages and punishment",
+     "text": "Crime needs actus reus and mens rea. Its stages are intention, preparation, attempt and commission; preparation is generally not punished. Section 4 BNS lists punishments and adds community service. Attempt is in Section 62 BNS (511 IPC)."
+    },
+    {
+     "title": "General exceptions, abetment, conspiracy, women and children",
+     "text": "General exceptions run from Section 14 to 44 BNS, with private defence in 34 to 44. Abetment: 45. Conspiracy: 61. Common intention: 3(5) (34 IPC). Rape: 63 and 64. Dowry death: 80 (304B IPC). Cruelty: 85 and 86 (498A IPC). Section 69 is new: sex by deceitful means or a false promise of marriage."
+    },
+    {
+     "title": "Offences against the human body",
+     "text": "Culpable homicide is Section 100 BNS (299 IPC), punished under 105. Murder is Section 101 (300 IPC), punished under 103(1); its five exceptions reduce it to culpable homicide. Negligent death: 106(1). Mob killing: 103(2). Organised crime: 111. Terrorist act: 113. Hurt and grievous hurt: 114 to 118. Kidnapping: 137."
+    },
+    {
+     "title": "State, public tranquillity and justice",
+     "text": "Acts endangering sovereignty: Section 152 BNS, in place of sedition. Unlawful assembly: 189 and 190 (149 IPC). Rioting: 191. Public servants: 198 onwards. False evidence: 227 to 229. Public nuisance: 270."
+    },
+    {
+     "title": "Property, documents and reputation",
+     "text": "Theft: 303. Snatching: 304. Extortion: 308. Robbery: 309. Dacoity (five or more): 310. Misappropriation: 314. Criminal breach of trust: 316. Cheating: 318. Mischief: 324. Trespass: 329. Forgery: 336. Intimidation: 351. Defamation: 356."
+    }
+   ],
+   "cases": [
+    {
+     "name": "K.M. Nanavati v. State of Maharashtra (1961)",
+     "point": "Grave and sudden provocation fails where there was time to cool down."
+    },
+    {
+     "name": "Virsa Singh v. State of Punjab (1958)",
+     "point": "The test for murder by an intended injury sufficient in the ordinary course of nature to cause death."
+    },
+    {
+     "name": "Bachan Singh v. State of Punjab (1980)",
+     "point": "Death penalty only in the rarest of rare cases."
+    },
+    {
+     "name": "Joseph Shine v. Union of India (2018)",
+     "point": "Struck down the offence of adultery."
+    },
+    {
+     "name": "Mahbub Shah v. Emperor (1945)",
+     "point": "Common intention needs a prior meeting of minds."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Distinguish common intention and common object."
+    },
+    {
+     "kind": "short",
+     "text": "What is the difference between theft and extortion?"
+    },
+    {
+     "kind": "long",
+     "text": "When is culpable homicide not murder? Answer with BNS sections."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the right of private defence."
+    },
+    {
+     "kind": "problem",
+     "text": "A, in a sudden fight and without planning, stabs B once. B dies. What offence has A committed?"
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Law of Evidence",
+   "subtitle": "Bharatiya Sakshya Adhiniyam, 2023",
+   "about": "What may be proved, how, and by whom.",
+   "update": "Answer with BSA sections and give the Evidence Act number in brackets. The biggest change is electronic evidence: see Sections 57, 61, 62 and 63.",
+   "units": [
+    {
+     "title": "Relevancy",
+     "text": "Evidence may be given only of facts in issue and relevant facts (Section 3 BSA). Res gestae: 4 (6 IEA). Motive, preparation and conduct: 6 (8 IEA). Conspiracy: 8. Alibi and inconsistent facts: 9 (11 IEA). Know may presume, shall presume and conclusive proof (Section 2)."
+    },
+    {
+     "title": "Admissions, confessions and dying declarations",
+     "text": "Confession by inducement or threat: Section 22 (24 IEA). Confession to police: 23(1) (25 IEA); in police custody: 23(2) (26 IEA). The discovery rule is the proviso to Section 23 (27 IEA). Dying declarations: 26 (32 IEA). Joint trial: 24 (30 IEA)."
+    },
+    {
+     "title": "Judgments, experts and documents",
+     "text": "Expert opinion: Section 39 (45 IEA). Facts judicially noticed: 51 and 52. Oral evidence must be direct: 55 (60 IEA). Primary evidence: 57, secondary: 58 and 60. Electronic records need the certificate in Section 63(4) (65B IEA). Oral evidence is excluded by documents: 94 and 95."
+    },
+    {
+     "title": "Burden of proof and estoppel",
+     "text": "Burden: Sections 104 to 109. Facts especially within a person's knowledge: 109 (106 IEA). Dowry death: 118 (113B IEA). Legitimacy of a child: 116 (112 IEA). Estoppel: 121 (115 IEA)."
+    },
+    {
+     "title": "Witnesses",
+     "text": "Competency: Section 124 (118 IEA). Spouse's communications: 128 (122 IEA). Advocate and client: 132. Accomplice: 138 (133 IEA). Examination of witnesses: 142 and 143. Leading questions: 146. Hostile witness: 157 (154 IEA). Impeaching credit: 158."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Pakala Narayana Swami v. Emperor (1939)",
+     "point": "What a confession is, and the scope of a dying declaration."
+    },
+    {
+     "name": "Pulukuri Kottaya v. Emperor (1947)",
+     "point": "Only the part leading distinctly to the discovery is admissible."
+    },
+    {
+     "name": "Arjun Panditrao Khotkar v. Kailash Gorantyal (2020)",
+     "point": "The electronic evidence certificate is mandatory unless the original device is produced."
+    },
+    {
+     "name": "State of Bombay v. Kathi Kalu Oghad (1961)",
+     "point": "Fingerprints and handwriting samples are not self-incriminating testimony."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Distinguish admission and confession."
+    },
+    {
+     "kind": "short",
+     "text": "What is res gestae?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain when a statement to the police leads to admissible evidence."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the evidentiary value of a dying declaration."
+    },
+    {
+     "kind": "problem",
+     "text": "The prosecution plays a phone recording copied to a pen drive, without a certificate. Is it admissible?"
+    }
+   ]
+  },
+  {
+   "id": "human-rights",
+   "title": "Human Rights Law",
+   "subtitle": null,
+   "about": "From the UN Charter to the National Human Rights Commission.",
+   "update": null,
+   "units": [
+    {
+     "title": "Meaning and kinds",
+     "text": "Human rights belong to every person by birth. They are often grouped as civil and political, economic, social and cultural, and collective rights. Third World views stress development and self-determination."
+    },
+    {
+     "title": "UN system",
+     "text": "The UN Charter (1945) is the foundation. The Universal Declaration (1948) and the two Covenants of 1966, with their Optional Protocols, make up the International Bill of Human Rights. The Human Rights Council replaced the Commission in 2006. India joined both Covenants in 1979."
+    },
+    {
+     "title": "Regional systems",
+     "text": "The European Convention (1950) with its Court at Strasbourg, the American Convention (1969) with a Commission and Court, and the African Charter (1981), which includes peoples' rights and duties."
+    },
+    {
+     "title": "Specialised conventions",
+     "text": "Genocide (1948), Refugees (1951), CEDAW (1979), Torture (1984) and the Child (1989). India has signed but not ratified the Torture Convention, and has not joined the Refugee Convention. Know the Tehran (1968) and Vienna (1993) conferences."
+    },
+    {
+     "title": "Protection in India",
+     "text": "The Protection of Human Rights Act, 1993 sets up the National and State Commissions and Human Rights Courts. The Commissions inquire and recommend; they cannot punish. A complaint should normally be made within one year of the act (Section 36(2))."
+    }
+   ],
+   "cases": [
+    {
+     "name": "D.K. Basu v. State of West Bengal (1997)",
+     "point": "Safeguards on arrest and compensation for custodial violence."
+    },
+    {
+     "name": "Vishaka v. State of Rajasthan (1997)",
+     "point": "International conventions can fill a gap in domestic law."
+    },
+    {
+     "name": "National Human Rights Commission v. State of Arunachal Pradesh (1996)",
+     "point": "Article 21 protects non-citizens too."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is the International Bill of Human Rights?"
+    },
+    {
+     "kind": "short",
+     "text": "State the functions of the National Human Rights Commission."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss how human rights are protected in India."
+    },
+    {
+     "kind": "long",
+     "text": "Compare the European and African human rights systems."
+    }
+   ]
+  },
+  {
+   "id": "consumer",
+   "title": "Law of Consumer Protection",
+   "subtitle": null,
+   "about": "The consumer movement, related laws and the remedies under the 2019 Act.",
+   "update": "The Honours syllabus still names the 1986 Act and older laws. The Consumer Protection Act, 2019 now applies. The MRTP Act, the Prevention of Food Adulteration Act and the Standards of Weights and Measures Act have also been replaced, by the Competition Act 2002, the Food Safety and Standards Act 2006 and the Legal Metrology Act 2009.",
+   "units": [
+    {
+     "title": "The consumer movement",
+     "text": "Trace caveat emptor to caveat venditor, President Kennedy's 1962 message on consumer rights, and the growth of consumer groups in the US, UK and India. Common law gave remedies in contract and negligence."
+    },
+    {
+     "title": "UN Guidelines and related laws",
+     "text": "The UN Guidelines of 1985 shaped the 1986 Act. Other protections come from the laws on food safety, drugs, legal metrology, competition, sale of goods, BIS standards and real estate (RERA)."
+    },
+    {
+     "title": "Key definitions",
+     "text": "A consumer buys goods or hires services for consideration, not for resale or a commercial purpose, except self-employment (Section 2(7)). Know defect, deficiency, unfair trade practice, and unfair contract (Section 2(46)). Online purchases are covered."
+    },
+    {
+     "title": "Commissions",
+     "text": "District up to ₹50 lakh, State above that up to ₹2 crore, and National above ₹2 crore, by the price paid. You can file where you live or work. The Central Consumer Protection Authority acts on class-wide violations and misleading advertisements."
+    },
+    {
+     "title": "Remedies and procedure",
+     "text": "Complain within two years (Section 69). Reliefs are in Section 39: repair, replacement, refund and compensation. Appeals go to the next Commission, and from the National Commission to the Supreme Court. Product liability is in Sections 82 to 87."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Lucknow Development Authority v. M.K. Gupta (1994)",
+     "point": "Statutory bodies providing services are covered."
+    },
+    {
+     "name": "Laxmi Engineering Works v. P.S.G. Industrial Institute (1995)",
+     "point": "The test of 'commercial purpose' depends on the facts."
+    },
+    {
+     "name": "Indian Medical Association v. V.P. Shantha (1995)",
+     "point": "Paid medical care is a 'service'."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Who is a consumer?"
+    },
+    {
+     "kind": "short",
+     "text": "What is product liability?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain the three-level Commission system and its jurisdiction."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the changes made by the 2019 Act."
+    },
+    {
+     "kind": "problem",
+     "text": "A buys a laptop online for study. It fails in a month and the seller refuses a refund. Advise A."
+    }
+   ]
+  },
+  {
+   "id": "jurisprudence",
+   "title": "Jurisprudence",
+   "subtitle": null,
+   "about": "What law is, where it comes from, and the ideas of rights, duties, persons, possession and punishment.",
+   "update": null,
+   "units": [
+    {
+     "title": "Schools of thought",
+     "text": "Analytical (Bentham, Austin, Hart, Kelsen), historical (Savigny, Maine), philosophical or natural law (Aquinas, Kant), sociological (Ehrlich, Pound) and realist (Holmes, Llewellyn). Austin called law the command of a sovereign backed by a sanction."
+    },
+    {
+     "title": "Sources of law",
+     "text": "Legislation is supreme or subordinate. In precedent, only the ratio decidendi binds; obiter dicta persuade. A valid custom must be ancient, continuous, certain, reasonable and not opposed to statute."
+    },
+    {
+     "title": "Persons, rights and duties",
+     "text": "Learn Hohfeld's pairs: right and duty, liberty and no-right, power and liability, immunity and disability. Legal persons include companies and, in India, idols."
+    },
+    {
+     "title": "Obligation and liability",
+     "text": "Liability may be civil or criminal, strict or fault-based, personal or vicarious. Separate intention (the immediate aim) from motive (the reason behind it)."
+    },
+    {
+     "title": "Ownership, possession and justice",
+     "text": "Possession needs corpus (physical control) and animus (intention). Ownership is the fullest right over a thing. Theories of punishment: deterrent, preventive, retributive and reformative."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Salomon v. Salomon & Co. Ltd. (1897)",
+     "point": "A company is a person separate from its members."
+    },
+    {
+     "name": "Shiromani Gurdwara Prabandhak Committee v. Som Nath Dass (2000)",
+     "point": "The Guru Granth Sahib is a juristic person."
+    },
+    {
+     "name": "Donoghue v. Stevenson (1932)",
+     "point": "Useful for finding the ratio decidendi."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Distinguish ratio decidendi and obiter dicta."
+    },
+    {
+     "kind": "short",
+     "text": "Is an unborn child a legal person?"
+    },
+    {
+     "kind": "long",
+     "text": "Critically examine Austin's theory of law."
+    },
+    {
+     "kind": "long",
+     "text": "Explain Kelsen's pure theory of law."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss possession in fact and possession in law."
+    }
+   ]
+  },
+  {
+   "id": "property",
+   "title": "Law of Property",
+   "subtitle": null,
+   "about": "Transfers of property, sale, mortgage, lease, gift, easements and wills.",
+   "update": null,
+   "units": [
+    {
+     "title": "General principles",
+     "text": "Section 6 of the Transfer of Property Act, 1882 lists what cannot be transferred, such as a mere chance of succession. Transfers to an unborn person must give the whole remaining interest (Section 13), within the perpetuity limit (Section 14). Know vested (19) and contingent (21) interest."
+    },
+    {
+     "title": "Equitable doctrines",
+     "text": "Election (Section 35), ostensible owner (41), feeding the grant by estoppel (43), lis pendens (52), fraudulent transfer (53) and part performance (53A). Part performance is a shield to protect possession, not a sword to claim title."
+    },
+    {
+     "title": "Sale and mortgage",
+     "text": "Sale is a transfer of ownership for a price (Section 54); a contract for sale creates no interest by itself. Six kinds of mortgage are in Section 58. The right to redeem (Section 60) cannot be blocked: once a mortgage, always a mortgage."
+    },
+    {
+     "title": "Lease, exchange and gift",
+     "text": "Lease: Section 105; its end: Section 111. A lease transfers a right to enjoy, a licence only gives permission. Exchange: 118. A gift must be accepted in the donor's lifetime (122) and, for land, registered (123). Actionable claims: 130."
+    },
+    {
+     "title": "Easements and wills",
+     "text": "Easement is a right for the better enjoyment of one's land over another's (Section 4, Easements Act, 1882). A will takes effect on death, can be revoked, and generally needs two attesting witnesses (Section 63, Indian Succession Act)."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Suraj Lamp & Industries v. State of Haryana (2011)",
+     "point": "Immovable property is not validly transferred by a power of attorney sale; a registered deed is needed."
+    },
+    {
+     "name": "Associated Hotels of India v. R.N. Kapoor (1959)",
+     "point": "How to tell a lease from a licence."
+    },
+    {
+     "name": "Tulk v. Moxhay (1848)",
+     "point": "A restrictive covenant can bind a later buyer with notice."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is lis pendens?"
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish vested and contingent interest."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the doctrine of part performance."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the kinds of mortgages."
+    },
+    {
+     "kind": "problem",
+     "text": "A, while a suit over his land is pending, sells it to B, who knows nothing of the suit. Is B bound by the decree?"
+    }
+   ]
+  },
+  {
+   "id": "administrative",
+   "title": "Administrative Law",
+   "subtitle": null,
+   "about": "How government power is controlled, and your remedies when it is misused.",
+   "update": null,
+   "units": [
+    {
+     "title": "Nature and growth",
+     "text": "Administrative law governs the powers, procedure and control of public authorities. It grew with the welfare state, which needed delegated rules, discretion and tribunals."
+    },
+    {
+     "title": "Rule of law and separation of powers",
+     "text": "Dicey's three meanings of rule of law: supremacy of law, equality before law and rights from ordinary law. India does not follow strict separation, but the functions are broadly distinct."
+    },
+    {
+     "title": "Delegated legislation",
+     "text": "The legislature may leave details to the executive but not essential policy. Control is by Parliament (laying), by procedure (publication, consultation) and by courts (ultra vires)."
+    },
+    {
+     "title": "Natural justice and discretion",
+     "text": "No one should be judge in their own cause, and both sides must be heard; reasoned decisions are often added. Discretion is reviewed for bad faith, irrelevant grounds, unreasonableness (Wednesbury), proportionality and legitimate expectation."
+    },
+    {
+     "title": "Remedies",
+     "text": "Writs: habeas corpus, mandamus, prohibition, certiorari and quo warranto. Also tribunals (Articles 323A and 323B), Lokpal and Lokayukta, the Right to Information Act, 2005, promissory estoppel and State liability in tort."
+    }
+   ],
+   "cases": [
+    {
+     "name": "In re Delhi Laws Act (1951)",
+     "point": "Essential legislative functions cannot be delegated."
+    },
+    {
+     "name": "A.K. Kraipak v. Union of India (1970)",
+     "point": "Natural justice applies to administrative action too; bias vitiates a decision."
+    },
+    {
+     "name": "Ridge v. Baldwin (1964)",
+     "point": "Revived the right to be heard."
+    },
+    {
+     "name": "Motilal Padampat Sugar Mills v. State of Uttar Pradesh (1979)",
+     "point": "Promissory estoppel binds the government."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is Wednesbury unreasonableness?"
+    },
+    {
+     "kind": "short",
+     "text": "Explain the rule against bias."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss judicial control of delegated legislation."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the principles of natural justice and their exceptions."
+    },
+    {
+     "kind": "problem",
+     "text": "A licence is cancelled without notice. The officer says the hearing would have changed nothing. Decide."
+    }
+   ]
+  },
+  {
+   "id": "company",
+   "title": "Company Law",
+   "subtitle": null,
+   "about": "Forming, financing, running and winding up a company under the Companies Act, 2013.",
+   "update": "The Company Law Board named in the syllabus was replaced by the National Company Law Tribunal in 2016.",
+   "units": [
+    {
+     "title": "Company and corporate personality",
+     "text": "A company is a separate legal person with limited liability and perpetual succession. Know private (Section 2(68)), public (2(71)) and one person companies (2(62)). Courts lift the veil for fraud, tax evasion or agency."
+    },
+    {
+     "title": "Promotion, memorandum and articles",
+     "text": "The memorandum (Section 4) sets the objects; acts beyond them are ultra vires and void. The articles (Section 5) set internal rules. Outsiders are protected by the doctrine of indoor management. Misstatements in a prospectus bring civil (35) and criminal (34) liability."
+    },
+    {
+     "title": "Shares",
+     "text": "Equity and preference shares (Section 43). Know allotment, calls, forfeiture, transfer and transmission (Section 56), and rectification of the register (Section 59)."
+    },
+    {
+     "title": "Directors and meetings",
+     "text": "Directors' duties are in Section 166. Listed companies need independent directors and, in the prescribed classes, a woman director (Section 149). Annual general meeting: 96. Extraordinary meeting: 100. Corporate social responsibility: 135."
+    },
+    {
+     "title": "Minority protection and winding up",
+     "text": "The majority rules, but the minority can sue for oppression and mismanagement (Sections 241 and 242) or bring a class action (245). Winding up by the Tribunal is in Section 271; inability to pay debts is now handled under the Insolvency and Bankruptcy Code, 2016."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Salomon v. Salomon & Co. Ltd. (1897)",
+     "point": "Separate legal personality."
+    },
+    {
+     "name": "Ashbury Railway Carriage & Iron Co. v. Riche (1875)",
+     "point": "Ultra vires acts cannot be ratified."
+    },
+    {
+     "name": "Royal British Bank v. Turquand (1856)",
+     "point": "The indoor management rule."
+    },
+    {
+     "name": "Foss v. Harbottle (1843)",
+     "point": "The majority rule, and its exceptions."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is lifting the corporate veil?"
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish memorandum and articles."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the doctrine of indoor management and its exceptions."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the remedies for oppression and mismanagement."
+    },
+    {
+     "kind": "problem",
+     "text": "A company formed to run hotels lends money to a film producer. Can it recover the loan?"
+    }
+   ]
+  },
+  {
+   "id": "labour-1",
+   "title": "Labour Law I",
+   "subtitle": "Industrial relations",
+   "about": "Trade unions, industrial disputes, strikes, standing orders and discipline.",
+   "update": "The Industrial Relations Code, 2020 took effect on 21 November 2025 in place of the Trade Unions Act 1926, the Standing Orders Act 1946 and the Industrial Disputes Act 1947. Older cases still explain the concepts. The Centre's final rules came in May 2026. Telangana's rules were last seen in draft, so check them.",
+   "units": [
+    {
+     "title": "Trade unions",
+     "text": "A union is a combination to regulate relations between workers and employers. Learn registration, the registered union's immunities, and the Code's negotiating union: a union with 51% of the workers on the rolls is the sole negotiating union."
+    },
+    {
+     "title": "Industrial disputes",
+     "text": "Learn the triple test for 'industry' and how the Code redefines it. Know lay-off, retrenchment and closure; prior government permission applies to larger establishments (the Code raises the threshold to 300 workers). Strikes and lockouts need notice."
+    },
+    {
+     "title": "Authorities",
+     "text": "Works committee, grievance redressal committee, conciliation officer, voluntary arbitration and the two-member Industrial Tribunal. Service conditions are protected while proceedings are pending."
+    },
+    {
+     "title": "Standing orders",
+     "text": "Standing orders are written conditions of service, certified by an officer and binding on both sides. Under the Code they apply to establishments with 300 or more workers."
+    },
+    {
+     "title": "Disciplinary proceedings",
+     "text": "A fair domestic inquiry needs a charge sheet, notice, a chance to be heard, an unbiased officer and a reasoned finding. Tribunals can interfere when the punishment is too harsh or the inquiry unfair."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Bangalore Water Supply v. A. Rajappa (1978)",
+     "point": "The triple test of 'industry' under the 1947 Act."
+    },
+    {
+     "name": "State of U.P. v. Jai Bir Singh (2026)",
+     "point": "Nine judges: the 1978 triple test still decides disputes pending under the 1947 Act. 'Industry' in the 2020 Code must be read on its own words. The opinions differ on a new test, so read the judgment."
+    },
+    {
+     "name": "Workmen of Dimakuchi Tea Estate v. Management (1958)",
+     "point": "Who can be the subject of an industrial dispute."
+    },
+    {
+     "name": "Workmen of Firestone Tyre v. Management (1973)",
+     "point": "The tribunal's power over discharge and dismissal."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Distinguish strike and lockout."
+    },
+    {
+     "kind": "short",
+     "text": "What are standing orders?"
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the definition of 'industry' with cases."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the machinery for settling industrial disputes."
+    },
+    {
+     "kind": "problem",
+     "text": "A worker is dismissed for theft without any inquiry. Advise the worker."
+    }
+   ]
+  },
+  {
+   "id": "labour-2",
+   "title": "Labour Law II",
+   "subtitle": "Wages and social security",
+   "about": "Wages, bonus, compensation, provident fund, maternity, gratuity and factory welfare.",
+   "update": "Since 21 November 2025 the Code on Wages 2019, the Code on Social Security 2020 and the Occupational Safety, Health and Working Conditions Code 2020 have replaced most Acts named in the syllabus, such as the provident fund, ESI, Gratuity, Maternity Benefit, Equal Remuneration and Factories Acts. New provident fund schemes came in June 2026. The Child Labour Act, 1986 continues. Learn the concepts, then cite the Codes.",
+   "units": [
+    {
+     "title": "Wages",
+     "text": "Know minimum, fair and living wage. The Code on Wages applies minimum wages to all employment and adds a national floor wage. Deductions are limited to 50% of wages, and wages must be paid within fixed time limits."
+    },
+    {
+     "title": "Bonus",
+     "text": "Bonus began as an ex gratia payment and became a right. Minimum 8.33% and maximum 20% of wages, worked out from the allocable surplus with set-on and set-off. Dismissal for fraud, theft or violence, or a conviction for sexual harassment, disqualifies."
+    },
+    {
+     "title": "Social security and injury compensation",
+     "text": "Social insurance is contributory; social assistance is not. The employer is liable for personal injury by accident arising out of and in the course of employment. Employees' State Insurance gives sickness, maternity, disablement, dependants' and medical benefits."
+    },
+    {
+     "title": "Provident fund, maternity and gratuity",
+     "text": "Maternity leave is 26 weeks for the first two children. Gratuity is normally payable after five years of continuous service; the Social Security Code gives it pro rata to fixed-term employees after one year."
+    },
+    {
+     "title": "Factories, child labour and equal pay",
+     "text": "Health, safety and welfare rules cover cleanliness, guarding of machines, canteens and creches. Article 24 bars children under 14 from factories, mines and hazardous work. Equal pay for the same work is now in the Code on Wages."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Bandhua Mukti Morcha v. Union of India (1984)",
+     "point": "The right to live with dignity protects bonded labourers."
+    },
+    {
+     "name": "People's Union for Democratic Rights v. Union of India (1982)",
+     "point": "Paying less than the minimum wage amounts to forced labour."
+    },
+    {
+     "name": "Randhir Singh v. Union of India (1982)",
+     "point": "Equal pay for equal work flows from Articles 14, 16 and 39(d)."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Distinguish minimum, fair and living wage."
+    },
+    {
+     "kind": "short",
+     "text": "What is 'arising out of and in the course of employment'?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain the benefits available under Employees' State Insurance."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss how the Labour Codes changed the law on wages."
+    },
+    {
+     "kind": "problem",
+     "text": "A worker is hurt in the company bus on the way to the factory. Can he claim compensation?"
+    }
+   ]
+  },
+  {
+   "id": "pil",
+   "title": "Public International Law",
+   "subtitle": null,
+   "about": "Rules between States: sources, recognition, territory, treaties, sea, air, space and the UN.",
+   "update": null,
+   "units": [
+    {
+     "title": "Nature and sources",
+     "text": "Article 38(1) of the Statute of the International Court of Justice lists treaties, custom, general principles, and judicial decisions and writings as subsidiary means. Custom needs State practice and opinio juris. Theories on domestic law: monism and dualism."
+    },
+    {
+     "title": "States, recognition and territory",
+     "text": "A State needs population, territory, government and capacity to enter relations (Montevideo, 1933). Recognition theories are constitutive and declaratory. Territory is gained by occupation, prescription, accretion and cession; conquest is no longer lawful."
+    },
+    {
+     "title": "Individuals, diplomats and treaties",
+     "text": "Know nationality, extradition (double criminality, speciality, political offence) and asylum. Diplomatic immunity is in the Vienna Convention of 1961. Treaty law is in the Vienna Convention of 1969: pacta sunt servanda, reservations, jus cogens."
+    },
+    {
+     "title": "Sea, air and space",
+     "text": "UNCLOS 1982: territorial sea 12 nautical miles, contiguous zone 24, exclusive economic zone 200, and continental shelf. Chicago Convention 1944 for air. Outer Space Treaty 1967: no national appropriation."
+    },
+    {
+     "title": "International organisations",
+     "text": "UN organs, the veto, and the International Court of Justice, whose contentious jurisdiction depends on consent. The International Criminal Court tries individuals under the Rome Statute, which India has not joined."
+    }
+   ],
+   "cases": [
+    {
+     "name": "North Sea Continental Shelf cases (1969)",
+     "point": "What is needed to form a custom."
+    },
+    {
+     "name": "The Lotus case (1927)",
+     "point": "States may act unless a rule forbids it."
+    },
+    {
+     "name": "Nicaragua v. United States (1986)",
+     "point": "Non-use of force as custom."
+    },
+    {
+     "name": "Asylum case, Colombia v. Peru (1950)",
+     "point": "Regional custom must be proved."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is opinio juris?"
+    },
+    {
+     "kind": "short",
+     "text": "Explain the exclusive economic zone."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the relationship between international and municipal law."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the jurisdiction of the International Court of Justice."
+    },
+    {
+     "kind": "problem",
+     "text": "A foreign diplomat causes a fatal road accident in Delhi. Can the Indian courts try him?"
+    }
+   ]
+  },
+  {
+   "id": "interpretation",
+   "title": "Interpretation of Statutes",
+   "subtitle": null,
+   "about": "How courts find the meaning of an Act.",
+   "update": null,
+   "units": [
+    {
+     "title": "Basics",
+     "text": "Interpretation finds the true meaning of words; construction draws conclusions beyond them. Statutes may be codifying, consolidating, declaratory, remedial, penal or taxing. The General Clauses Act, 1897 gives standard definitions and rules."
+    },
+    {
+     "title": "Three main rules",
+     "text": "Literal: give words their ordinary meaning. Golden: depart only to avoid absurdity. Mischief: ask what the earlier law was, what defect it had, what remedy was given and why."
+    },
+    {
+     "title": "Penal, tax and beneficial statutes",
+     "text": "Penal and tax laws are read strictly, with doubt in the accused's or assessee's favour for a charging section; an exemption is read strictly against the claimant. Welfare laws are read liberally. Harmonious construction gives effect to both provisions."
+    },
+    {
+     "title": "Aids and presumptions",
+     "text": "Internal: preamble, title, headings, marginal notes, provisos, explanations, schedules. External: debates, committee reports, dictionaries, earlier law. Courts presume an Act is valid, not retrospective and does not oust jurisdiction."
+    },
+    {
+     "title": "Repeal and amendment",
+     "text": "Section 6 of the General Clauses Act saves accrued rights and pending proceedings on repeal. Substantive law is presumed prospective; procedural law usually applies at once. A rule in conflict with its parent Act fails."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Heydon's case (1584)",
+     "point": "The mischief rule."
+    },
+    {
+     "name": "Bengal Immunity Co. v. State of Bihar (1955)",
+     "point": "The mischief rule applied in India."
+    },
+    {
+     "name": "Commissioner of Customs v. Dilip Kumar & Co. (2018)",
+     "point": "Doubt in a tax exemption goes in favour of the Revenue."
+    },
+    {
+     "name": "Maxims to know",
+     "point": "Ejusdem generis, noscitur a sociis, expressio unius est exclusio alterius, ut res magis valeat quam pereat."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is ejusdem generis?"
+    },
+    {
+     "kind": "short",
+     "text": "What is the golden rule?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain the mischief rule with cases."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss internal and external aids to interpretation."
+    },
+    {
+     "kind": "problem",
+     "text": "A rule bans 'cars, vans and other vehicles' from a park. Does it ban a child's bicycle?"
+    }
+   ]
+  },
+  {
+   "id": "land-laws",
+   "title": "Land Laws",
+   "subtitle": "Telangana",
+   "about": "Land records, reforms, acquisition, ceiling and restricted transfers, with a Telangana focus.",
+   "update": "The syllabus names the 2020 Telangana Act on pattadar passbooks. It was replaced in 2025 by the Telangana Bhu Bharati (Record of Rights in Land) Act, 2025. An amendment bill was passed in December 2026, so check the current text before your exam.",
+   "units": [
+    {
+     "title": "Ownership and records",
+     "text": "Eminent domain lets the State take land for a public purpose by law and on paying for it (Article 300A). Escheat and bona vacantia give ownerless property to the State (Article 296). In the Torrens system the State guarantees title; Indian land records mostly give only presumptive proof."
+    },
+    {
+     "title": "Land reforms and tenancy",
+     "text": "Learn the Zamindari, Ryotwari and Mahalwari systems and the abolition of intermediaries, jagirs and inams. Articles 31A and 31B with the Ninth Schedule protected these laws. Tenancy laws gave protected tenants ownership rights."
+    },
+    {
+     "title": "Land acquisition",
+     "text": "The Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013: social impact assessment, consent of 80% for private companies and 70% for public-private projects, preliminary notification (Section 11), declaration (19) and award (23)."
+    },
+    {
+     "title": "Ceiling and forest rights",
+     "text": "The 1973 Telangana ceiling law limits agricultural holdings in 'standard holdings' and vests the surplus in the State. The Forest Rights Act, 2006 recognises individual and community rights, with the Gram Sabha starting the process."
+    },
+    {
+     "title": "Restrictions on transfer",
+     "text": "The Scheduled Areas Land Transfer Regulation, 1959 (as amended in 1970) bars transfers to non-tribals in Scheduled Areas. The Assigned Lands Act, 1977 bars transfer of land assigned to the landless poor."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Samatha v. State of Andhra Pradesh (1997)",
+     "point": "Government land in Scheduled Areas cannot be leased to non-tribals for mining."
+    },
+    {
+     "name": "I.R. Coelho v. State of Tamil Nadu (2007)",
+     "point": "Ninth Schedule laws added after 24 April 1973 can be tested against the basic structure."
+    },
+    {
+     "name": "Indore Development Authority v. Manoharlal (2020)",
+     "point": "When old acquisitions lapse under Section 24(2) of the 2013 Act."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is eminent domain?"
+    },
+    {
+     "kind": "short",
+     "text": "Explain escheat and bona vacantia."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the steps in land acquisition under the 2013 Act."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss land transfer restrictions in Scheduled Areas."
+    },
+    {
+     "kind": "problem",
+     "text": "A landless farmer sells land assigned to him by the government. Is the sale valid?"
+    }
+   ]
+  },
+  {
+   "id": "ip",
+   "title": "Intellectual Property Law",
+   "subtitle": null,
+   "about": "Copyright, trade marks, designs and patents, with the main treaties.",
+   "update": null,
+   "units": [
+    {
+     "title": "Overview",
+     "text": "Intellectual property protects creations of the mind. Beyond the main forms, know plant varieties, geographical indications, layout designs, traditional knowledge and the open questions around artificial intelligence."
+    },
+    {
+     "title": "International instruments",
+     "text": "Paris Convention (1883), Berne Convention (1886), Madrid Agreement and Protocol, Patent Cooperation Treaty (1970) and TRIPS (1994), which set minimum standards, national treatment and most-favoured-nation treatment."
+    },
+    {
+     "title": "Copyright",
+     "text": "Protects expression, not ideas. Section 14 lists the rights. Term for literary works: the author's life plus 60 years. Infringement: Section 51. Fair dealing: Section 52. Remedies may be civil, criminal and administrative."
+    },
+    {
+     "title": "Trade marks and designs",
+     "text": "A trade mark must be capable of graphical representation and distinguishing goods. Refusal grounds: Sections 9 and 11. Infringement: Section 29. Passing off protects unregistered marks: goodwill, misrepresentation, damage. Designs last 10 years, extendable by 5."
+    },
+    {
+     "title": "Patents",
+     "text": "An invention must be new, involve an inventive step and be capable of industrial use. Section 3 lists what is not patentable; 3(d) guards against evergreening. Term: 20 years. Compulsory licence: Section 84."
+    }
+   ],
+   "cases": [
+    {
+     "name": "R.G. Anand v. Delux Films (1978)",
+     "point": "No copyright in an idea; the test for copying."
+    },
+    {
+     "name": "Novartis AG v. Union of India (2013)",
+     "point": "Section 3(d) and enhanced efficacy."
+    },
+    {
+     "name": "Cadila Healthcare v. Cadila Pharmaceuticals (2001)",
+     "point": "Stricter test of deceptive similarity for medicines."
+    },
+    {
+     "name": "Eastern Book Company v. D.B. Modak (2007)",
+     "point": "Originality needs some skill and judgement."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is passing off?"
+    },
+    {
+     "kind": "short",
+     "text": "What is the idea and expression divide?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain the requirements of a patentable invention."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss infringement of copyright and its exceptions."
+    },
+    {
+     "kind": "problem",
+     "text": "B sells medicine under a name that sounds like A's registered mark. What can A do?"
+    }
+   ]
+  },
+  {
+   "id": "cpc",
+   "title": "Civil Procedure and Limitation",
+   "subtitle": null,
+   "about": "How a civil suit runs from plaint to execution, and the time limits.",
+   "update": null,
+   "units": [
+    {
+     "title": "Suits and jurisdiction",
+     "text": "Section 9 CPC lets civil courts try all civil suits unless barred. Res sub judice: Section 10. Res judicata: 11. Place of suing: 15 to 20. Parties are in Order I and the framing of suits in Order II."
+    },
+    {
+     "title": "Pleadings",
+     "text": "Plead facts, not law or evidence (Order VI). Amendment: Order VI Rule 17. Plaint: Order VII, rejection in Rule 11. Written statement, set-off and counterclaim: Order VIII, normally within 30 days and up to 90. Section 89 sends disputes to settlement."
+    },
+    {
+     "title": "Hearing to execution",
+     "text": "Ex parte decree and setting it aside: Order IX. Temporary injunction: Order XXXIX, needing a prima facie case, balance of convenience and irreparable injury. Receiver: Order XL. Execution: Order XXI. Decree is defined in Section 2(2)."
+    },
+    {
+     "title": "Special suits and appeals",
+     "text": "Government suits need notice (Section 80). Indigent persons: Order XXXIII. Interpleader: Section 88. First appeal: Section 96. Second appeal: Section 100, only on a substantial question of law. Reference 113, review 114, revision 115."
+    },
+    {
+     "title": "Limitation",
+     "text": "A time-barred suit must be dismissed even if no one pleads it (Section 3, Limitation Act, 1963). Delay in appeals and applications can be condoned for sufficient cause (Section 5). Legal disability: Section 6. Acknowledgment: 18. Part payment: 19."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Salem Advocate Bar Association v. Union of India (2002 and 2005)",
+     "point": "The first judgment upheld the 1999 and 2002 amendments. The second shaped Section 89 and read the 90-day limit for a written statement as directory."
+    },
+    {
+     "name": "Dalpat Kumar v. Prahlad Singh (1992)",
+     "point": "The three tests for a temporary injunction."
+    },
+    {
+     "name": "Collector, Land Acquisition v. Mst. Katiji (1987)",
+     "point": "A liberal view of 'sufficient cause'."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Distinguish res judicata and res sub judice."
+    },
+    {
+     "kind": "short",
+     "text": "Define decree and distinguish it from an order."
+    },
+    {
+     "kind": "long",
+     "text": "When may a plaint be rejected?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain the grounds for a temporary injunction."
+    },
+    {
+     "kind": "problem",
+     "text": "A files an appeal 40 days late because of hospitalisation. What should A do?"
+    }
+   ]
+  },
+  {
+   "id": "bnss",
+   "title": "Criminal Procedure",
+   "subtitle": "BNSS 2023, juvenile justice and probation",
+   "about": "From FIR to appeal under the new procedure law, with the Juvenile Justice and Probation Acts.",
+   "update": "Answer with BNSS sections and give the CrPC number in brackets. The CrPC continues only for proceedings already pending on 1 July 2024.",
+   "units": [
+    {
+     "title": "Courts and basic ideas",
+     "text": "Know cognizable and non-cognizable, bailable and non-bailable offences, and investigation, inquiry and trial. Classes of criminal courts: Section 6 BNSS. Directorate of Prosecution: 20. The Metropolitan Magistrate class has gone."
+    },
+    {
+     "title": "Police powers and arrest",
+     "text": "FIR: Section 173 (154 CrPC), including at any station and by electronic means. Arrest without warrant: 35 (41 CrPC), with notice under 35(3) (41A). Production within 24 hours: 58. Remand: 187 (167 CrPC). Maintenance: 144 (125 CrPC)."
+    },
+    {
+     "title": "Trial and bail",
+     "text": "Charge: Section 234 onwards. Session trial: 248 to 260. Warrant: 261 to 273. Summons: 274 to 282. Summary: 283 to 288. Plea bargaining: 289 to 300. Bail: 478 (bailable), 480 (437 CrPC), anticipatory 482 (438 CrPC), and 483 (439 CrPC)."
+    },
+    {
+     "title": "Judgment, appeal and inherent powers",
+     "text": "Judgment: 392 onwards. Victim compensation: 396. Death sentence confirmation: 407. Appeals: 413 onwards. Revision: 438 and 442. Inherent power of the High Court: 528 (482 CrPC). Trial of a proclaimed offender in absence: 356."
+    },
+    {
+     "title": "Juvenile justice and probation",
+     "text": "Under the Juvenile Justice Act, 2015 a child is under 18. A child of 16 to 18 accused of a heinous offence may be assessed for trial as an adult (Section 15). The Probation of Offenders Act, 1958 allows release after admonition (Section 3) or on good conduct (Section 4)."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Lalita Kumari v. Government of Uttar Pradesh (2013)",
+     "point": "Police must register an FIR when information shows a cognizable offence."
+    },
+    {
+     "name": "Arnesh Kumar v. State of Bihar (2014)",
+     "point": "No automatic arrest where the punishment is up to seven years."
+    },
+    {
+     "name": "State of Haryana v. Bhajan Lal (1992)",
+     "point": "When the High Court may quash an FIR."
+    },
+    {
+     "name": "Sushila Aggarwal v. State (NCT of Delhi) (2020)",
+     "point": "Anticipatory bail need not be limited to a fixed time."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is a zero FIR?"
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish bailable and non-bailable offences."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the rights of an arrested person under the Constitution and the BNSS."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the law on anticipatory bail."
+    },
+    {
+     "kind": "problem",
+     "text": "The police refuse to register an FIR for theft. What steps can the complainant take?"
+    }
+   ]
+  },
+  {
+   "id": "banking",
+   "title": "Banking and Negotiable Instruments",
+   "subtitle": null,
+   "about": "Banker and customer, cheques, bank protection and loan recovery.",
+   "update": null,
+   "units": [
+    {
+     "title": "Banking regulation",
+     "text": "The Banking Regulation Act, 1949 defines banking as accepting deposits from the public for lending or investment, repayable on demand (Section 5(b)). The Reserve Bank licenses and supervises banks."
+    },
+    {
+     "title": "Banker and customer",
+     "text": "The basic relationship is debtor and creditor. It may also be agent and principal, trustee and beneficiary or bailee and bailor. The bank owes secrecy, with exceptions such as legal compulsion and the customer's consent."
+    },
+    {
+     "title": "Negotiable instruments",
+     "text": "Promissory note: Section 4. Bill of exchange: 5. Cheque: 6. Holder: 8. Holder in due course: 9. Crossing: 123 to 131. Dishonour: 138 to 148. Presumptions: 118 and 139. The 2018 amendment added interim compensation (143A) and deposit in appeal (148)."
+    },
+    {
+     "title": "Paying and collecting bankers",
+     "text": "A paying banker is protected for payment in due course (Sections 10, 85 and 128). A collecting banker who acts in good faith and without negligence is protected by Section 131."
+    },
+    {
+     "title": "Security and recovery",
+     "text": "A banker has a general lien (Section 171, Contract Act) and a right of set-off. Know pledge, mortgage, guarantees and letters of credit. Under the SARFAESI Act, 2002 a bank can act after a 60-day notice (Section 13(2)); the borrower goes to the Debts Recovery Tribunal (Section 17)."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Foley v. Hill (1848)",
+     "point": "A banker is a debtor, not a trustee, for deposits."
+    },
+    {
+     "name": "Tournier v. National Provincial Bank (1924)",
+     "point": "The duty of secrecy and its exceptions."
+    },
+    {
+     "name": "Dashrath Rupsingh Rathod v. State of Maharashtra (2014)",
+     "point": "On where to file a cheque case; the 2015 amendment then changed the law."
+    },
+    {
+     "name": "Mardia Chemicals v. Union of India (2004)",
+     "point": "Upheld SARFAESI in the main."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Who is a holder in due course?"
+    },
+    {
+     "kind": "short",
+     "text": "What is the effect of crossing a cheque 'account payee'?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain the ingredients of Section 138."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the statutory protection of a collecting banker."
+    },
+    {
+     "kind": "problem",
+     "text": "A cheque is returned for 'insufficient funds' on 1 June. What must the payee do, and by when?"
+    }
+   ]
+  },
+  {
+   "id": "adr",
+   "title": "Alternative Dispute Resolution",
+   "subtitle": null,
+   "about": "Arbitration, conciliation, mediation and Lok Adalats. Half the marks are for practical work.",
+   "update": "The Mediation Act, 2023 is now part of this subject. It has been brought into force in stages, so check which sections apply. The Arbitration Council of India was still being set up when this was written.",
+   "units": [
+    {
+     "title": "Methods compared",
+     "text": "Negotiation is between the parties. In mediation and conciliation a neutral person helps them settle. In arbitration a neutral person decides. The first two are consensual; an award binds."
+    },
+    {
+     "title": "Arbitration and Conciliation Act, 1996",
+     "text": "Agreement: Section 7. Reference by court: 8. Interim measures: 9 and 17. Appointment: 11. Competence to rule on jurisdiction: 16. Setting aside an award: 34, within three months and a further 30 days. Enforcement: 36. Foreign awards: Part II."
+    },
+    {
+     "title": "Other forums",
+     "text": "Lok Adalat awards are final and count as a civil court decree (Section 21, Legal Services Authorities Act, 1987). Section 89 and Order X Rules 1A to 1C CPC. Pre-institution mediation in commercial cases: Section 12A, Commercial Courts Act, 2015."
+    },
+    {
+     "title": "Practical work",
+     "text": "Under the 2024-25 syllabus: five simulation exercises (20 marks), a court and tribunal observation record (10) and a viva (20). The written paper is 50."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Afcons Infrastructure v. Cherian Varkey Construction (2010)",
+     "point": "Which cases suit Section 89 and how to refer them."
+    },
+    {
+     "name": "BALCO v. Kaiser Aluminium (2012)",
+     "point": "Part I does not apply to arbitrations seated outside India. Since 2015, interim relief under Section 9 is available for them unless the parties agree otherwise."
+    },
+    {
+     "name": "Patil Automation v. Rakheja Engineers (2022)",
+     "point": "Pre-institution mediation is mandatory unless urgent relief is sought."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Distinguish conciliation and arbitration."
+    },
+    {
+     "kind": "short",
+     "text": "What is a Lok Adalat award?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain the grounds for setting aside an arbitral award."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the powers of an arbitral tribunal."
+    },
+    {
+     "kind": "problem",
+     "text": "A sues B despite an arbitration clause. What should B do, and when?"
+    }
+   ]
+  },
+  {
+   "id": "ethics",
+   "title": "Professional Ethics and Accounting",
+   "subtitle": null,
+   "about": "An advocate's duties, misconduct and accounts. Half the marks are for the record and viva.",
+   "update": null,
+   "units": [
+    {
+     "title": "Profession and enrolment",
+     "text": "The Advocates Act, 1961 created State Bar Councils and the Bar Council of India. Enrolment: Section 24. Right to practise: 30. Practice also needs the All India Bar Examination."
+    },
+    {
+     "title": "Duties",
+     "text": "Standards of conduct are in Part VI, Chapter II of the Bar Council of India Rules: duties to the court, client, opponent and colleagues. Advertising and soliciting work are barred (Rule 36). Seven lamps of advocacy: honesty, courage, industry, wit, eloquence, judgement and fellowship."
+    },
+    {
+     "title": "Misconduct",
+     "text": "The State Bar Council's disciplinary committee can reprimand, suspend or remove an advocate (Section 35). Appeals go to the Bar Council of India (37) and then the Supreme Court (38)."
+    },
+    {
+     "title": "Accounts and bar-bench relations",
+     "text": "Keep client money separate and account for it. Know basic books: cash book, ledger and client account. Good bar-bench relations rest on respect, punctuality and fearless but courteous argument."
+    },
+    {
+     "title": "Record and viva",
+     "text": "Under the 2024-25 syllabus: 50 disciplinary committee opinions and 10 Supreme Court judgments in the record (30 marks), and a viva (20)."
+    }
+   ],
+   "cases": [
+    {
+     "name": "V.C. Rangadurai v. D. Gopalan (1979)",
+     "point": "Misconduct towards clients and reformative punishment."
+    },
+    {
+     "name": "Harish Uppal v. Union of India (2002)",
+     "point": "Advocates have no right to strike."
+    },
+    {
+     "name": "Supreme Court Bar Association v. Union of India (1998)",
+     "point": "The Court cannot suspend a licence while punishing contempt."
+    },
+    {
+     "name": "Bar Council of India v. Bonnie Foi Law College (2023)",
+     "point": "Upheld the Bar Council's power to hold the All India Bar Examination."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What are the seven lamps of advocacy?"
+    },
+    {
+     "kind": "short",
+     "text": "Can an advocate advertise?"
+    },
+    {
+     "kind": "long",
+     "text": "Discuss an advocate's duties to the court and the client."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the procedure for dealing with professional misconduct."
+    },
+    {
+     "kind": "problem",
+     "text": "An advocate keeps a client's compensation money for a year. What can the client do?"
+    }
+   ]
+  },
+  {
+   "id": "taxation",
+   "title": "Law of Taxation",
+   "subtitle": null,
+   "about": "Constitutional limits, income tax and GST.",
+   "update": "The Income-tax Act, 2025 applies from 1 April 2026 and uses a single 'tax year' in place of 'previous year' and 'assessment year'. The 1961 Act still governs earlier years. Ask your college which one the exam will test, and learn both terms.",
+   "units": [
+    {
+     "title": "Basis of taxation",
+     "text": "No tax without authority of law (Article 265). A tax is compulsory; a fee is for a service. Agricultural income is left to the States. Residential status decides which income is taxed."
+    },
+    {
+     "title": "Heads of income",
+     "text": "Salaries, house property, business or profession, capital gains and other sources. Know the main deductions under each, and clubbing and set-off of losses in outline."
+    },
+    {
+     "title": "Procedure",
+     "text": "PAN, returns, tax deducted at source, advance tax, assessment, penalties, appeals to the Commissioner (Appeals), the Appellate Tribunal and the High Court, and double tax relief."
+    },
+    {
+     "title": "GST: basics",
+     "text": "GST rests on Articles 246A, 269A and 279A (the GST Council), added by the 101st Amendment, 2016. CGST and SGST apply within a State, IGST between States. The taxable event is supply (Section 7, CGST Act). Composite and mixed supply: Section 8."
+    },
+    {
+     "title": "GST: working",
+     "text": "Input tax credit: Section 16. Registration: 22 to 25. Returns: 37 to 39. Demand: 73, 74 and 74A. Advance ruling: 95 onwards. Appeals: 107 and 112."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Commissioner of Income Tax v. Raja Benoy Kumar Sahas Roy (1957)",
+     "point": "What counts as agricultural income."
+    },
+    {
+     "name": "Vodafone International Holdings v. Union of India (2012)",
+     "point": "Tax planning and indirect transfers; the law was later amended."
+    },
+    {
+     "name": "Union of India v. Mohit Minerals (2022)",
+     "point": "GST Council recommendations are persuasive, not binding."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Distinguish a tax and a fee."
+    },
+    {
+     "kind": "short",
+     "text": "What is input tax credit?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain how residential status affects tax."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the constitutional framework of GST."
+    },
+    {
+     "kind": "problem",
+     "text": "A trader in Hyderabad sells goods to a buyer in Mumbai. Which GST applies?"
+    }
+   ]
+  },
+  {
+   "id": "it-law",
+   "title": "Information Technology Law",
+   "subtitle": null,
+   "about": "Electronic records, e-commerce, intellectual property online, cyber crime and privacy.",
+   "update": "Add two recent changes: electronic evidence is now under Section 63 BSA, and the Digital Personal Data Protection Act, 2023 is being brought into force in stages under rules notified in November 2025.",
+   "units": [
+    {
+     "title": "Cyberspace and jurisdiction",
+     "text": "The internet has no borders, so courts look at where the effect is felt and whether a site targets users there. The IT Act, 2000 reaches offences outside India involving a computer in India (Section 75)."
+    },
+    {
+     "title": "The IT Act",
+     "text": "Electronic records (Section 4) and signatures (5) are recognised. Certifying Authorities issue certificates. Intermediaries have safe harbour if they act on lawful notice (Section 79)."
+    },
+    {
+     "title": "E-commerce",
+     "text": "The UNCITRAL Model Law of 1996 shaped Indian law. Section 10A recognises contracts formed electronically. Know click-wrap, shrink-wrap and browse-wrap terms."
+    },
+    {
+     "title": "Cyber law and intellectual property",
+     "text": "Software is protected mainly by copyright; a computer programme as such is not patentable. Domain names are protected like trade marks, with disputes going to the UDRP or INDRP."
+    },
+    {
+     "title": "Cyber crime and privacy",
+     "text": "Computer damage: 43 with 66. Identity theft: 66C. Cheating by personation: 66D. Privacy: 66E. Cyber terrorism: 66F. Obscene and child sexual material: 67 to 67B. Blocking: 69A. The BNS also covers stalking (78), cheating (318) and organised cyber crime (111)."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Shreya Singhal v. Union of India (2015)",
+     "point": "Struck down Section 66A and read down the intermediary rules."
+    },
+    {
+     "name": "Satyam Infoway v. Siffynet Solutions (2004)",
+     "point": "Domain names get trade mark protection."
+    },
+    {
+     "name": "Banyan Tree Holding v. A. Murali Krishna Reddy (2009)",
+     "point": "The test for jurisdiction over a website."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is safe harbour for intermediaries?"
+    },
+    {
+     "kind": "short",
+     "text": "What is cyber terrorism?"
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the law on cyber crimes in India."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the legal recognition of electronic contracts."
+    },
+    {
+     "kind": "problem",
+     "text": "Someone opens a fake profile in A's name and asks A's friends for money. Which offences apply?"
+    }
+   ]
+  },
+  {
+   "id": "women",
+   "title": "Law Relating to Women and Children",
+   "subtitle": null,
+   "about": "Constitutional equality, family law, offences, workplace rights and international conventions.",
+   "update": "Use the new criminal laws: BNS Sections 63 to 99 for offences against women and children, and Section 144 BNSS for maintenance. Adultery is no longer an offence. Maternity and equal pay rules are now in the Labour Codes.",
+   "units": [
+    {
+     "title": "Constitution and gender justice",
+     "text": "Articles 14, 15(3), 16, 39(a), 39(d), 42 and 51A(e). The 106th Amendment, 2023 reserves one-third of seats for women in the Lok Sabha and Assemblies, to take effect after a census and delimitation."
+    },
+    {
+     "title": "Family law",
+     "text": "Compare marriage, divorce, succession and maintenance across personal laws. Live-in partners can claim under the Domestic Violence Act when the relationship is in the nature of marriage. Article 44 directs the State towards a uniform civil code."
+    },
+    {
+     "title": "Offences",
+     "text": "Rape: 63 and 64. Modesty: 74. Sexual harassment: 75. Disrobing: 76. Voyeurism: 77. Stalking: 78. Dowry death: 80. Cruelty: 85. Acid attack: 124. Presumptions are in Sections 117, 118 and 120 BSA. The POCSO Act, 2012 protects children."
+    },
+    {
+     "title": "Social laws",
+     "text": "Dowry Prohibition Act 1961, Medical Termination of Pregnancy Act 1971 (amended in 2021), the 1994 Act against sex selection, the 1956 Act on immoral traffic, the Domestic Violence Act 2005 and the workplace harassment Act of 2013."
+    },
+    {
+     "title": "Work and international law",
+     "text": "Maternity benefit, equal pay and night work safeguards. CEDAW (1979) and the Convention on the Rights of the Child (1989) bind India."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Vishaka v. State of Rajasthan (1997)",
+     "point": "Guidelines against workplace sexual harassment, later replaced by the 2013 Act."
+    },
+    {
+     "name": "Independent Thought v. Union of India (2017)",
+     "point": "Sex with a wife under 18 is rape."
+    },
+    {
+     "name": "X v. Principal Secretary, Health (2022)",
+     "point": "Unmarried women have equal access to abortion up to 24 weeks in the listed cases."
+    },
+    {
+     "name": "Indra Sarma v. V.K.V. Sarma (2013)",
+     "point": "When a live-in relationship is 'in the nature of marriage'."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is an Internal Committee?"
+    },
+    {
+     "kind": "short",
+     "text": "State the reliefs under the Domestic Violence Act."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss offences against women under the BNS."
+    },
+    {
+     "kind": "long",
+     "text": "Explain how the Constitution protects women."
+    },
+    {
+     "kind": "problem",
+     "text": "A woman working in a ten-person office is harassed by her manager. What can she do?"
+    }
+   ]
+  },
+  {
+   "id": "investments",
+   "title": "Investments and Securities",
+   "subtitle": null,
+   "about": "Issue of shares, stock exchanges, SEBI and foreign exchange.",
+   "update": "A bill introduced in December 2025 proposes one securities code in place of the SCRA, SEBI and Depositories Acts. Check its status before your exam.",
+   "units": [
+    {
+     "title": "Issue of securities",
+     "text": "Public offers need a prospectus under the Companies Act, 2013 and SEBI rules. Know allotment, minimum subscription, private placement, transfer and transmission."
+    },
+    {
+     "title": "Debentures, dividend and loans",
+     "text": "A debenture holder is a creditor. Charges must be registered (Section 77). Dividend is paid from profits (123). Limits on loans and investments: 185 and 186."
+    },
+    {
+     "title": "Securities Contracts (Regulation) Act, 1956",
+     "text": "Stock exchanges must be recognised (Section 4). Listing (Section 21) brings continuing disclosure duties."
+    },
+    {
+     "title": "SEBI Act, 1992",
+     "text": "SEBI protects investors and develops and regulates the market (Section 11). It can investigate, give directions (11B) and impose penalties. Appeals go to the Securities Appellate Tribunal (15T) and then the Supreme Court (15Z)."
+    },
+    {
+     "title": "NBFCs, deposits and foreign exchange",
+     "text": "NBFCs are registered with the Reserve Bank (Section 45-IA, RBI Act) and cannot accept demand deposits. FEMA, 1999 manages foreign exchange through current and capital account rules; its breaches are civil."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Sahara India Real Estate v. SEBI (2012)",
+     "point": "An offer to 50 or more people was a public issue; refund was ordered."
+    },
+    {
+     "name": "SEBI v. Shriram Mutual Fund (2006)",
+     "point": "Intention is not needed for civil penalties."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is listing?"
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish shares and debentures."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the powers and functions of SEBI."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss how the law protects investors."
+    }
+   ]
+  },
+  {
+   "id": "drafting",
+   "title": "Drafting, Pleadings and Conveyancing",
+   "subtitle": null,
+   "about": "A practical paper: 15 pleadings and 15 conveyancing exercises, with a viva.",
+   "update": null,
+   "units": [
+    {
+     "title": "General principles",
+     "text": "Know the facts, the law and the relief before writing. Use short numbered paragraphs, plain words and defined terms. Pleadings go to court; conveyancing creates or transfers rights between parties."
+    },
+    {
+     "title": "Pleadings",
+     "text": "Civil: plaint, written statement, interlocutory application, affidavit, execution petition, appeal. Constitutional: writ petitions under Articles 226 and 32 and public interest petitions. Criminal: complaint, bail application, appeal and revision, now under the BNSS."
+    },
+    {
+     "title": "Conveyancing",
+     "text": "Sale, mortgage, lease, gift, promissory note, power of attorney, will and trust deed. Every deed needs parties, recitals, the operative part, a property schedule, execution and, where required, stamp duty, witnesses and registration."
+    },
+    {
+     "title": "Marks",
+     "text": "Under the 2024-25 syllabus: 45 marks for pleadings, 45 for conveyancing and 10 for the viva."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Order VI and VII CPC",
+     "point": "The rules every plaint must follow."
+    },
+    {
+     "name": "Section 17, Registration Act, 1908",
+     "point": "Documents that must be registered."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is an affidavit?"
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish a sale deed and an agreement to sell."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the essentials of a valid plaint."
+    },
+    {
+     "kind": "long",
+     "text": "Draft a lease deed for a residential flat."
+    },
+    {
+     "kind": "long",
+     "text": "Draft an anticipatory bail application under the BNSS."
+    }
+   ]
+  },
+  {
+   "id": "moot",
+   "title": "Moot Court, Court Visits and Internship",
+   "subtitle": null,
+   "about": "A practical paper on court work.",
+   "update": null,
+   "units": [
+    {
+     "title": "Moot court (30 marks)",
+     "text": "Three moots of 10 marks each: 5 for the written memorial and 5 for oral advocacy. Structure a memorial as jurisdiction, facts, issues, summary of arguments, arguments advanced and prayer."
+    },
+    {
+     "title": "Trial observation (30 marks)",
+     "text": "Observe one civil and one criminal case. Note the court, parties (respect privacy), stage, witnesses, objections and order on each date."
+    },
+    {
+     "title": "Interviews and internship diary (30 marks)",
+     "text": "Record two client interviews (15 marks) and the preparation and filing of a case during an internship of at least 15 days (15 marks), with dates certified by the advocate."
+    },
+    {
+     "title": "Viva (10 marks)",
+     "text": "Be ready to explain what you saw, which section applied and why each step was taken."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Court manners",
+     "point": "Stand when addressing the Bench, say 'Your Lordship' or 'Your Honour' as the court prefers, and never interrupt the judge."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is a memorial?"
+    },
+    {
+     "kind": "short",
+     "text": "What should a court diary contain?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain the stages of a criminal trial you observed."
+    },
+    {
+     "kind": "long",
+     "text": "How would you prepare to interview a client?"
+    }
+   ]
+  },
+  {
+   "id": "insurance",
+   "title": "Law of Insurance",
+   "subtitle": null,
+   "about": "Principles of insurance, and life, marine, fire and liability cover.",
+   "update": "Insurance law was amended at the end of 2025, including higher foreign investment limits. Check the current text of the Insurance Act, 1938 and the IRDA Act, 1999.",
+   "units": [
+    {
+     "title": "Nature of insurance",
+     "text": "Insurance spreads risk for a premium. It is a contract of utmost good faith: both sides must disclose material facts. Most insurance is a contract of indemnity; life insurance is not."
+    },
+    {
+     "title": "Main principles and life insurance",
+     "text": "Insurable interest, indemnity, subrogation, contribution and proximate cause. In life insurance the interest is needed when the policy is taken. A life policy cannot be questioned after three years (Section 45, Insurance Act, 1938). The LIC was set up in 1956."
+    },
+    {
+     "title": "Marine insurance",
+     "text": "The Marine Insurance Act, 1963 covers ship, cargo and freight. Interest must exist at the time of loss. Know voyage, time, valued and floating policies, warranties of seaworthiness and legality, and total and partial loss."
+    },
+    {
+     "title": "Fire and property",
+     "text": "Fire needs actual ignition, by accident from the insured's point of view. Know reinstatement, average, double insurance and reinsurance."
+    },
+    {
+     "title": "Social control",
+     "text": "Third-party motor cover is compulsory (Section 146, Motor Vehicles Act, 1988). The Public Liability Insurance Act, 1991 gives quick relief for hazardous accidents. IRDAI regulates insurers, and the Insurance Ombudsman hears complaints."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Carter v. Boehm (1766)",
+     "point": "Utmost good faith."
+    },
+    {
+     "name": "Castellain v. Preston (1883)",
+     "point": "Indemnity: no profit from a loss."
+    },
+    {
+     "name": "LIC of India v. Asha Goel (2001)",
+     "point": "When a life insurer may refuse a claim for suppression of facts."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is insurable interest?"
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish double insurance and reinsurance."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the principle of utmost good faith."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss subrogation and contribution."
+    },
+    {
+     "kind": "problem",
+     "text": "A does not disclose an earlier heart operation when buying life insurance and dies two years later. Must the insurer pay?"
+    }
+   ]
+  },
+  {
+   "id": "private-intl",
+   "title": "Private International Law",
+   "subtitle": "Conflict of laws",
+   "about": "Which court decides, and which country's law applies, when a case crosses borders.",
+   "update": null,
+   "units": [
+    {
+     "title": "Basic ideas",
+     "text": "Three questions: jurisdiction, choice of law, and recognition of foreign judgments. Characterisation fits the facts into a legal category. Renvoi asks whether 'foreign law' includes its conflict rules."
+    },
+    {
+     "title": "Foreign law and domicile",
+     "text": "Foreign law is proved as a fact, usually by experts. Courts refuse foreign penal and revenue laws and anything against public policy. Domicile may be of origin, of choice (residence plus intention) or of dependence."
+    },
+    {
+     "title": "Marriage and matrimonial causes",
+     "text": "Form is tested by the law of the place of marriage and capacity usually by the law of domicile. Foreign divorces are recognised if they meet Section 13 CPC."
+    },
+    {
+     "title": "Children",
+     "text": "Legitimacy, adoption, guardianship and custody. In custody cases the child's welfare comes first. Inter-country adoption runs through CARA and the 1993 Hague Convention. India has not joined the 1980 Hague Convention on child abduction."
+    },
+    {
+     "title": "Contracts",
+     "text": "The proper law is the one the parties choose or, failing that, the system most closely connected with the contract."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Y. Narasimha Rao v. Y. Venkata Lakshmi (1991)",
+     "point": "When India recognises a foreign divorce."
+    },
+    {
+     "name": "Satya v. Teja Singh (1975)",
+     "point": "A foreign divorce got by fraud is not recognised."
+    },
+    {
+     "name": "National Thermal Power Corporation v. Singer Co. (1992)",
+     "point": "Proper law of the contract and of the arbitration agreement."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is renvoi?"
+    },
+    {
+     "kind": "short",
+     "text": "Explain domicile of choice."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the recognition of foreign divorces in India."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the doctrine of the proper law of contract."
+    },
+    {
+     "kind": "problem",
+     "text": "An Indian couple married in Hyderabad. The husband gets an ex parte divorce in the United States. Is it valid in India?"
+    }
+   ]
+  },
+  {
+   "id": "legislation",
+   "title": "Legislation and Legislative Drafting",
+   "subtitle": null,
+   "about": "Why and how laws are made and written.",
+   "update": null,
+   "units": [
+    {
+     "title": "Purpose and forms",
+     "text": "Legislation is a tool of policy, limited by the Constitution and by what people will accept. Forms include Bills, Acts, Ordinances, Orders, Rules, Regulations and Schedules."
+    },
+    {
+     "title": "Influences",
+     "text": "Public opinion, expert reports, pressure groups and welfare aims shape a law. Bentham's principle of utility is the classic test."
+    },
+    {
+     "title": "Good drafting",
+     "text": "Aim for simplicity, precision, consistency, brevity and fit with existing law. Statutes may amend, consolidate or codify."
+    },
+    {
+     "title": "Process",
+     "text": "Instructions, study of existing law, outline, drafting, consultation, Cabinet approval and the stages in Parliament. Use one word for one meaning and prefer the active voice."
+    },
+    {
+     "title": "Parts of a statute",
+     "text": "Long title, preamble, enacting formula, short title, extent and commencement, definitions, main provisions, administration, penalties, rule-making power, savings and repeal. Know provisos, explanations, deeming fictions, non-obstante and Henry VIII clauses."
+    }
+   ],
+   "cases": [
+    {
+     "name": "In re Delhi Laws Act (1951)",
+     "point": "Limits of delegated power."
+    },
+    {
+     "name": "Vishaka v. State of Rajasthan (1997)",
+     "point": "Courts filling a gap until Parliament legislates."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is a non-obstante clause?"
+    },
+    {
+     "kind": "short",
+     "text": "What is a Henry VIII clause?"
+    },
+    {
+     "kind": "long",
+     "text": "Explain the parts of a statute."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the qualities of good legislative drafting."
+    },
+    {
+     "kind": "long",
+     "text": "Draft a short Bill banning single-use plastic in schools."
+    }
+   ]
+  },
+  {
+   "id": "equity-trusts",
+   "title": "Equity and Trusts",
+   "subtitle": null,
+   "about": "Maxims of equity, the Indian Trusts Act and specific relief.",
+   "update": null,
+   "units": [
+    {
+     "title": "Equity",
+     "text": "Equity grew in the English Court of Chancery to soften the common law. India has no separate equity courts; its rules are built into statutes on trusts, specific relief, contract and property."
+    },
+    {
+     "title": "Maxims, part 1",
+     "text": "Equity will not suffer a wrong to be without a remedy. Equity follows the law. Where equities are equal, the law prevails, and the first in time prevails. He who seeks equity must do equity and come with clean hands."
+    },
+    {
+     "title": "Maxims, part 2",
+     "text": "Delay defeats equity. Equality is equity. Equity looks to the intent, not the form. Equity treats as done what ought to be done. Equity acts in personam."
+    },
+    {
+     "title": "Trusts",
+     "text": "A trust is an obligation attached to ownership, arising from confidence (Section 3, Indian Trusts Act, 1882). It needs intention, purpose, beneficiary and property (Section 6). Trustees' duties: 11 to 20; rights and powers: 31 to 45. The Act covers private trusts only."
+    },
+    {
+     "title": "Specific relief",
+     "text": "Recovery of possession (5 and 6), specific performance (10), rectification (26), rescission (27), cancellation (31), declaration (34) and injunctions (36 to 42) under the Specific Relief Act, 1963."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Keech v. Sandford (1726)",
+     "point": "A trustee must not profit from the trust."
+    },
+    {
+     "name": "Walsh v. Lonsdale (1882)",
+     "point": "Equity treats as done what ought to be done."
+    },
+    {
+     "name": "Knight v. Knight (1840)",
+     "point": "The three certainties of a trust."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "Explain 'he who comes to equity must come with clean hands'."
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish a trust and a contract."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the duties of a trustee."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the maxims of equity with Indian examples."
+    },
+    {
+     "kind": "problem",
+     "text": "A trustee buys the trust property himself at a fair price. Is the sale valid?"
+    }
+   ]
+  },
+  {
+   "id": "insolvency",
+   "title": "Law of Insolvency",
+   "subtitle": null,
+   "about": "The older law for individuals and the Insolvency and Bankruptcy Code for companies.",
+   "update": "The Insolvency and Bankruptcy Code (Amendment) Act, 2026 is being brought into force in stages, with the first provisions from 26 May 2026. It also adds a new process started by creditors; check whether that part is in force yet. These notes give the older text, so check which changes apply. The Code's part on individuals applies so far mainly to personal guarantors of corporate debtors; the older insolvency Acts still cover other individuals.",
+   "units": [
+    {
+     "title": "Concepts",
+     "text": "Insolvency is the inability to pay debts; bankruptcy is the legal status that follows. The Provincial Insolvency Act, 1920 lists acts of insolvency, such as a transfer to defeat creditors (Section 6)."
+    },
+    {
+     "title": "Petition and its effect",
+     "text": "A debtor or creditor may file. Learn admission, the interim receiver, the debtor's duties and how voluntary transfers and preferences can be set aside (Sections 53 and 54 of the 1920 Act)."
+    },
+    {
+     "title": "Adjudication and discharge",
+     "text": "On adjudication the property vests in the court or receiver for the creditors. Know the protection order, proof of debts, annulment and discharge."
+    },
+    {
+     "title": "Corporate insolvency under the Code",
+     "text": "The process starts on a default of at least ₹1 crore (Section 4), by a financial creditor (7), operational creditor (9) or the company (10). Moratorium: 14. Creditors vote on a plan (30), which the Tribunal approves (31). The outer limit is 330 days (12)."
+    },
+    {
+     "title": "Liquidation and appeals",
+     "text": "Order of payment: Section 53. Preferential transactions: 43. Appeals go to the NCLAT (61) and then the Supreme Court (62). Offences: 68 onwards."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Swiss Ribbons v. Union of India (2019)",
+     "point": "Upheld the Code and the difference between financial and operational creditors."
+    },
+    {
+     "name": "Innoventive Industries v. ICICI Bank (2017)",
+     "point": "The Tribunal looks only at whether there is a debt and a default."
+    },
+    {
+     "name": "Committee of Creditors of Essar Steel v. Satish Kumar Gupta (2019)",
+     "point": "The creditors' commercial wisdom prevails."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is a moratorium?"
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish financial and operational creditors."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the corporate insolvency resolution process."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the order of distribution of assets."
+    },
+    {
+     "kind": "problem",
+     "text": "A supplier is owed ₹40 lakh by a company. Can it start insolvency proceedings?"
+    }
+   ]
+  },
+  {
+   "id": "ihl",
+   "title": "International Humanitarian Law",
+   "subtitle": null,
+   "about": "The law that limits suffering in war.",
+   "update": null,
+   "units": [
+    {
+     "title": "Introduction",
+     "text": "International humanitarian law applies in armed conflict whatever its cause (jus in bello), unlike the law on going to war (jus ad bellum). It works alongside human rights law. Its roots are Dunant, the Red Cross and the 1864 Geneva Convention."
+    },
+    {
+     "title": "Conduct of hostilities",
+     "text": "Four rules: distinction, proportionality, military necessity and precautions. Indiscriminate attacks and weapons causing unnecessary suffering are banned."
+    },
+    {
+     "title": "Protected persons and property",
+     "text": "The four Geneva Conventions of 1949 protect the wounded and sick on land, those at sea, prisoners of war and civilians. Common Article 3 covers internal conflicts. Cultural property is protected by the 1954 Hague Convention."
+    },
+    {
+     "title": "Implementation",
+     "text": "States must spread the law and punish grave breaches. The Red Cross (ICRC), protecting powers and war crimes courts help enforce it. India's law is the Geneva Conventions Act, 1960."
+    },
+    {
+     "title": "Refugees and India",
+     "text": "A refugee has a well-founded fear of persecution (1951 Convention). India has not joined it or the 1967 Protocol, but Article 21 protects everyone in India."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Nuremberg Trials (1945 to 1946)",
+     "point": "Individuals are answerable for war crimes."
+    },
+    {
+     "name": "Prosecutor v. Tadic (1995)",
+     "point": "War crimes can be committed in internal conflicts."
+    },
+    {
+     "name": "Nuclear Weapons Advisory Opinion (1996)",
+     "point": "The basic principles apply to all weapons."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is Common Article 3?"
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish jus ad bellum and jus in bello."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the principle of distinction."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the protection given to prisoners of war."
+    }
+   ]
+  },
+  {
+   "id": "citizenship",
+   "title": "Citizenship and Emigration Law",
+   "subtitle": null,
+   "about": "Who is a citizen, theories of citizenship, and crossing borders.",
+   "update": "The Immigration and Foreigners Act, 2025 came into force in September 2025 and replaced the Foreigners Act, 1946, the 1920 passport entry law and the 1939 registration law.",
+   "units": [
+    {
+     "title": "Nature of citizenship",
+     "text": "Separate citizenship, nationality and domicile. India does not allow dual citizenship; an Overseas Citizen of India card gives limited rights. The 2019 amendment eased naturalisation for six communities from three countries who entered by 31 December 2014."
+    },
+    {
+     "title": "History",
+     "text": "Citizenship moved from the Greek city and Roman status to the nation state. Articles 5 to 11 fixed citizenship at commencement, shaped by Partition."
+    },
+    {
+     "title": "Theories",
+     "text": "Civic republican (duty and participation), liberal (individual rights), communitarian (membership), sociological and multicultural."
+    },
+    {
+     "title": "Citizenship Act, 1955",
+     "text": "Birth (Section 3), descent (4), registration (5), naturalisation (6) and incorporation of territory (7). Loss: renunciation (8), termination (9) and deprivation (10)."
+    },
+    {
+     "title": "Emigration and foreigners",
+     "text": "Passports Act 1967, Emigration Act 1983, visas, refugees, asylum, extradition (1962 Act), deportation and statelessness. Travel abroad is part of personal liberty."
+    }
+   ],
+   "cases": [
+    {
+     "name": "Maneka Gandhi v. Union of India (1978)",
+     "point": "The right to travel abroad falls in Article 21."
+    },
+    {
+     "name": "Sarbananda Sonowal v. Union of India (2005)",
+     "point": "Struck down the 1983 Act on illegal migrants."
+    },
+    {
+     "name": "In re Section 6A of the Citizenship Act (2024)",
+     "point": "Upheld the special provision for Assam by a majority."
+    }
+   ],
+   "questions": [
+    {
+     "kind": "short",
+     "text": "What is an Overseas Citizen of India?"
+    },
+    {
+     "kind": "short",
+     "text": "Distinguish domicile and citizenship."
+    },
+    {
+     "kind": "long",
+     "text": "Explain the modes of acquiring and losing Indian citizenship."
+    },
+    {
+     "kind": "long",
+     "text": "Discuss the legal position of refugees in India."
+    }
+   ]
+  }
+ ]
+}

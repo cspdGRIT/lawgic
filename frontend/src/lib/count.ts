@@ -6,7 +6,7 @@ const COUNTED = 'lawgic:counted'
 const SKIP = 'lawgic:no-count'
 
 const PAGES: [string, string][] = [
-  ['/cheque-bounce', 'cheque-bounce'], ['/sections', 'sections'], ['/rights', 'rights'], ['/register', 'register'],
+  ['/cheque-bounce', 'cheque-bounce'], ['/sections', 'sections'], ['/rights', 'rights'], ['/law-students', 'law-students'], ['/register', 'register'],
 ]
 
 export function countOnce(event: string) {

@@ -19,7 +19,7 @@ INDIA = timezone(timedelta(hours=5, minutes=30))
 
 # "visit" is one browser tab arriving. The rest are public pages opened in that tab, and
 # cheque-dates is someone entering a date in the calculator (the date itself isn't sent).
-Event = Literal["visit", "home", "cheque-bounce", "cheque-dates", "sections", "rights", "register"]
+Event = Literal["visit", "home", "cheque-bounce", "cheque-dates", "sections", "rights", "law-students", "register"]
 
 
 def india_today() -> date:

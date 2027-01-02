@@ -10,7 +10,7 @@ from app.core.config import settings
 from app.core.database import create_tables
 from app.core.limiter import limiter
 from app.core.scheduler import start_scheduler, stop_scheduler
-from app.api.v1 import access, admin, auth, cases, documents, invites, issues, lawyers, legal_aid, research, chat, education, payments, stats
+from app.api.v1 import access, admin, auth, cases, documents, invites, issues, lawyers, legal_aid, research, chat, education, payments, stats, study
 
 
 @asynccontextmanager
@@ -61,6 +61,7 @@ app.include_router(legal_aid.router, prefix="/api/v1/legal-aid", tags=["Free Leg
 app.include_router(research.router, prefix="/api/v1/research", tags=["Research"])
 app.include_router(chat.router, prefix="/api/v1/chat", tags=["Chat"])
 app.include_router(education.router, prefix="/api/v1/education", tags=["Education"])
+app.include_router(study.router, prefix="/api/v1/study", tags=["Law Students"])
 app.include_router(stats.router, prefix="/api/v1/stats", tags=["Visit Counts"])
 app.include_router(payments.router, prefix="/api/v1/payments", tags=["Payments"])
 

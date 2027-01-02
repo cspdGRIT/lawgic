@@ -228,6 +228,19 @@ export const educationAPI = {
     api.post(`/api/v1/education/courses/${id}/quiz/submit`, { answers }).then((r) => r.data),
 };
 
+export interface StudySource {
+  subject: string;
+  title: string;
+  unit: number;
+  unit_title: string;
+}
+
+export const studyAPI = {
+  ask: (data: {
+    question: string; subject?: string; history: { role: string; content: string }[]; use_credit: boolean;
+  }): Promise<{ answer: string; sources: StudySource[] }> => api.post('/api/v1/study/ask', data).then((r) => r.data),
+};
+
 export const chatAPI = {
   message: (data: unknown) => api.post('/api/v1/chat/message', data).then((r) => r.data),
   history: (sessionId: string) => api.get(`/api/v1/chat/history/${sessionId}`).then((r) => r.data),

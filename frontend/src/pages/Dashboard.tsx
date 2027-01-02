@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { useMemo } from 'react'
 import {
-  BookOpen, BookOpenCheck, BriefcaseBusiness, Compass, FileText, GraduationCap, HeartHandshake, Info, MessageCircle, Scale, Search, UserCheck, type LucideIcon,
+  BookOpen, BookOpenCheck, BriefcaseBusiness, Compass, FileText, GraduationCap, Library, HeartHandshake, Info, MessageCircle, Scale, Search, UserCheck, type LucideIcon,
 } from 'lucide-react'
 import { useAuthStore } from '../store'
 import { casesAPI, documentsAPI, paymentsAPI } from '../lib/api'
@@ -21,6 +21,7 @@ const QUICK_ACTIONS: { label: string; icon: LucideIcon; href: string; desc: stri
   { label: 'Legal Research', icon: Search, href: '/research', feature: 'research', desc: 'Search statutes & cases' },
   { label: 'Free Legal Aid Check', icon: HeartHandshake, href: '/legal-aid-check', desc: 'See if NALSA covers you free', roles: ['client'] },
   { label: 'Learn Law', icon: GraduationCap, href: '/education', desc: '10 courses on Indian law' },
+  { label: 'Law Students', icon: Library, href: '/law-students', desc: 'Notes for the 3-year LL.B.' },
   { label: 'Know Your Rights', icon: BookOpen, href: '/rights', desc: 'Shareable rights guides' },
 ]
 
