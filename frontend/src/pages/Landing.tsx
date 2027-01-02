@@ -387,6 +387,7 @@ export default function Landing() {
           <div className="flex flex-wrap justify-center items-center gap-4">
             <a href="mailto:legala1.associates@gmail.com" className="hover:text-white transition-colors">Contact us</a>
             <Link to="/cheque-bounce" className="hover:text-white transition-colors">Cheque bounce kit</Link>
+            <Link to="/law-students" className="hover:text-white transition-colors">Law students</Link>
             <Link to="/sections" className="hover:text-white transition-colors">Old and new sections</Link>
             <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>

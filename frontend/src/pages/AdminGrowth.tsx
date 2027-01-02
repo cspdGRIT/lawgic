@@ -21,6 +21,7 @@ const PAGES: [string, string][] = [
   ['cheque-dates', 'Entered a date in the cheque calculator'],
   ['sections', 'Old and new sections'],
   ['rights', 'Know your rights'],
+  ['law-students', 'Law students'],
   ['register', 'Create account page'],
 ]
 

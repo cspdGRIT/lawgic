@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { LayoutDashboard, Compass, Bot, Scale, FileText, Users, Search, GraduationCap, LogOut, CreditCard, Zap, ShieldCheck, HeartHandshake, BookOpenCheck, ArrowLeftRight, CalendarClock, UserPlus, TrendingUp } from 'lucide-react'
+import { LayoutDashboard, Compass, Bot, Scale, FileText, Users, Search, GraduationCap, LogOut, CreditCard, Zap, ShieldCheck, HeartHandshake, BookOpenCheck, ArrowLeftRight, CalendarClock, UserPlus, TrendingUp, Library } from 'lucide-react'
 import { useAppStore } from '../../store';
 import { paymentsAPI, authAPI } from '../../lib/api';
 import { useAccess, usePendingRequests } from '../../lib/features';
@@ -24,6 +24,7 @@ const navItems = [
   { to: '/lawyers', feature: 'lawyer_matches', icon: Users, label: 'Find Lawyers', roles: ['client'] },
   { to: '/research', feature: 'research', icon: Search, label: 'Legal Research' },
   { to: '/education', icon: GraduationCap, label: 'Education' },
+  { to: '/law-students', icon: Library, label: 'Law Students', badge: 'New' },
   { to: '/rights', icon: BookOpenCheck, label: 'Know Your Rights' },
   { to: '/cheque-bounce', icon: CalendarClock, label: 'Cheque Bounce Kit' },
   { to: '/sections', icon: ArrowLeftRight, label: 'Old & New Sections' },
