@@ -309,7 +309,235 @@
      "kind": "problem",
      "text": "A, aged 17, mortgages his house to B and receives ₹5 lakh. B sues on the mortgage. Advise B."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Mar 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract1.html"
+     },
+     {
+      "when": "Apr 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract1.html"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract1.html"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract1.html"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract1.html"
+     },
+     {
+      "when": "Jun 2018",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Aug 2018",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Feb 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Aug 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Feb 2020",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract1.html"
+     },
+     {
+      "when": "Sep 2021",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Dec 2021",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "May 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Nov 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Aug 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Apr 2024",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Quasi-contracts, finder and quantum meruit",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+     },
+     {
+      "topic": "Damages and remedies for breach",
+      "unit": 4,
+      "asked": [0, 1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+     },
+     {
+      "topic": "Injunctions, declaratory and other relief",
+      "unit": 5,
+      "asked": [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17]
+     },
+     {
+      "topic": "Modes of discharge of contract",
+      "unit": 3,
+      "asked": [0, 1, 2, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+     },
+     {
+      "topic": "Specific performance of contracts",
+      "unit": 5,
+      "asked": [1, 2, 4, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+     },
+     {
+      "topic": "Essentials of a valid contract",
+      "unit": 1,
+      "asked": [0, 2, 3, 6, 7, 9, 10, 11, 12, 13, 16, 17]
+     },
+     {
+      "topic": "Capacity of parties and minor's agreements",
+      "unit": 2,
+      "asked": [0, 2, 3, 4, 6, 8, 9, 12, 13, 15, 16, 17]
+     },
+     {
+      "topic": "Consideration and its exceptions",
+      "unit": 1,
+      "asked": [1, 3, 5, 6, 9, 10, 11, 13, 14, 15, 17]
+     },
+     {
+      "topic": "Communication, revocation and lapse of offer",
+      "unit": 1,
+      "asked": [2, 3, 4, 5, 7, 11, 12, 14, 15, 17]
+     },
+     {
+      "topic": "Privity of contract",
+      "unit": 1,
+      "asked": [2, 4, 6, 7, 8, 9, 12, 15, 16, 17]
+     },
+     {
+      "topic": "Frustration and impossibility of performance",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 7, 10, 11, 13, 14, 16]
+     },
+     {
+      "topic": "Unlawful object and public policy",
+      "unit": 2,
+      "asked": [1, 2, 4, 5, 6, 11, 15, 16, 17]
+     },
+     {
+      "topic": "Contingent contracts",
+      "unit": 3,
+      "asked": [0, 5, 7, 8, 10, 12, 13, 16, 17]
+     },
+     {
+      "topic": "Standard form contracts",
+      "unit": 1,
+      "asked": [2, 4, 6, 10, 12, 14, 15, 17]
+     },
+     {
+      "topic": "Coercion and threats",
+      "unit": 2,
+      "asked": [2, 3, 5, 9, 10, 11, 15, 17]
+     },
+     {
+      "topic": "Anticipatory breach",
+      "unit": 3,
+      "asked": [2, 3, 4, 6, 8, 15, 17]
+     },
+     {
+      "topic": "Performance, appropriation and joint promises",
+      "unit": 3,
+      "asked": [5, 6, 7, 9, 10, 11, 14]
+     },
+     {
+      "topic": "Fraud, misrepresentation and silence",
+      "unit": 2,
+      "asked": [1, 2, 3, 4, 9, 11, 13]
+     },
+     {
+      "topic": "Free consent",
+      "unit": 2,
+      "asked": [1, 7, 8, 14, 16, 17]
+     },
+     {
+      "topic": "Wagering agreements",
+      "unit": 2,
+      "asked": [0, 4, 8, 9, 15, 17]
+     },
+     {
+      "topic": "Void, voidable and uncertain agreements",
+      "unit": 2,
+      "asked": [1, 2, 5, 6, 14, 16]
+     },
+     {
+      "topic": "Undue influence",
+      "unit": 2,
+      "asked": [3, 6, 10, 12, 13, 15]
+     },
+     {
+      "topic": "Mistake of fact",
+      "unit": 2,
+      "asked": [0, 1, 5, 6, 12, 15]
+     },
+     {
+      "topic": "Intention to create legal relations",
+      "unit": 1,
+      "asked": [0, 8, 10, 14, 16]
+     },
+     {
+      "topic": "Kinds and essentials of offer",
+      "unit": 1,
+      "asked": [5, 6, 10, 13, 15]
+     },
+     {
+      "topic": "Agreements in restraint of trade",
+      "unit": 2,
+      "asked": [1, 7, 8, 10, 15]
+     },
+     {
+      "topic": "Counter offer",
+      "unit": 1,
+      "asked": [7, 13, 15, 16]
+     },
+     {
+      "topic": "Valid acceptance",
+      "unit": 1,
+      "asked": [3, 4, 15, 16]
+     },
+     {
+      "topic": "Cross offers",
+      "unit": 1,
+      "asked": [4, 9, 12, 15]
+     },
+     {
+      "topic": "Gratuitous promises and donations",
+      "unit": 1,
+      "asked": [1, 2, 5, 7]
+     }
+    ]
+   }
   },
   {
    "id": "family-1",
@@ -378,7 +606,239 @@
      "kind": "problem",
      "text": "H dies without a will, leaving his mother, widow, one son and one daughter. Divide his separate property."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Apr 2010",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_88.html"
+     },
+     {
+      "when": "Mar 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_88.html"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_88.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_88.html"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_88.html"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_88.html"
+     },
+     {
+      "when": "Aug 2018",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Feb 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Aug 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Feb 2020",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Sep 2021",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Dec 2021",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Jun 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Nov 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Aug 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Apr 2024",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Grounds of divorce",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+     },
+     {
+      "topic": "Maintenance and alimony",
+      "unit": 3,
+      "asked": [0, 1, 2, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 17, 18]
+     },
+     {
+      "topic": "Guardianship of Hindu minors",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17]
+     },
+     {
+      "topic": "Requisites and effects of adoption",
+      "unit": 4,
+      "asked": [0, 3, 4, 6, 7, 8, 9, 11, 12, 13, 15, 16, 17, 18]
+     },
+     {
+      "topic": "Monogamy, polygamy and bigamy",
+      "unit": 2,
+      "asked": [1, 2, 3, 5, 6, 7, 8, 11, 12, 13, 14, 16, 18]
+     },
+     {
+      "topic": "Partition and notional partition",
+      "unit": 1,
+      "asked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 17, 18]
+     },
+     {
+      "topic": "Conditions of a valid Hindu marriage",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 6, 10, 11, 13, 15, 17, 18]
+     },
+     {
+      "topic": "Mitakshara and Dayabhaga schools",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4, 10, 11, 12, 15, 17, 18]
+     },
+     {
+      "topic": "Karta and alienation of property",
+      "unit": 1,
+      "asked": [2, 4, 5, 6, 8, 9, 11, 14, 15, 17, 18]
+     },
+     {
+      "topic": "Ceremonies and registration of marriage",
+      "unit": 2,
+      "asked": [1, 4, 5, 6, 7, 8, 9, 12, 13, 15, 18]
+     },
+     {
+      "topic": "Joint Hindu family and coparcenary",
+      "unit": 1,
+      "asked": [2, 3, 6, 10, 13, 14, 15, 16, 17, 18]
+     },
+     {
+      "topic": "Void and voidable marriages",
+      "unit": 2,
+      "asked": [5, 6, 7, 8, 11, 14, 15, 16, 17, 18]
+     },
+     {
+      "topic": "Succession to a Hindu male",
+      "unit": 5,
+      "asked": [1, 2, 4, 5, 8, 9, 11, 14, 16, 18]
+     },
+     {
+      "topic": "Judicial separation",
+      "unit": 3,
+      "asked": [0, 3, 5, 6, 10, 13, 14, 15, 18]
+     },
+     {
+      "topic": "Sources of Hindu law",
+      "unit": 1,
+      "asked": [1, 3, 4, 7, 9, 14, 16, 18]
+     },
+     {
+      "topic": "Nature and importance of Hindu marriage",
+      "unit": 2,
+      "asked": [0, 5, 8, 11, 13, 14, 16, 18]
+     },
+     {
+      "topic": "Restitution of conjugal rights",
+      "unit": 3,
+      "asked": [1, 4, 10, 11, 12, 15, 16, 18]
+     },
+     {
+      "topic": "Child marriage and option of puberty",
+      "unit": 2,
+      "asked": [2, 5, 6, 13, 15, 17, 18]
+     },
+     {
+      "topic": "Pious obligation",
+      "unit": 1,
+      "asked": [2, 4, 5, 7, 8, 13, 17]
+     },
+     {
+      "topic": "Women's property rights",
+      "unit": 5,
+      "asked": [3, 4, 6, 7, 10, 11, 15]
+     },
+     {
+      "topic": "Divorce by mutual consent",
+      "unit": 3,
+      "asked": [0, 1, 8, 9, 16, 17]
+     },
+     {
+      "topic": "Daughters' rights and the 2005 amendment",
+      "unit": 5,
+      "asked": [0, 2, 3, 9, 10, 17]
+     },
+     {
+      "topic": "Family courts and conciliation",
+      "unit": 3,
+      "asked": [0, 4, 7, 12, 13, 16]
+     },
+     {
+      "topic": "Disqualification of murderer heir",
+      "unit": 5,
+      "asked": [1, 3, 6, 7, 18]
+     },
+     {
+      "topic": "Succession to a Hindu female",
+      "unit": 5,
+      "asked": [8, 9, 12, 18]
+     },
+     {
+      "topic": "Custody of children",
+      "unit": 4,
+      "asked": [5, 6, 7, 12]
+     },
+     {
+      "topic": "Who is a Hindu",
+      "unit": 1,
+      "asked": [0, 1, 8, 11]
+     },
+     {
+      "topic": "Dwelling house and unborn heirs",
+      "unit": 5,
+      "asked": [2, 3, 18]
+     },
+     {
+      "topic": "Factum valet",
+      "unit": 2,
+      "asked": [3, 10, 13]
+     },
+     {
+      "topic": "Special Marriage Act",
+      "unit": 2,
+      "asked": [16, 18]
+     }
+    ]
+   }
   },
   {
    "id": "constitution-1",
@@ -447,7 +907,255 @@
      "kind": "problem",
      "text": "A State law bans all public meetings in a city for one year. A citizens' group challenges it. Decide."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "Jan 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "Jun 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "Feb 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "Aug 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "Aug 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "Apr 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/constitution.html"
+     },
+     {
+      "when": "Aug 2018",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Feb 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Aug 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Feb 2020",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Sep 2021",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Dec 2021",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Jun 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Nov 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Aug 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Apr 2024",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Directive Principles and Fundamental Rights",
+      "unit": 5,
+      "asked": [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22]
+     },
+     {
+      "topic": "Citizenship",
+      "unit": 2,
+      "asked": [0, 2, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20, 22]
+     },
+     {
+      "topic": "Arrest, detention and speedy trial",
+      "unit": 3,
+      "asked": [0, 1, 4, 6, 7, 8, 10, 11, 14, 16, 17, 18, 19, 20, 21, 22]
+     },
+     {
+      "topic": "Preamble and its ideals",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 5, 7, 9, 10, 11, 13, 16, 17, 20, 21, 22]
+     },
+     {
+      "topic": "Fundamental duties",
+      "unit": 5,
+      "asked": [0, 2, 3, 5, 8, 9, 10, 11, 12, 17, 18, 19, 20, 21, 22]
+     },
+     {
+      "topic": "Equality, classification and protective discrimination",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 4, 7, 8, 9, 12, 16, 17, 20, 22]
+     },
+     {
+      "topic": "Right to life and personal liberty",
+      "unit": 3,
+      "asked": [2, 3, 5, 6, 7, 11, 15, 16, 17, 18, 20, 21, 22]
+     },
+     {
+      "topic": "Government of India Acts 1919 and 1935",
+      "unit": 1,
+      "asked": [0, 5, 6, 7, 8, 9, 10, 12, 13, 15, 17, 18, 20]
+     },
+     {
+      "topic": "Freedom of speech and expression",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 4, 5, 7, 14, 18, 19, 20, 22]
+     },
+     {
+      "topic": "Article 32, writs and public interest litigation",
+      "unit": 4,
+      "asked": [1, 2, 3, 5, 11, 12, 14, 16, 17, 18, 20, 22]
+     },
+     {
+      "topic": "Assembly, association, movement and trade",
+      "unit": 3,
+      "asked": [1, 2, 4, 5, 10, 12, 13, 14, 16, 17, 19, 20]
+     },
+     {
+      "topic": "Constituent Assembly and Drafting Committee",
+      "unit": 1,
+      "asked": [3, 4, 6, 8, 11, 13, 14, 16, 19, 21, 22]
+     },
+     {
+      "topic": "Definition of State under Article 12",
+      "unit": 2,
+      "asked": [1, 2, 4, 6, 9, 12, 13, 18, 19, 20, 22]
+     },
+     {
+      "topic": "Judicial review, eclipse and severability",
+      "unit": 2,
+      "asked": [1, 3, 4, 5, 8, 11, 14, 15, 16, 20, 22]
+     },
+     {
+      "topic": "Double jeopardy",
+      "unit": 3,
+      "asked": [0, 2, 3, 7, 12, 13, 14, 15, 16, 17, 22]
+     },
+     {
+      "topic": "Right to education",
+      "unit": 3,
+      "asked": [1, 2, 6, 8, 9, 10, 11, 12, 18, 19, 22]
+     },
+     {
+      "topic": "Freedom of religion",
+      "unit": 4,
+      "asked": [0, 2, 3, 6, 7, 8, 10, 14, 15, 19, 22]
+     },
+     {
+      "topic": "Uniform Civil Code and personal laws",
+      "unit": 5,
+      "asked": [1, 2, 3, 4, 6, 9, 10, 12, 20, 21, 22]
+     },
+     {
+      "topic": "Meaning and classification of constitutions",
+      "unit": 1,
+      "asked": [1, 9, 10, 12, 13, 15, 17, 18, 20, 21]
+     },
+     {
+      "topic": "Exploitation and child labour",
+      "unit": 4,
+      "asked": [1, 2, 3, 5, 9, 12, 14, 16, 20, 21]
+     },
+     {
+      "topic": "Rule of law and protection against arbitrariness",
+      "unit": 3,
+      "asked": [3, 4, 15, 16, 18, 19, 20, 21, 22]
+     },
+     {
+      "topic": "Right to property, Article 31-B and land acquisition",
+      "unit": 4,
+      "asked": [1, 3, 4, 7, 11, 13, 17, 21, 22]
+     },
+     {
+      "topic": "Ex post facto laws",
+      "unit": 3,
+      "asked": [3, 4, 11, 13, 14, 18, 20, 22]
+     },
+     {
+      "topic": "Environmental protection",
+      "unit": 5,
+      "asked": [2, 5, 7, 9, 14, 20, 22]
+     },
+     {
+      "topic": "Federal and unitary features",
+      "unit": 1,
+      "asked": [0, 4, 6, 7, 8, 14, 18]
+     },
+     {
+      "topic": "Formation of new States",
+      "unit": 2,
+      "asked": [1, 8, 13, 14, 21, 22]
+     },
+     {
+      "topic": "Gender equality and women's rights",
+      "unit": 3,
+      "asked": [8, 12, 14, 15, 20, 22]
+     },
+     {
+      "topic": "Protection against self-incrimination",
+      "unit": 3,
+      "asked": [4, 5, 11, 13, 20, 22]
+     },
+     {
+      "topic": "Cultural rights and minority institutions",
+      "unit": 4,
+      "asked": [14, 16, 17, 18, 19, 22]
+     },
+     {
+      "topic": "Nature and salient features of the Constitution",
+      "unit": 1,
+      "asked": [3, 5, 9, 11, 14, 19]
+     }
+    ]
+   }
   },
   {
    "id": "torts",
@@ -520,7 +1228,251 @@
      "kind": "problem",
      "text": "A snail is found in a soft drink bought by a friend for you. Whom can you sue, and under what law in India today?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_90.html"
+     },
+     {
+      "when": "Feb 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_90.html"
+     },
+     {
+      "when": "Feb 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_90.html"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_90.html"
+     },
+     {
+      "when": "Aug 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_90.html"
+     },
+     {
+      "when": "Mar 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_90.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_90.html"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_90.html"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_90.html"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Jun 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_90.html"
+     },
+     {
+      "when": "Feb 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Jul 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Aug 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Feb 2020",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Sep 2021",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "May 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Nov 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Aug 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Apr 2024",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Vicarious liability and course of employment",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 16, 17, 20, 21]
+     },
+     {
+      "topic": "Nature and elements of tort",
+      "unit": 1,
+      "asked": [1, 4, 5, 6, 7, 8, 9, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21]
+     },
+     {
+      "topic": "Negligence and contributory negligence",
+      "unit": 4,
+      "asked": [1, 2, 4, 6, 7, 8, 11, 13, 14, 16, 17, 18, 19, 20, 21]
+     },
+     {
+      "topic": "General defences and act of God",
+      "unit": 2,
+      "asked": [1, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 16, 20, 21]
+     },
+     {
+      "topic": "State liability and sovereign immunity",
+      "unit": 2,
+      "asked": [1, 3, 5, 6, 7, 8, 10, 11, 14, 17, 18, 19, 20, 21]
+     },
+     {
+      "topic": "Defamation and privilege",
+      "unit": 4,
+      "asked": [0, 1, 3, 4, 5, 7, 9, 10, 11, 12, 15, 16, 19, 21]
+     },
+     {
+      "topic": "Legal damage: injuria and damnum",
+      "unit": 1,
+      "asked": [4, 5, 6, 7, 8, 9, 11, 13, 14, 18, 19, 20, 21]
+     },
+     {
+      "topic": "Assault and battery",
+      "unit": 3,
+      "asked": [4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 18, 20, 21]
+     },
+     {
+      "topic": "Trespass and torts to property",
+      "unit": 3,
+      "asked": [1, 3, 5, 7, 8, 11, 12, 13, 14, 16, 18, 19, 21]
+     },
+     {
+      "topic": "Business torts and misrepresentation",
+      "unit": 3,
+      "asked": [1, 3, 8, 9, 12, 13, 14, 16, 17, 18, 19, 20, 21]
+     },
+     {
+      "topic": "Motor vehicle accidents and claims",
+      "unit": 4,
+      "asked": [0, 2, 3, 4, 7, 8, 11, 12, 15, 17, 20, 21]
+     },
+     {
+      "topic": "Nuisance and abatement",
+      "unit": 3,
+      "asked": [2, 4, 5, 7, 8, 9, 10, 13, 15, 18, 19, 20]
+     },
+     {
+      "topic": "Liability for animals",
+      "unit": 2,
+      "asked": [1, 2, 4, 5, 7, 9, 11, 14, 19, 20, 21]
+     },
+     {
+      "topic": "Fault, motive and malice",
+      "unit": 1,
+      "asked": [5, 7, 8, 11, 16, 17, 18, 19, 20, 21]
+     },
+     {
+      "topic": "Consent as a defence (volenti)",
+      "unit": 2,
+      "asked": [0, 4, 5, 6, 7, 13, 14, 15, 20, 21]
+     },
+     {
+      "topic": "Strict liability and Rylands rule",
+      "unit": 2,
+      "asked": [0, 1, 2, 4, 6, 8, 16, 19, 20, 21]
+     },
+     {
+      "topic": "Absolute liability",
+      "unit": 2,
+      "asked": [2, 5, 7, 12, 13, 15, 18, 19, 20, 21]
+     },
+     {
+      "topic": "Nervous shock and mental distress",
+      "unit": 3,
+      "asked": [0, 4, 10, 12, 13, 14, 17, 19, 20, 21]
+     },
+     {
+      "topic": "Consumers, their rights and consumerism",
+      "unit": 5,
+      "asked": [1, 3, 4, 5, 7, 8, 10, 19, 20, 21]
+     },
+     {
+      "topic": "Joint tortfeasors and capacity of parties",
+      "unit": 2,
+      "asked": [1, 2, 5, 8, 10, 16, 17, 18, 19, 20]
+     },
+     {
+      "topic": "Tort, crime and breach of contract",
+      "unit": 1,
+      "asked": [5, 7, 8, 10, 12, 13, 17, 19, 21]
+     },
+     {
+      "topic": "Consumer commissions and redressal",
+      "unit": 5,
+      "asked": [0, 1, 3, 5, 6, 8, 10, 20, 21]
+     },
+     {
+      "topic": "Judicial and extra-judicial remedies",
+      "unit": 4,
+      "asked": [4, 5, 8, 11, 13, 14, 16, 19, 20]
+     },
+     {
+      "topic": "Discharge of torts and death",
+      "unit": 4,
+      "asked": [5, 7, 9, 12, 13, 16, 17, 19, 20]
+     },
+     {
+      "topic": "Product liability and deficient service",
+      "unit": 5,
+      "asked": [0, 2, 3, 6, 7, 10, 14, 19, 20]
+     },
+     {
+      "topic": "Damages and remoteness of damage",
+      "unit": 4,
+      "asked": [6, 8, 12, 14, 15, 16, 17, 18, 19]
+     },
+     {
+      "topic": "False imprisonment and wrongful restraint",
+      "unit": 3,
+      "asked": [2, 5, 7, 8, 10, 11, 15, 19]
+     },
+     {
+      "topic": "Professional and medical negligence",
+      "unit": 4,
+      "asked": [1, 4, 5, 10, 16, 18, 21]
+     },
+     {
+      "topic": "Malicious prosecution",
+      "unit": 3,
+      "asked": [3, 5, 7, 13, 17, 20]
+     },
+     {
+      "topic": "Occupier's liability",
+      "unit": 3,
+      "asked": [0, 8, 12, 14, 15]
+     }
+    ]
+   }
   },
   {
    "id": "environment",
@@ -589,7 +1541,235 @@
      "kind": "problem",
      "text": "A factory releases untreated waste into a village lake. What remedies do the villagers have?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/environment.html"
+     },
+     {
+      "when": "Mar 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/environment.html"
+     },
+     {
+      "when": "Apr 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/environment.html"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/environment.html"
+     },
+     {
+      "when": "Feb 2018",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Jun 2018",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Aug 2018",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Aug 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Feb 2020",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Sep 2021",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Dec 2021",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "May 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Nov 2022",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Aug 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Apr 2024",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Ecology, ecosystems and the biosphere",
+      "unit": 1,
+      "asked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17]
+     },
+     {
+      "topic": "Nuisance, trespass, negligence and common law remedies",
+      "unit": 2,
+      "asked": [0, 2, 3, 4, 6, 9, 10, 12, 13, 14, 15, 16, 17]
+     },
+     {
+      "topic": "Sustainable development and polluter pays principle",
+      "unit": 5,
+      "asked": [1, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 15, 17]
+     },
+     {
+      "topic": "Strict, absolute and corporate liability",
+      "unit": 2,
+      "asked": [0, 1, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16]
+     },
+     {
+      "topic": "Ozone layer depletion",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4, 6, 7, 9, 10, 12, 14, 15]
+     },
+     {
+      "topic": "Wildlife, biodiversity and sanctuaries",
+      "unit": 3,
+      "asked": [0, 2, 3, 4, 7, 9, 10, 11, 12, 15, 16]
+     },
+     {
+      "topic": "Global warming, climate change and acid rain",
+      "unit": 1,
+      "asked": [1, 2, 3, 4, 6, 8, 12, 13, 16, 17]
+     },
+     {
+      "topic": "UNEP, international regime and transboundary pollution",
+      "unit": 5,
+      "asked": [0, 2, 3, 6, 7, 8, 10, 12, 13, 14]
+     },
+     {
+      "topic": "Forest conservation",
+      "unit": 3,
+      "asked": [0, 4, 9, 10, 13, 14, 15, 16, 17]
+     },
+     {
+      "topic": "Right to health and a wholesome environment",
+      "unit": 4,
+      "asked": [0, 2, 4, 5, 11, 13, 14, 15, 16]
+     },
+     {
+      "topic": "National Green Tribunal and earlier tribunals",
+      "unit": 3,
+      "asked": [0, 1, 4, 5, 8, 10, 12, 14, 15]
+     },
+     {
+      "topic": "Air pollution and the Air Act",
+      "unit": 3,
+      "asked": [0, 2, 3, 5, 7, 8, 12, 13, 14]
+     },
+     {
+      "topic": "Public interest litigation for the environment",
+      "unit": 4,
+      "asked": [1, 2, 3, 7, 8, 9, 10, 11, 14]
+     },
+     {
+      "topic": "Role of the judiciary in environment protection",
+      "unit": 4,
+      "asked": [4, 6, 7, 10, 12, 13, 15, 16]
+     },
+     {
+      "topic": "Meaning and components of environment",
+      "unit": 1,
+      "asked": [2, 5, 6, 7, 9, 10, 11, 14]
+     },
+     {
+      "topic": "Causes and effects of environmental pollution",
+      "unit": 1,
+      "asked": [2, 3, 5, 8, 10, 12, 13, 14]
+     },
+     {
+      "topic": "Noise pollution",
+      "unit": 1,
+      "asked": [1, 2, 3, 8, 10, 11, 17]
+     },
+     {
+      "topic": "Constitutional provisions on environment",
+      "unit": 4,
+      "asked": [0, 2, 3, 11, 14, 16, 17]
+     },
+     {
+      "topic": "Stockholm and Rio declarations",
+      "unit": 5,
+      "asked": [5, 8, 9, 11, 15, 16, 17]
+     },
+     {
+      "topic": "Public trust doctrine and public parks",
+      "unit": 4,
+      "asked": [1, 2, 3, 4, 10, 13, 15]
+     },
+     {
+      "topic": "Criminal law on nuisance and pollution",
+      "unit": 2,
+      "asked": [0, 5, 11, 15, 16, 17]
+     },
+     {
+      "topic": "Municipal duty on drainage and sanitation",
+      "unit": 4,
+      "asked": [5, 7, 8, 9, 16, 17]
+     },
+     {
+      "topic": "Need for and history of environment protection",
+      "unit": 1,
+      "asked": [0, 7, 9, 14, 15, 16]
+     },
+     {
+      "topic": "Coastal zones and coastal ecosystems",
+      "unit": 3,
+      "asked": [1, 4, 8, 12, 13, 16]
+     },
+     {
+      "topic": "Ramsar, Bonn and Nairobi conventions",
+      "unit": 5,
+      "asked": [0, 1, 4, 5, 14, 16]
+     },
+     {
+      "topic": "Environment Protection Act and impact assessment",
+      "unit": 3,
+      "asked": [5, 6, 8, 9, 12, 15]
+     },
+     {
+      "topic": "Water pollution and industrial effluents",
+      "unit": 3,
+      "asked": [0, 4, 11, 13, 16]
+     },
+     {
+      "topic": "Livelihood and trade against pollution control",
+      "unit": 4,
+      "asked": [0, 11, 14]
+     },
+     {
+      "topic": "Public Liability Insurance Act, 1991",
+      "unit": 3,
+      "asked": [1, 8]
+     },
+     {
+      "topic": "Access to information on building licences",
+      "unit": 4,
+      "asked": [6, 7]
+     }
+    ]
+   }
   },
   {
    "id": "legal-history",
@@ -650,7 +1830,126 @@
      "kind": "long",
      "text": "Explain the main features of the Government of India Act, 1935."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jan 2011",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_10.html"
+     },
+     {
+      "when": "Feb 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_10.html"
+     },
+     {
+      "when": "Mar 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_10.html"
+     },
+     {
+      "when": "Jul 2019",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Sep 2021",
+      "url": "https://drive.google.com/file/d/13WjmaGkcvNe1JHwF1ZVyx5EQWTaid5Gt/view"
+     },
+     {
+      "when": "Apr 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     },
+     {
+      "when": "Aug 2023",
+      "url": "https://drive.google.com/file/d/1NcE5DzgN3hGwwDM5Byn6LhE7qNtdTjFd/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Rule of law and separation of powers",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Government of India Act, 1935 and federation",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Administration of justice in the Presidency towns",
+      "unit": 1,
+      "asked": [1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Adalat system and Warren Hastings' reforms",
+      "unit": 1,
+      "asked": [0, 1, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Mofussil civil and criminal courts",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4, 6]
+     },
+     {
+      "topic": "Privy Council",
+      "unit": 2,
+      "asked": [0, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Law commissions, codification and law reform",
+      "unit": 3,
+      "asked": [0, 1, 2, 4, 5, 6]
+     },
+     {
+      "topic": "Government of India Act, 1919 and dyarchy",
+      "unit": 4,
+      "asked": [0, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Development of the legal profession",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Mayor's Courts and the early charters",
+      "unit": 1,
+      "asked": [0, 2, 3, 5, 6]
+     },
+     {
+      "topic": "Dual judicial system",
+      "unit": 2,
+      "asked": [1, 2, 4, 5, 6]
+     },
+     {
+      "topic": "Central legislature and Councils Act, 1861",
+      "unit": 3,
+      "asked": [2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Regulating Act, 1773",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "High Courts and the 1861 Act",
+      "unit": 2,
+      "asked": [0, 3, 4, 6]
+     },
+     {
+      "topic": "Legislative authority of the Company and the 1833 Act",
+      "unit": 3,
+      "asked": [2, 3, 5, 6]
+     },
+     {
+      "topic": "Supreme Court at Calcutta and its conflicts",
+      "unit": 1,
+      "asked": [0, 1, 3, 4]
+     },
+     {
+      "topic": "Enrolment and Legal Practitioners Act, 1853",
+      "unit": 5,
+      "asked": [0, 1, 4]
+     }
+    ]
+   }
   },
   {
    "id": "contract-2",
@@ -715,7 +2014,123 @@
      "kind": "problem",
      "text": "A lends his car to B, who sells it to C, an honest buyer. Who owns the car?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract-law-ii.html"
+     },
+     {
+      "when": "Aug 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract-law-ii.html"
+     },
+     {
+      "when": "Apr 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract-law-ii.html"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract-law-ii.html"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/contract-law-ii.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Bailment: rights and duties",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Unpaid seller's rights",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Contract of indemnity",
+      "unit": 1,
+      "asked": [0, 1, 3, 4]
+     },
+     {
+      "topic": "Discharge and liability of surety",
+      "unit": 1,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Conditions, warranties and caveat emptor",
+      "unit": 3,
+      "asked": [0, 1, 2, 4]
+     },
+     {
+      "topic": "Guarantee: essentials and kinds",
+      "unit": 1,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Sale by a non-owner",
+      "unit": 4,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Lien and finder of lost goods",
+      "unit": 1,
+      "asked": [0, 1, 4]
+     },
+     {
+      "topic": "Agents: kinds, authority and duties",
+      "unit": 2,
+      "asked": [2, 3, 4]
+     },
+     {
+      "topic": "Sale and agreement to sell",
+      "unit": 3,
+      "asked": [0, 2, 4]
+     },
+     {
+      "topic": "Passing of property and delivery",
+      "unit": 4,
+      "asked": [1, 3, 4]
+     },
+     {
+      "topic": "Dissolution of partnership",
+      "unit": 5,
+      "asked": [1, 2, 4]
+     },
+     {
+      "topic": "Ratification of agency",
+      "unit": 2,
+      "asked": [0, 1, 3]
+     },
+     {
+      "topic": "Sub-agents and substituted agents",
+      "unit": 2,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Partners' authority, rights and duties",
+      "unit": 5,
+      "asked": [1, 4]
+     },
+     {
+      "topic": "Kinds of goods and their destruction",
+      "unit": 3,
+      "asked": [0, 3]
+     },
+     {
+      "topic": "Pledge",
+      "unit": 1,
+      "asked": [1, 2]
+     },
+     {
+      "topic": "Registration of partnership firms",
+      "unit": 5,
+      "asked": [1, 2]
+     }
+    ]
+   }
   },
   {
    "id": "family-2",
@@ -784,7 +2199,108 @@
      "kind": "problem",
      "text": "A Sunni man wills half his property to a friend. His heirs object. What can the friend take?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "May 2011",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-family-law-2.html"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-family-law-2.html"
+     },
+     {
+      "when": "Aug 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-family-law-2.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-family-law-2.html"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-family-law-2.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Origin and sources of Muslim law",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Essentials and classification of Muslim marriage",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Dower",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Gifts (hiba)",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Waqf and its administration",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Talaq, khula and mubarat",
+      "unit": 2,
+      "asked": [0, 2, 3, 4]
+     },
+     {
+      "topic": "Wills and bequests",
+      "unit": 3,
+      "asked": [0, 1, 2, 4]
+     },
+     {
+      "topic": "Muslim inheritance and distribution of shares",
+      "unit": 4,
+      "asked": [0, 2, 3, 4]
+     },
+     {
+      "topic": "Puberty, minority and guardianship in marriage",
+      "unit": 1,
+      "asked": [1, 2, 4]
+     },
+     {
+      "topic": "Legitimacy and acknowledgement of paternity",
+      "unit": 3,
+      "asked": [1, 2, 4]
+     },
+     {
+      "topic": "Maintenance of divorced Muslim wife",
+      "unit": 2,
+      "asked": [1, 2, 3]
+     },
+     {
+      "topic": "Special Marriage Act and domicile",
+      "unit": 5,
+      "asked": [0, 1, 3]
+     },
+     {
+      "topic": "Muta marriage",
+      "unit": 1,
+      "asked": [0, 4]
+     },
+     {
+      "topic": "Iddat",
+      "unit": 2,
+      "asked": [0, 3]
+     },
+     {
+      "topic": "Christian divorce and succession",
+      "unit": 5,
+      "asked": [2, 3]
+     }
+    ]
+   }
   },
   {
    "id": "constitution-2",
@@ -853,7 +2369,127 @@
      "kind": "problem",
      "text": "The Governor recommends President's Rule without a floor test. Advise the Chief Minister."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jun 2010",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-constitution-2.html"
+     },
+     {
+      "when": "Sep 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-constitution-2.html"
+     },
+     {
+      "when": "Sep 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-constitution-2.html"
+     },
+     {
+      "when": "Sep 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-constitution-2.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-constitution-2.html"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-constitution-2.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Judicial independence and accountability",
+      "unit": 2,
+      "asked": [0, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Jurisdiction of the Supreme Court and High Courts",
+      "unit": 2,
+      "asked": [0, 1, 3, 4, 5]
+     },
+     {
+      "topic": "Doctrine of pleasure and civil servants' safeguards",
+      "unit": 4,
+      "asked": [0, 1, 2, 4, 5]
+     },
+     {
+      "topic": "National and financial emergency",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 5]
+     },
+     {
+      "topic": "President and Governor: powers and tenure",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Pith and substance, colourable legislation and repugnancy",
+      "unit": 3,
+      "asked": [1, 2, 3, 5]
+     },
+     {
+      "topic": "State liability in tort",
+      "unit": 4,
+      "asked": [0, 2, 3, 5]
+     },
+     {
+      "topic": "Amendment and basic structure",
+      "unit": 5,
+      "asked": [0, 1, 3, 5]
+     },
+     {
+      "topic": "Appointment, transfer and removal of judges",
+      "unit": 2,
+      "asked": [0, 2, 3, 4]
+     },
+     {
+      "topic": "Distribution of legislative powers",
+      "unit": 3,
+      "asked": [0, 1, 2, 4]
+     },
+     {
+      "topic": "Anti-defection law",
+      "unit": 1,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Public Service Commissions and All India Services",
+      "unit": 4,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Legislative privileges",
+      "unit": 1,
+      "asked": [0, 2, 5]
+     },
+     {
+      "topic": "Council of Ministers and collective responsibility",
+      "unit": 1,
+      "asked": [2, 3, 5]
+     },
+     {
+      "topic": "Court of record and contempt",
+      "unit": 2,
+      "asked": [2, 4, 5]
+     },
+     {
+      "topic": "Freedom of trade and commerce",
+      "unit": 4,
+      "asked": [0, 1, 4]
+     },
+     {
+      "topic": "Promissory estoppel",
+      "unit": 4,
+      "asked": [2, 5]
+     },
+     {
+      "topic": "President's rule in States",
+      "unit": 5,
+      "asked": [0, 3]
+     }
+    ]
+   }
   },
   {
    "id": "crimes",
@@ -926,7 +2562,104 @@
      "kind": "problem",
      "text": "A, in a sudden fight and without planning, stabs B once. B dies. What offence has A committed?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps.html"
+     },
+     {
+      "when": "Aug 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps.html"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Mens rea and actus reus",
+      "unit": 1,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Theories of punishment and death sentence",
+      "unit": 1,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Culpable homicide and murder",
+      "unit": 3,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "General exceptions: insanity, infancy and consent",
+      "unit": 2,
+      "asked": [0, 2, 3]
+     },
+     {
+      "topic": "Abetment",
+      "unit": 2,
+      "asked": [0, 1, 3]
+     },
+     {
+      "topic": "Offences relating to women, cruelty and bigamy",
+      "unit": 2,
+      "asked": [1, 2, 3]
+     },
+     {
+      "topic": "Hurt, assault and wrongful restraint",
+      "unit": 3,
+      "asked": [1, 2, 3]
+     },
+     {
+      "topic": "Theft, extortion, robbery and dacoity",
+      "unit": 5,
+      "asked": [0, 1, 3]
+     },
+     {
+      "topic": "Cheating, forgery and documents",
+      "unit": 5,
+      "asked": [1, 2, 3]
+     },
+     {
+      "topic": "Mischief, trespass and defamation",
+      "unit": 5,
+      "asked": [0, 1, 3]
+     },
+     {
+      "topic": "Common intention and common object",
+      "unit": 1,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Kidnapping and abduction",
+      "unit": 3,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Stages of crime and preparation",
+      "unit": 1,
+      "asked": [2, 3]
+     },
+     {
+      "topic": "False evidence and unlawful assembly",
+      "unit": 4,
+      "asked": [1, 2]
+     },
+     {
+      "topic": "Meaning of crime and State responsibility",
+      "unit": 1,
+      "asked": [0, 1]
+     }
+    ]
+   }
   },
   {
    "id": "evidence",
@@ -995,7 +2728,100 @@
      "kind": "problem",
      "text": "The prosecution plays a phone recording copied to a pen drive, without a certificate. Is it admissible?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "May 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-evidence.html"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-evidence.html"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/previous-qps-evidence.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Admissions",
+      "unit": 2,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Confessions to police and of co-accused",
+      "unit": 2,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Documentary and secondary evidence",
+      "unit": 3,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Burden of proof",
+      "unit": 4,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Motive, preparation and conduct",
+      "unit": 1,
+      "asked": [1, 2]
+     },
+     {
+      "topic": "Dying declarations",
+      "unit": 2,
+      "asked": [0, 2]
+     },
+     {
+      "topic": "Presumptions and conclusive proof",
+      "unit": 4,
+      "asked": [1, 2]
+     },
+     {
+      "topic": "Estoppel",
+      "unit": 4,
+      "asked": [1, 2]
+     },
+     {
+      "topic": "Relevancy of facts otherwise irrelevant",
+      "unit": 1,
+      "asked": [0, 1]
+     },
+     {
+      "topic": "Expert opinion and digital signatures",
+      "unit": 3,
+      "asked": [0, 1]
+     },
+     {
+      "topic": "Witnesses, privilege and questioning",
+      "unit": 5,
+      "asked": [0, 1]
+     },
+     {
+      "topic": "Res gestae and alibi",
+      "unit": 1,
+      "asked": [2]
+     },
+     {
+      "topic": "Test identification parades",
+      "unit": 1,
+      "asked": [0]
+     },
+     {
+      "topic": "Hearsay and exculpatory statements",
+      "unit": 2,
+      "asked": [0]
+     },
+     {
+      "topic": "Judgments inter partes",
+      "unit": 3,
+      "asked": [0]
+     }
+    ]
+   }
   },
   {
    "id": "human-rights",
@@ -1056,7 +2882,127 @@
      "kind": "long",
      "text": "Compare the European and African human rights systems."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://drive.google.com/file/d/1hKwL2oWlWtDv0wMGK2DkM6wMMBiNK8Mv/view"
+     },
+     {
+      "when": "Jun 2014",
+      "url": "https://drive.google.com/file/d/11ob_o5A5tFh1mt2vyqJNZcsPphGWDtG5/view"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://drive.google.com/file/d/1EJ0528ZJrxpaMP3Ccaqf1GJ8aWUYya5C/view"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://drive.google.com/file/d/1EG7eITtZJea1XinNv4sSEeoO4usgI8oI/view"
+     },
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_76.html"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://drive.google.com/file/d/1yTf9eRKfpPmvVbTT8MI87Z1zdFICmNDc/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "International Covenants and Bill of Rights",
+      "unit": 2,
+      "asked": [0, 1, 2, 4, 5]
+     },
+     {
+      "topic": "Domestic jurisdiction and international rights",
+      "unit": 2,
+      "asked": [1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Women's rights and CEDAW",
+      "unit": 4,
+      "asked": [0, 1, 2, 4, 5]
+     },
+     {
+      "topic": "Child rights",
+      "unit": 4,
+      "asked": [0, 1, 2, 4, 5]
+     },
+     {
+      "topic": "National and State Human Rights Commissions",
+      "unit": 5,
+      "asked": [0, 1, 3, 4, 5]
+     },
+     {
+      "topic": "Refugees, asylum and statelessness",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Meaning and evolution of human rights",
+      "unit": 1,
+      "asked": [0, 1, 2, 5]
+     },
+     {
+      "topic": "UN human rights bodies and officials",
+      "unit": 2,
+      "asked": [2, 3, 4, 5]
+     },
+     {
+      "topic": "Constitutional protection, PIL and courts",
+      "unit": 5,
+      "asked": [1, 3, 4, 5]
+     },
+     {
+      "topic": "Torture and custodial violence",
+      "unit": 4,
+      "asked": [0, 1, 2, 4]
+     },
+     {
+      "topic": "Genocide and its prevention",
+      "unit": 4,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "African Charter on Human Rights",
+      "unit": 3,
+      "asked": [0, 2, 5]
+     },
+     {
+      "topic": "Classification and generations of rights",
+      "unit": 1,
+      "asked": [1, 5]
+     },
+     {
+      "topic": "UN Charter and human rights",
+      "unit": 2,
+      "asked": [4, 5]
+     },
+     {
+      "topic": "Racial discrimination, slavery and equality",
+      "unit": 4,
+      "asked": [3, 5]
+     },
+     {
+      "topic": "Extradition and offences abroad",
+      "unit": 4,
+      "asked": [3, 5]
+     },
+     {
+      "topic": "European Convention on Human Rights",
+      "unit": 3,
+      "asked": [1, 4]
+     },
+     {
+      "topic": "Universal Declaration of Human Rights",
+      "unit": 2,
+      "asked": [0, 3]
+     }
+    ]
+   }
   },
   {
    "id": "consumer",
@@ -1121,7 +3067,87 @@
      "kind": "problem",
      "text": "A buys a laptop online for study. It fails in a month and the seller refuses a refund. Advise A."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Sep 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_23.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Consumer movement and consumerism",
+      "unit": 1,
+      "asked": [0]
+     },
+     {
+      "topic": "Consumer rights and education",
+      "unit": 1,
+      "asked": [0]
+     },
+     {
+      "topic": "Caveat emptor",
+      "unit": 1,
+      "asked": [0]
+     },
+     {
+      "topic": "UN guidelines on consumer protection",
+      "unit": 2,
+      "asked": [0]
+     },
+     {
+      "topic": "Laws related to consumer protection",
+      "unit": 2,
+      "asked": [0]
+     },
+     {
+      "topic": "Consumer and complainant defined",
+      "unit": 3,
+      "asked": [0]
+     },
+     {
+      "topic": "Restrictive and unfair trade practices",
+      "unit": 3,
+      "asked": [0]
+     },
+     {
+      "topic": "Product liability",
+      "unit": 3,
+      "asked": [0]
+     },
+     {
+      "topic": "Deficiency in service",
+      "unit": 3,
+      "asked": [0]
+     },
+     {
+      "topic": "Medical negligence and doctors' liability",
+      "unit": 3,
+      "asked": [0]
+     },
+     {
+      "topic": "Consumer protection councils",
+      "unit": 4,
+      "asked": [0]
+     },
+     {
+      "topic": "Three-tier redressal system",
+      "unit": 4,
+      "asked": [0]
+     },
+     {
+      "topic": "Housing disputes before consumer forums",
+      "unit": 5,
+      "asked": [0]
+     },
+     {
+      "topic": "Vexatious complaints",
+      "unit": 5,
+      "asked": [0]
+     }
+    ]
+   }
   },
   {
    "id": "jurisprudence",
@@ -1186,7 +3212,184 @@
      "kind": "long",
      "text": "Discuss possession in fact and possession in law."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jun 2011",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_29.html"
+     },
+     {
+      "when": "Jul 2012",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_29.html"
+     },
+     {
+      "when": "Jan 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_29.html"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_29.html"
+     },
+     {
+      "when": "Jan 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_29.html"
+     },
+     {
+      "when": "Apr 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_29.html"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_29.html"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_29.html"
+     },
+     {
+      "when": "Jan 2020",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_29.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Possession and finders of lost goods",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+     },
+     {
+      "topic": "Precedent and stare decisis",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 5, 6, 8]
+     },
+     {
+      "topic": "Rights and duties: kinds and correlation",
+      "unit": 3,
+      "asked": [0, 1, 4, 5, 6, 7, 8]
+     },
+     {
+      "topic": "Theories of punishment and criminal justice",
+      "unit": 5,
+      "asked": [0, 2, 3, 4, 5, 6, 7]
+     },
+     {
+      "topic": "Definition, nature and classification of law",
+      "unit": 1,
+      "asked": [0, 1, 4, 5, 7, 8]
+     },
+     {
+      "topic": "Legal status of unborn, dead and animals",
+      "unit": 3,
+      "asked": [0, 2, 3, 6, 7, 8]
+     },
+     {
+      "topic": "Mens rea, motive and necessity",
+      "unit": 4,
+      "asked": [0, 3, 4, 5, 7, 8]
+     },
+     {
+      "topic": "Strict, vicarious and general liability",
+      "unit": 4,
+      "asked": [0, 1, 2, 6, 7, 8]
+     },
+     {
+      "topic": "Sociological school and social engineering",
+      "unit": 1,
+      "asked": [2, 3, 4, 5, 6, 7]
+     },
+     {
+      "topic": "Property and its acquisition",
+      "unit": 5,
+      "asked": [0, 1, 3, 6, 7]
+     },
+     {
+      "topic": "Corporate personality and company liability",
+      "unit": 3,
+      "asked": [1, 2, 3, 5, 6]
+     },
+     {
+      "topic": "Custom as a source of law",
+      "unit": 2,
+      "asked": [0, 3, 5, 8]
+     },
+     {
+      "topic": "Codification",
+      "unit": 2,
+      "asked": [1, 6, 7, 8]
+     },
+     {
+      "topic": "Legal and historical sources, and equity",
+      "unit": 2,
+      "asked": [0, 1, 5, 8]
+     },
+     {
+      "topic": "Ownership and vested or contingent interests",
+      "unit": 5,
+      "asked": [0, 2, 6, 8]
+     },
+     {
+      "topic": "Analytical school and imperative theory",
+      "unit": 1,
+      "asked": [3, 4, 5, 6]
+     },
+     {
+      "topic": "General and particular jurisprudence",
+      "unit": 1,
+      "asked": [0, 1, 8]
+     },
+     {
+      "topic": "Natural law",
+      "unit": 1,
+      "asked": [3, 6, 8]
+     },
+     {
+      "topic": "Administration of justice and remedies",
+      "unit": 5,
+      "asked": [2, 3, 8]
+     },
+     {
+      "topic": "Sovereignty",
+      "unit": 1,
+      "asked": [0, 1, 4]
+     },
+     {
+      "topic": "Historical school and Volksgeist",
+      "unit": 1,
+      "asked": [2, 3, 4]
+     },
+     {
+      "topic": "Legislation and delegated legislation",
+      "unit": 2,
+      "asked": [2, 3, 4]
+     },
+     {
+      "topic": "Adverse possession and prescription",
+      "unit": 5,
+      "asked": [0, 2, 3]
+     },
+     {
+      "topic": "Damage without legal injury",
+      "unit": 4,
+      "asked": [4, 8]
+     },
+     {
+      "topic": "Obligations",
+      "unit": 4,
+      "asked": [4, 7]
+     },
+     {
+      "topic": "Kelsen's pure theory of law",
+      "unit": 1,
+      "asked": [2, 6]
+     },
+     {
+      "topic": "Murdering heir and inheritance",
+      "unit": 2,
+      "asked": [5, 6]
+     }
+    ]
+   }
   },
   {
    "id": "property",
@@ -1251,7 +3454,173 @@
      "kind": "problem",
      "text": "A, while a suit over his land is pending, sells it to B, who knows nothing of the suit. Is B bound by the decree?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Dec 2008",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_28.html"
+     },
+     {
+      "when": "Nov 2009",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_28.html"
+     },
+     {
+      "when": "Jun 2011",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_28.html"
+     },
+     {
+      "when": "Jun 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_28.html"
+     },
+     {
+      "when": "Jan 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_28.html"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_28.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_28.html"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_28.html"
+     },
+     {
+      "when": "Jun 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_28.html"
+     },
+     {
+      "when": "Jan 2020",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_28.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Transferable and non-transferable property",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4, 5, 7, 8, 9]
+     },
+     {
+      "topic": "Vested and contingent interests",
+      "unit": 1,
+      "asked": [0, 1, 3, 4, 5, 6, 7, 9]
+     },
+     {
+      "topic": "Wills, codicils and legatees",
+      "unit": 5,
+      "asked": [0, 1, 2, 4, 5, 6, 7, 9]
+     },
+     {
+      "topic": "Kinds of mortgage",
+      "unit": 3,
+      "asked": [0, 1, 3, 4, 5, 6, 7, 8]
+     },
+     {
+      "topic": "Easements",
+      "unit": 5,
+      "asked": [0, 1, 3, 4, 5, 6, 7, 8]
+     },
+     {
+      "topic": "Mortgagor and mortgagee: rights and redemption",
+      "unit": 3,
+      "asked": [0, 3, 4, 6, 7, 8, 9]
+     },
+     {
+      "topic": "Leases",
+      "unit": 4,
+      "asked": [1, 3, 4, 5, 6, 7, 9]
+     },
+     {
+      "topic": "Transfer for unborn persons and perpetuity",
+      "unit": 1,
+      "asked": [1, 2, 3, 4, 6, 7, 8]
+     },
+     {
+      "topic": "Doctrine of election",
+      "unit": 2,
+      "asked": [0, 1, 2, 4, 6, 7, 8]
+     },
+     {
+      "topic": "Gifts",
+      "unit": 4,
+      "asked": [1, 2, 3, 4, 5, 7, 8]
+     },
+     {
+      "topic": "Immovable property",
+      "unit": 1,
+      "asked": [0, 3, 5, 6, 8, 9]
+     },
+     {
+      "topic": "Conditions precedent, subsequent and restraints",
+      "unit": 1,
+      "asked": [0, 1, 2, 5, 8, 9]
+     },
+     {
+      "topic": "Marshalling and contribution",
+      "unit": 3,
+      "asked": [0, 4, 5, 6, 8, 9]
+     },
+     {
+      "topic": "Sale: seller's and buyer's rights",
+      "unit": 3,
+      "asked": [2, 5, 6, 9]
+     },
+     {
+      "topic": "Charge",
+      "unit": 3,
+      "asked": [1, 2, 4, 9]
+     },
+     {
+      "topic": "Licence and its distinction from easement",
+      "unit": 5,
+      "asked": [1, 2, 8, 9]
+     },
+     {
+      "topic": "Meaning of transfer of property",
+      "unit": 1,
+      "asked": [0, 2, 7, 8]
+     },
+     {
+      "topic": "Ostensible owner and fraudulent transfer",
+      "unit": 2,
+      "asked": [0, 1, 6, 7]
+     },
+     {
+      "topic": "Lis pendens",
+      "unit": 2,
+      "asked": [0, 3, 6, 7]
+     },
+     {
+      "topic": "Actionable claims",
+      "unit": 4,
+      "asked": [0, 5, 7]
+     },
+     {
+      "topic": "Notice and attestation",
+      "unit": 1,
+      "asked": [1, 3, 5]
+     },
+     {
+      "topic": "Feeding the grant by estoppel",
+      "unit": 2,
+      "asked": [0, 9]
+     },
+     {
+      "topic": "Part performance",
+      "unit": 2,
+      "asked": [0, 6]
+     },
+     {
+      "topic": "Exchange of property",
+      "unit": 4,
+      "asked": [0, 2]
+     }
+    ]
+   }
   },
   {
    "id": "administrative",
@@ -1320,7 +3689,142 @@
      "kind": "problem",
      "text": "A licence is cancelled without notice. The officer says the hearing would have changed nothing. Decide."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jul 2012",
+      "url": "https://aaradhyalaw.blogspot.com/p/administrative-law-previous-question.html"
+     },
+     {
+      "when": "Jan 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/administrative-law-previous-question.html"
+     },
+     {
+      "when": "Jan 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/administrative-law-previous-question.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/administrative-law-previous-question.html"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/administrative-law-previous-question.html"
+     },
+     {
+      "when": "Jan 2020",
+      "url": "https://aaradhyalaw.blogspot.com/p/administrative-law-previous-question.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Fair hearing and audi alteram partem",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Administrative discretion and its control",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Promissory estoppel and legitimate expectation",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Tortious and contractual liability of the State",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Nature, sources and growth",
+      "unit": 1,
+      "asked": [0, 1, 3, 4, 5]
+     },
+     {
+      "topic": "Separation of powers",
+      "unit": 2,
+      "asked": [0, 1, 3, 4, 5]
+     },
+     {
+      "topic": "Rule against bias",
+      "unit": 4,
+      "asked": [1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Locus standi and delay",
+      "unit": 5,
+      "asked": [0, 1, 2, 4, 5]
+     },
+     {
+      "topic": "Rule of law",
+      "unit": 2,
+      "asked": [1, 2, 3, 5]
+     },
+     {
+      "topic": "Writs",
+      "unit": 5,
+      "asked": [0, 2, 4, 5]
+     },
+     {
+      "topic": "Lokpal, Lokayukta and Ombudsman",
+      "unit": 5,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Delegated legislation: growth and classification",
+      "unit": 3,
+      "asked": [1, 4, 5]
+     },
+     {
+      "topic": "Judicial control of delegated legislation",
+      "unit": 3,
+      "asked": [0, 2, 5]
+     },
+     {
+      "topic": "Public corporations and local bodies",
+      "unit": 5,
+      "asked": [1, 3, 5]
+     },
+     {
+      "topic": "Conditional legislation and excessive delegation",
+      "unit": 3,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Reasoned decisions",
+      "unit": 4,
+      "asked": [2, 5]
+     },
+     {
+      "topic": "Tribunals and commissions of inquiry",
+      "unit": 5,
+      "asked": [0, 5]
+     },
+     {
+      "topic": "Relationship with constitutional law",
+      "unit": 1,
+      "asked": [1, 4]
+     },
+     {
+      "topic": "Droit administratif",
+      "unit": 1,
+      "asked": [2, 4]
+     },
+     {
+      "topic": "Classification of administrative functions",
+      "unit": 1,
+      "asked": [1, 3]
+     },
+     {
+      "topic": "Laying before the legislature",
+      "unit": 3,
+      "asked": [0, 2]
+     }
+    ]
+   }
   },
   {
    "id": "company",
@@ -1389,7 +3893,154 @@
      "kind": "problem",
      "text": "A company formed to run hotels lends money to a film producer. Can it recover the loan?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jul 2012",
+      "url": "https://aaradhyalaw.blogspot.com/p/company-law-previous-question-papers.html"
+     },
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/company-law-previous-question-papers.html"
+     },
+     {
+      "when": "May 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/company-law-previous-question-papers.html"
+     },
+     {
+      "when": "Jan 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/company-law-previous-question-papers.html"
+     },
+     {
+      "when": "Jan 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/company-law-previous-question-papers.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/company-law-previous-question-papers.html"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/company-law-previous-question-papers.html"
+     },
+     {
+      "when": "Jun 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/company-law-previous-question-papers.html"
+     },
+     {
+      "when": "Jan 2020",
+      "url": "https://aaradhyalaw.blogspot.com/p/company-law-previous-question-papers.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Company meetings, quorum and proxy",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+     },
+     {
+      "topic": "Kinds of companies",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 5, 6, 7, 8]
+     },
+     {
+      "topic": "Directors: appointment, powers and removal",
+      "unit": 4,
+      "asked": [0, 1, 2, 4, 5, 6, 7, 8]
+     },
+     {
+      "topic": "Winding up of companies",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4, 5, 6, 8]
+     },
+     {
+      "topic": "Corporate personality and attributes",
+      "unit": 1,
+      "asked": [0, 2, 3, 4, 5, 6, 8]
+     },
+     {
+      "topic": "Promoters and pre-incorporation contracts",
+      "unit": 2,
+      "asked": [0, 1, 2, 4, 7, 8]
+     },
+     {
+      "topic": "Ultra vires and the objects clause",
+      "unit": 2,
+      "asked": [0, 1, 2, 4, 7, 8]
+     },
+     {
+      "topic": "Incorporation: merits, drawbacks and certificate",
+      "unit": 1,
+      "asked": [0, 3, 4, 5, 6, 7]
+     },
+     {
+      "topic": "Share capital: kinds and reduction",
+      "unit": 3,
+      "asked": [0, 1, 3, 5, 6, 7]
+     },
+     {
+      "topic": "Oppression, mismanagement and minority protection",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 5, 6]
+     },
+     {
+      "topic": "Memorandum and articles of association",
+      "unit": 2,
+      "asked": [0, 2, 3, 8]
+     },
+     {
+      "topic": "Membership and shareholders' rights",
+      "unit": 3,
+      "asked": [2, 4, 5, 8]
+     },
+     {
+      "topic": "Lifting the corporate veil",
+      "unit": 1,
+      "asked": [1, 5, 6, 7]
+     },
+     {
+      "topic": "Company secretary and auditors",
+      "unit": 4,
+      "asked": [2, 3, 4, 7]
+     },
+     {
+      "topic": "Prospectus",
+      "unit": 2,
+      "asked": [0, 4, 5, 6]
+     },
+     {
+      "topic": "Transfer and transmission of shares",
+      "unit": 3,
+      "asked": [1, 3, 8]
+     },
+     {
+      "topic": "Corporate governance and social responsibility",
+      "unit": 4,
+      "asked": [3, 6, 8]
+     },
+     {
+      "topic": "Liquidators",
+      "unit": 5,
+      "asked": [0, 4, 7]
+     },
+     {
+      "topic": "Indoor management rule",
+      "unit": 2,
+      "asked": [3, 5, 6]
+     },
+     {
+      "topic": "Debentures and borrowing",
+      "unit": 3,
+      "asked": [1, 7]
+     },
+     {
+      "topic": "Dividends",
+      "unit": 3,
+      "asked": [1, 6]
+     }
+    ]
+   }
   },
   {
    "id": "labour-1",
@@ -1458,7 +4109,141 @@
      "kind": "problem",
      "text": "A worker is dismissed for theft without any inquiry. Advise the worker."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jun 2011",
+      "url": "https://aaradhyalaw.blogspot.com/p/labour-law-1-previous-question-papers.html"
+     },
+     {
+      "when": "Jul 2012",
+      "url": "https://aaradhyalaw.blogspot.com/p/labour-law-1-previous-question-papers.html"
+     },
+     {
+      "when": "Jun 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/labour-law-1-previous-question-papers.html"
+     },
+     {
+      "when": "Jan 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/labour-law-1-previous-question-papers.html"
+     },
+     {
+      "when": "Jan 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/labour-law-1-previous-question-papers.html"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/labour-law-1-previous-question-papers.html"
+     },
+     {
+      "when": "Jan 2020",
+      "url": "https://aaradhyalaw.blogspot.com/p/labour-law-1-previous-question-papers.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Strikes and lockouts",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Lay-off, retrenchment and closure",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Standing orders and their certification",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Registration of trade unions",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4, 6]
+     },
+     {
+      "topic": "Industrial dispute and individual dispute",
+      "unit": 2,
+      "asked": [1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Unfair labour practices",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 6]
+     },
+     {
+      "topic": "Rights and immunities of registered unions",
+      "unit": 1,
+      "asked": [0, 1, 3, 4, 6]
+     },
+     {
+      "topic": "Arbitration and awards",
+      "unit": 3,
+      "asked": [1, 2, 3, 5, 6]
+     },
+     {
+      "topic": "Principles of natural justice",
+      "unit": 5,
+      "asked": [0, 1, 3, 5, 6]
+     },
+     {
+      "topic": "Definition of trade union",
+      "unit": 1,
+      "asked": [3, 4, 5, 6]
+     },
+     {
+      "topic": "Dissolution and amalgamation of unions",
+      "unit": 1,
+      "asked": [0, 1, 4, 6]
+     },
+     {
+      "topic": "Conciliation officers and works committees",
+      "unit": 3,
+      "asked": [0, 2, 3, 6]
+     },
+     {
+      "topic": "Domestic enquiry and charge sheet",
+      "unit": 5,
+      "asked": [0, 2, 3, 6]
+     },
+     {
+      "topic": "Meaning of industry",
+      "unit": 2,
+      "asked": [0, 2, 4, 5]
+     },
+     {
+      "topic": "Settlement machinery for industrial disputes",
+      "unit": 3,
+      "asked": [1, 2, 3, 5]
+     },
+     {
+      "topic": "Labour courts and courts of inquiry",
+      "unit": 3,
+      "asked": [0, 2, 4, 5]
+     },
+     {
+      "topic": "Union membership, leadership and recognition",
+      "unit": 1,
+      "asked": [2, 4, 5]
+     },
+     {
+      "topic": "Workman and protected workman",
+      "unit": 2,
+      "asked": [1, 4, 5]
+     },
+     {
+      "topic": "Termination without notice or during probation",
+      "unit": 5,
+      "asked": [0, 3, 4]
+     },
+     {
+      "topic": "History of the trade union movement",
+      "unit": 1,
+      "asked": [1, 2]
+     }
+    ]
+   }
   },
   {
    "id": "labour-2",
@@ -1523,7 +4308,122 @@
      "kind": "problem",
      "text": "A worker is hurt in the company bus on the way to the factory. Can he claim compensation?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_20.html"
+     },
+     {
+      "when": "May 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_20.html"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_20.html"
+     },
+     {
+      "when": "Jun 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_20.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_20.html"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_20.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Concept and definition of wages",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Social security and social assistance",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Maternity benefit",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Gratuity",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Child labour",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Set-on and set-off of surplus",
+      "unit": 2,
+      "asked": [1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Employer's liability for work injuries",
+      "unit": 3,
+      "asked": [0, 1, 3, 4, 5]
+     },
+     {
+      "topic": "Employees' State Insurance",
+      "unit": 3,
+      "asked": [0, 1, 2, 4, 5]
+     },
+     {
+      "topic": "Minimum wages: fixation and revision",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Whitley Commission and labour policy",
+      "unit": 1,
+      "asked": [0, 2, 3, 5]
+     },
+     {
+      "topic": "Payment of Bonus Act",
+      "unit": 2,
+      "asked": [1, 2, 3, 5]
+     },
+     {
+      "topic": "Women, night work and working hours",
+      "unit": 5,
+      "asked": [0, 2, 4, 5]
+     },
+     {
+      "topic": "Health, safety and welfare in factories",
+      "unit": 5,
+      "asked": [0, 1, 3, 4]
+     },
+     {
+      "topic": "Deductions and payment of wages",
+      "unit": 1,
+      "asked": [0, 1, 4]
+     },
+     {
+      "topic": "Notional extension and commuting accidents",
+      "unit": 3,
+      "asked": [2, 3, 4]
+     },
+     {
+      "topic": "Disablement and occupational disease",
+      "unit": 3,
+      "asked": [0, 2, 4]
+     },
+     {
+      "topic": "Full Bench formula",
+      "unit": 2,
+      "asked": [0, 2, 3]
+     }
+    ]
+   }
   },
   {
    "id": "pil",
@@ -1592,7 +4492,137 @@
      "kind": "problem",
      "text": "A foreign diplomat causes a fatal road accident in Delhi. Can the Indian courts try him?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_27.html"
+     },
+     {
+      "when": "May 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_27.html"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_27.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_27.html"
+     },
+     {
+      "when": "Mar 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_27.html"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_27.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Recognition of states and governments",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "ECOSOC and specialised agencies",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Extradition of offenders",
+      "unit": 3,
+      "asked": [0, 1, 2, 4, 5]
+     },
+     {
+      "topic": "Diplomatic privileges and immunities",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 5]
+     },
+     {
+      "topic": "State responsibility",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Territorial sea and innocent passage",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Sources of international law",
+      "unit": 1,
+      "asked": [1, 2, 3, 5]
+     },
+     {
+      "topic": "State succession",
+      "unit": 2,
+      "asked": [0, 1, 3, 5]
+     },
+     {
+      "topic": "Acquisition of state territory",
+      "unit": 2,
+      "asked": [0, 2, 4, 5]
+     },
+     {
+      "topic": "High seas, hot pursuit and economic zone",
+      "unit": 4,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Outer space law",
+      "unit": 4,
+      "asked": [0, 2, 3, 4]
+     },
+     {
+      "topic": "International law and municipal law",
+      "unit": 1,
+      "asked": [1, 3, 5]
+     },
+     {
+      "topic": "Treaties: formation, reservation and termination",
+      "unit": 3,
+      "asked": [0, 2, 5]
+     },
+     {
+      "topic": "Air space law",
+      "unit": 4,
+      "asked": [1, 4, 5]
+     },
+     {
+      "topic": "Security Council and Secretary General",
+      "unit": 5,
+      "asked": [0, 4, 5]
+     },
+     {
+      "topic": "Individuals and nationality",
+      "unit": 3,
+      "asked": [0, 3, 4]
+     },
+     {
+      "topic": "UN purposes and General Assembly",
+      "unit": 5,
+      "asked": [1, 3, 4]
+     },
+     {
+      "topic": "International Court of Justice",
+      "unit": 5,
+      "asked": [1, 2, 4]
+     },
+     {
+      "topic": "Nature and basis of international law",
+      "unit": 1,
+      "asked": [1, 2, 3]
+     },
+     {
+      "topic": "Asylum and its kinds",
+      "unit": 3,
+      "asked": [4, 5]
+     }
+    ]
+   }
   },
   {
    "id": "interpretation",
@@ -1661,7 +4691,136 @@
      "kind": "problem",
      "text": "A rule bans 'cars, vans and other vehicles' from a park. Does it ban a child's bicycle?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jul 2012",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_52.html"
+     },
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_52.html"
+     },
+     {
+      "when": "May 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_52.html"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_52.html"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_52.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_52.html"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_52.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Harmonious construction and conflicting provisions",
+      "unit": 2,
+      "asked": [1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Conflict of substantive and procedural law",
+      "unit": 2,
+      "asked": [1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Delegated legislation and its parent Act",
+      "unit": 1,
+      "asked": [1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Repeal and its effect",
+      "unit": 5,
+      "asked": [1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Literal or grammatical rule",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Internal aids to construction",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Golden rule",
+      "unit": 2,
+      "asked": [0, 1, 3, 4, 6]
+     },
+     {
+      "topic": "Strict construction of penal statutes",
+      "unit": 3,
+      "asked": [1, 2, 4, 5, 6]
+     },
+     {
+      "topic": "Interpretation of taxing statutes",
+      "unit": 3,
+      "asked": [1, 2, 3, 5, 6]
+     },
+     {
+      "topic": "External aids to construction",
+      "unit": 4,
+      "asked": [0, 1, 2, 5, 6]
+     },
+     {
+      "topic": "Mischief rule in Heydon's case",
+      "unit": 2,
+      "asked": [0, 1, 2, 4, 5]
+     },
+     {
+      "topic": "Meaning of interpretation and construction",
+      "unit": 1,
+      "asked": [0, 2, 4, 6]
+     },
+     {
+      "topic": "General Clauses Act, 1897",
+      "unit": 1,
+      "asked": [2, 3, 4, 6]
+     },
+     {
+      "topic": "Ejusdem generis and noscitur a sociis",
+      "unit": 4,
+      "asked": [1, 2, 3, 5]
+     },
+     {
+      "topic": "Beneficial construction",
+      "unit": 3,
+      "asked": [0, 1, 5]
+     },
+     {
+      "topic": "Classification and consolidation of statutes",
+      "unit": 1,
+      "asked": [4, 5]
+     },
+     {
+      "topic": "Reading the statute as a whole",
+      "unit": 1,
+      "asked": [1, 5]
+     },
+     {
+      "topic": "Presumptions in statutory interpretation",
+      "unit": 4,
+      "asked": [3, 4]
+     },
+     {
+      "topic": "Statutes in pari materia",
+      "unit": 4,
+      "asked": [2, 3]
+     }
+    ]
+   }
   },
   {
    "id": "land-laws",
@@ -1726,7 +4885,131 @@
      "kind": "problem",
      "text": "A landless farmer sells land assigned to him by the government. Is the sale valid?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jul 2012",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_65.html"
+     },
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_65.html"
+     },
+     {
+      "when": "Jun 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_65.html"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_65.html"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_65.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_65.html"
+     },
+     {
+      "when": "Jun 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_65.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Ryotwari, zamindari and mahalwari settlements",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Public purpose in acquisition",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Assigned lands and prohibition on transfer",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Land grabbing",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Land reforms and abolition of intermediaries",
+      "unit": 2,
+      "asked": [0, 1, 2, 4, 5, 6]
+     },
+     {
+      "topic": "Cultivating and protected tenants",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 5, 6]
+     },
+     {
+      "topic": "Procedure for land acquisition",
+      "unit": 3,
+      "asked": [0, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Urban land ceiling",
+      "unit": 4,
+      "asked": [0, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Scheduled areas and tribal land transfer",
+      "unit": 5,
+      "asked": [1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Escheat and bona vacantia",
+      "unit": 1,
+      "asked": [0, 1, 4, 5, 6]
+     },
+     {
+      "topic": "Ninth Schedule protection",
+      "unit": 2,
+      "asked": [1, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Kinds of land ownership",
+      "unit": 1,
+      "asked": [0, 2, 3, 6]
+     },
+     {
+      "topic": "Ceiling on agricultural holdings",
+      "unit": 4,
+      "asked": [0, 1, 4, 5]
+     },
+     {
+      "topic": "Compensation for acquired land",
+      "unit": 3,
+      "asked": [0, 1, 6]
+     },
+     {
+      "topic": "Patta and pattadar",
+      "unit": 1,
+      "asked": [2, 6]
+     },
+     {
+      "topic": "Alienation of land",
+      "unit": 5,
+      "asked": [4, 5]
+     },
+     {
+      "topic": "Eminent domain",
+      "unit": 1,
+      "asked": [2, 3]
+     },
+     {
+      "topic": "Requisition of land",
+      "unit": 3,
+      "asked": [1, 3]
+     }
+    ]
+   }
   },
   {
    "id": "ip",
@@ -1795,7 +5078,175 @@
      "kind": "problem",
      "text": "B sells medicine under a name that sounds like A's registered mark. What can A do?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "May 2011",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_7.html"
+     },
+     {
+      "when": "Jul 2012",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_7.html"
+     },
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_7.html"
+     },
+     {
+      "when": "May 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_7.html"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_7.html"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_7.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_7.html"
+     },
+     {
+      "when": "Jan 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/blog-page_7.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Industrial designs and their piracy",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5, 6, 7]
+     },
+     {
+      "topic": "Nature and kinds of intellectual property",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4, 5, 7]
+     },
+     {
+      "topic": "Performers' and broadcasters' rights",
+      "unit": 3,
+      "asked": [1, 3, 4, 5, 6, 7]
+     },
+     {
+      "topic": "Geographical indications",
+      "unit": 4,
+      "asked": [0, 1, 2, 4, 5, 6]
+     },
+     {
+      "topic": "Ownership, assignment and licensing of copyright",
+      "unit": 3,
+      "asked": [0, 1, 3, 5, 7]
+     },
+     {
+      "topic": "Infringement of copyright and fair use",
+      "unit": 3,
+      "asked": [1, 3, 4, 6, 7]
+     },
+     {
+      "topic": "Trade mark registration and the 1999 Act",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 7]
+     },
+     {
+      "topic": "Trade mark infringement and passing off",
+      "unit": 4,
+      "asked": [1, 2, 4, 6, 7]
+     },
+     {
+      "topic": "Patentable inventions and conditions",
+      "unit": 5,
+      "asked": [0, 1, 3, 4, 5]
+     },
+     {
+      "topic": "Well-known trade marks",
+      "unit": 4,
+      "asked": [4, 5, 6, 7]
+     },
+     {
+      "topic": "Anton Piller order",
+      "unit": 4,
+      "asked": [0, 1, 2, 7]
+     },
+     {
+      "topic": "WIPO structure and functions",
+      "unit": 2,
+      "asked": [1, 2, 4, 6]
+     },
+     {
+      "topic": "Author's economic and moral rights",
+      "unit": 3,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Traditional knowledge protection",
+      "unit": 1,
+      "asked": [4, 6, 7]
+     },
+     {
+      "topic": "Compulsory licences and abuse of patents",
+      "unit": 5,
+      "asked": [4, 5, 7]
+     },
+     {
+      "topic": "Improvements and evergreening of patents",
+      "unit": 5,
+      "asked": [3, 5, 7]
+     },
+     {
+      "topic": "Subject matter of copyright",
+      "unit": 3,
+      "asked": [0, 2, 6]
+     },
+     {
+      "topic": "Rights and duties of patentees",
+      "unit": 5,
+      "asked": [0, 1, 6]
+     },
+     {
+      "topic": "Exclusive marketing rights",
+      "unit": 5,
+      "asked": [1, 3, 6]
+     },
+     {
+      "topic": "Plant varieties protection",
+      "unit": 5,
+      "asked": [1, 3, 5]
+     },
+     {
+      "topic": "TRIPS Agreement",
+      "unit": 2,
+      "asked": [2, 3, 4]
+     },
+     {
+      "topic": "Protection of computer programs",
+      "unit": 3,
+      "asked": [1, 3, 4]
+     },
+     {
+      "topic": "Paris Convention",
+      "unit": 2,
+      "asked": [0, 7]
+     },
+     {
+      "topic": "Patent Cooperation Treaty",
+      "unit": 2,
+      "asked": [3, 7]
+     },
+     {
+      "topic": "Berne and Universal Copyright Conventions",
+      "unit": 2,
+      "asked": [5, 6]
+     },
+     {
+      "topic": "Patent specifications",
+      "unit": 5,
+      "asked": [0, 4]
+     }
+    ]
+   }
   },
   {
    "id": "cpc",
@@ -1860,7 +5311,189 @@
      "kind": "problem",
      "text": "A files an appeal 40 days late because of hospitalisation. What should A do?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jun 2011",
+      "url": "https://drive.google.com/file/d/15McwI6qoNXRYO_nWvS-9rmyRoAguYDlx/view"
+     },
+     {
+      "when": "May 2014",
+      "url": "https://drive.google.com/file/d/15McwI6qoNXRYO_nWvS-9rmyRoAguYDlx/view"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://drive.google.com/file/d/15McwI6qoNXRYO_nWvS-9rmyRoAguYDlx/view"
+     },
+     {
+      "when": "Dec 2015",
+      "url": "https://drive.google.com/file/d/15McwI6qoNXRYO_nWvS-9rmyRoAguYDlx/view"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://drive.google.com/file/d/15McwI6qoNXRYO_nWvS-9rmyRoAguYDlx/view"
+     },
+     {
+      "when": "Jan 2017",
+      "url": "https://drive.google.com/file/d/15McwI6qoNXRYO_nWvS-9rmyRoAguYDlx/view"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://drive.google.com/file/d/15McwI6qoNXRYO_nWvS-9rmyRoAguYDlx/view"
+     },
+     {
+      "when": "Jan 2018",
+      "url": "https://drive.google.com/file/d/15McwI6qoNXRYO_nWvS-9rmyRoAguYDlx/view"
+     },
+     {
+      "when": "Jun 2018",
+      "url": "https://drive.google.com/file/d/15McwI6qoNXRYO_nWvS-9rmyRoAguYDlx/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Jurisdiction and place of suing",
+      "unit": 1,
+      "asked": [0, 1, 3, 4, 5, 6, 7, 8]
+     },
+     {
+      "topic": "Pleadings and their amendment",
+      "unit": 2,
+      "asked": [0, 1, 2, 4, 7, 8]
+     },
+     {
+      "topic": "Temporary injunctions and interim orders",
+      "unit": 3,
+      "asked": [0, 1, 2, 5, 6, 8]
+     },
+     {
+      "topic": "Arrest and attachment before judgment",
+      "unit": 3,
+      "asked": [0, 1, 5, 6, 7, 8]
+     },
+     {
+      "topic": "General principles and object of limitation",
+      "unit": 5,
+      "asked": [0, 1, 2, 4, 6, 8]
+     },
+     {
+      "topic": "Res judicata and res sub judice",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4, 7]
+     },
+     {
+      "topic": "Parties, joinder and misjoinder",
+      "unit": 1,
+      "asked": [1, 4, 5, 6, 8]
+     },
+     {
+      "topic": "Suits by or against Government",
+      "unit": 4,
+      "asked": [0, 2, 6, 7, 8]
+     },
+     {
+      "topic": "Condonation of delay",
+      "unit": 5,
+      "asked": [0, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Plaint: essentials, return and rejection",
+      "unit": 2,
+      "asked": [1, 4, 7, 8]
+     },
+     {
+      "topic": "Judgment, decree and mesne profits",
+      "unit": 3,
+      "asked": [3, 4, 7, 8]
+     },
+     {
+      "topic": "Execution: arrest, attachment and sale",
+      "unit": 3,
+      "asked": [0, 4, 7, 8]
+     },
+     {
+      "topic": "Specific performance of sale agreements",
+      "unit": 3,
+      "asked": [0, 1, 5, 8]
+     },
+     {
+      "topic": "Interpleader suits",
+      "unit": 4,
+      "asked": [0, 3, 4, 7]
+     },
+     {
+      "topic": "Written statement, set-off and counter-claim",
+      "unit": 2,
+      "asked": [2, 3, 5, 6]
+     },
+     {
+      "topic": "Appeals, reference, review and revision",
+      "unit": 4,
+      "asked": [2, 3, 4, 6]
+     },
+     {
+      "topic": "Cause of action",
+      "unit": 1,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Representative and public interest suits",
+      "unit": 1,
+      "asked": [1, 6, 8]
+     },
+     {
+      "topic": "Legal disability",
+      "unit": 5,
+      "asked": [0, 2, 7]
+     },
+     {
+      "topic": "Extinguishment of title by lapse of time",
+      "unit": 5,
+      "asked": [3, 6, 7]
+     },
+     {
+      "topic": "Ex parte decrees and dismissal for default",
+      "unit": 3,
+      "asked": [3, 5, 6]
+     },
+     {
+      "topic": "Service of summons",
+      "unit": 1,
+      "asked": [1, 2, 5]
+     },
+     {
+      "topic": "Issues, admissions and evidence",
+      "unit": 3,
+      "asked": [0, 2, 5]
+     },
+     {
+      "topic": "Commissions and receivers",
+      "unit": 3,
+      "asked": [0, 3, 4]
+     },
+     {
+      "topic": "Inherent powers and caveat",
+      "unit": 1,
+      "asked": [6, 8]
+     },
+     {
+      "topic": "Features and amendments of the Code",
+      "unit": 1,
+      "asked": [5, 8]
+     },
+     {
+      "topic": "Acknowledgement and extension of limitation",
+      "unit": 5,
+      "asked": [6, 7]
+     },
+     {
+      "topic": "Suits by indigent persons",
+      "unit": 4,
+      "asked": [2, 6]
+     }
+    ]
+   }
   },
   {
    "id": "bnss",
@@ -1929,7 +5562,132 @@
      "kind": "problem",
      "text": "The police refuse to register an FIR for theft. What steps can the complainant take?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Feb 2013",
+      "url": "https://drive.google.com/file/d/15qDNMgqgLXA6xWmZ9HpfEV9hl2Vjnxeo/view"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://drive.google.com/file/d/15qDNMgqgLXA6xWmZ9HpfEV9hl2Vjnxeo/view"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://drive.google.com/file/d/15qDNMgqgLXA6xWmZ9HpfEV9hl2Vjnxeo/view"
+     },
+     {
+      "when": "Jan 2017",
+      "url": "https://drive.google.com/file/d/15qDNMgqgLXA6xWmZ9HpfEV9hl2Vjnxeo/view"
+     },
+     {
+      "when": "Jan 2018",
+      "url": "https://drive.google.com/file/d/15qDNMgqgLXA6xWmZ9HpfEV9hl2Vjnxeo/view"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://drive.google.com/file/d/15qDNMgqgLXA6xWmZ9HpfEV9hl2Vjnxeo/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Juvenile courts and the Juvenile Justice Act",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Appeal, review and revision",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 5]
+     },
+     {
+      "topic": "Arrest procedure and police powers",
+      "unit": 2,
+      "asked": [0, 2, 3, 5]
+     },
+     {
+      "topic": "Search and seizure",
+      "unit": 2,
+      "asked": [0, 1, 3, 5]
+     },
+     {
+      "topic": "Bail and anticipatory bail",
+      "unit": 3,
+      "asked": [0, 1, 4, 5]
+     },
+     {
+      "topic": "Warrant, summons and summary trials",
+      "unit": 3,
+      "asked": [2, 3, 4, 5]
+     },
+     {
+      "topic": "Double jeopardy",
+      "unit": 3,
+      "asked": [0, 3, 4, 5]
+     },
+     {
+      "topic": "Judgment, victims and compensation",
+      "unit": 4,
+      "asked": [0, 1, 3, 5]
+     },
+     {
+      "topic": "Probation of offenders and parole",
+      "unit": 5,
+      "asked": [1, 3, 4, 5]
+     },
+     {
+      "topic": "Cognizable and non-cognizable offences",
+      "unit": 1,
+      "asked": [0, 2, 3, 4]
+     },
+     {
+      "topic": "Plea bargaining and compounding of offences",
+      "unit": 3,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Inquiry, investigation and trial",
+      "unit": 1,
+      "asked": [0, 3, 5]
+     },
+     {
+      "topic": "Prosecutor, defence counsel and legal aid",
+      "unit": 1,
+      "asked": [0, 1, 4]
+     },
+     {
+      "topic": "Complaint and first information report",
+      "unit": 2,
+      "asked": [2, 3, 4]
+     },
+     {
+      "topic": "Rights of arrested persons",
+      "unit": 2,
+      "asked": [1, 3, 4]
+     },
+     {
+      "topic": "Fair trial and presumption of innocence",
+      "unit": 3,
+      "asked": [1, 2, 4]
+     },
+     {
+      "topic": "Jurisdiction and sentencing powers of courts",
+      "unit": 1,
+      "asked": [2, 5]
+     },
+     {
+      "topic": "Trial before a court of session",
+      "unit": 3,
+      "asked": [2, 4]
+     },
+     {
+      "topic": "Framing and joinder of charges",
+      "unit": 3,
+      "asked": [0, 3]
+     }
+    ]
+   }
   },
   {
    "id": "banking",
@@ -1998,7 +5756,141 @@
      "kind": "problem",
      "text": "A cheque is returned for 'insufficient funds' on 1 June. What must the payee do, and by when?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jul 2012",
+      "url": "https://drive.google.com/file/d/1-d7kgrrHnu5Fgj0LR2C2iLt3y0YeXLwi/view"
+     },
+     {
+      "when": "Jun 2014",
+      "url": "https://drive.google.com/file/d/1-d7kgrrHnu5Fgj0LR2C2iLt3y0YeXLwi/view"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://drive.google.com/file/d/1-d7kgrrHnu5Fgj0LR2C2iLt3y0YeXLwi/view"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://drive.google.com/file/d/1-d7kgrrHnu5Fgj0LR2C2iLt3y0YeXLwi/view"
+     },
+     {
+      "when": "Jan 2017",
+      "url": "https://drive.google.com/file/d/1-d7kgrrHnu5Fgj0LR2C2iLt3y0YeXLwi/view"
+     },
+     {
+      "when": "Jan 2018",
+      "url": "https://drive.google.com/file/d/1-d7kgrrHnu5Fgj0LR2C2iLt3y0YeXLwi/view"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://drive.google.com/file/d/1-d7kgrrHnu5Fgj0LR2C2iLt3y0YeXLwi/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Banker and customer relationship",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Banker's lien and set-off",
+      "unit": 2,
+      "asked": [0, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Nature and features of negotiable instruments",
+      "unit": 3,
+      "asked": [1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Cheques and crossing",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 5, 6]
+     },
+     {
+      "topic": "Traveller's cheques, drafts and warrants",
+      "unit": 3,
+      "asked": [0, 1, 2, 4, 5, 6]
+     },
+     {
+      "topic": "Banking Regulation Act",
+      "unit": 1,
+      "asked": [0, 1, 4, 5, 6]
+     },
+     {
+      "topic": "Bank guarantees",
+      "unit": 5,
+      "asked": [0, 1, 2, 5, 6]
+     },
+     {
+      "topic": "Banking business and its importance",
+      "unit": 1,
+      "asked": [1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Promissory notes",
+      "unit": 3,
+      "asked": [1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Bills of exchange",
+      "unit": 3,
+      "asked": [1, 4, 5, 6]
+     },
+     {
+      "topic": "Endorsement and negotiation",
+      "unit": 3,
+      "asked": [2, 3, 4, 6]
+     },
+     {
+      "topic": "Paying banker and payment in due course",
+      "unit": 4,
+      "asked": [0, 3, 5, 6]
+     },
+     {
+      "topic": "Letters of credit",
+      "unit": 5,
+      "asked": [2, 3, 5, 6]
+     },
+     {
+      "topic": "Holder and holder in due course",
+      "unit": 3,
+      "asked": [1, 2, 3, 5]
+     },
+     {
+      "topic": "Loans, pledge and securities",
+      "unit": 5,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Stolen, forged or altered instruments",
+      "unit": 3,
+      "asked": [3, 4, 6]
+     },
+     {
+      "topic": "Reserve Bank and NABARD",
+      "unit": 1,
+      "asked": [0, 5]
+     },
+     {
+      "topic": "Secrecy and garnishee orders",
+      "unit": 2,
+      "asked": [0, 5]
+     },
+     {
+      "topic": "Types of banking and bank liquidity",
+      "unit": 1,
+      "asked": [3, 4]
+     },
+     {
+      "topic": "Collecting banker",
+      "unit": 4,
+      "asked": [0, 4]
+     }
+    ]
+   }
   },
   {
    "id": "adr",
@@ -2059,7 +5951,124 @@
      "kind": "problem",
      "text": "A sues B despite an arbitration clause. What should B do, and when?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jul 2012",
+      "url": "https://drive.google.com/file/d/1mKrrzZ9TMp_GL0NKO3yMNITD5adMFjie/view"
+     },
+     {
+      "when": "Feb 2013",
+      "url": "https://drive.google.com/file/d/1mKrrzZ9TMp_GL0NKO3yMNITD5adMFjie/view"
+     },
+     {
+      "when": "May 2014",
+      "url": "https://drive.google.com/file/d/1mKrrzZ9TMp_GL0NKO3yMNITD5adMFjie/view"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://drive.google.com/file/d/1mKrrzZ9TMp_GL0NKO3yMNITD5adMFjie/view"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://drive.google.com/file/d/1mKrrzZ9TMp_GL0NKO3yMNITD5adMFjie/view"
+     },
+     {
+      "when": "Jan 2017",
+      "url": "https://drive.google.com/file/d/1mKrrzZ9TMp_GL0NKO3yMNITD5adMFjie/view"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://drive.google.com/file/d/1mKrrzZ9TMp_GL0NKO3yMNITD5adMFjie/view"
+     },
+     {
+      "when": "Jan 2018",
+      "url": "https://drive.google.com/file/d/1mKrrzZ9TMp_GL0NKO3yMNITD5adMFjie/view"
+     },
+     {
+      "when": "Jun 2018",
+      "url": "https://drive.google.com/file/d/1mKrrzZ9TMp_GL0NKO3yMNITD5adMFjie/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Arbitral award and setting aside",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 5, 6, 8]
+     },
+     {
+      "topic": "ADR: characteristics, merits and techniques",
+      "unit": 1,
+      "asked": [0, 2, 4, 5, 6, 7, 8]
+     },
+     {
+      "topic": "Arbitrators: appointment, powers and removal",
+      "unit": 2,
+      "asked": [0, 1, 3, 4, 5, 7, 8]
+     },
+     {
+      "topic": "Enforcement of foreign awards",
+      "unit": 2,
+      "asked": [2, 3, 4, 5, 6, 8]
+     },
+     {
+      "topic": "Conciliation and conciliators",
+      "unit": 2,
+      "asked": [1, 3, 4, 6, 7, 8]
+     },
+     {
+      "topic": "Lok Adalats",
+      "unit": 3,
+      "asked": [0, 2, 3, 4, 6, 8]
+     },
+     {
+      "topic": "Section 89 of the Civil Procedure Code",
+      "unit": 1,
+      "asked": [1, 2, 5, 6, 8]
+     },
+     {
+      "topic": "Arbitration: merits and types",
+      "unit": 2,
+      "asked": [0, 2, 3, 6, 7]
+     },
+     {
+      "topic": "Negotiation",
+      "unit": 1,
+      "asked": [2, 3, 5, 6]
+     },
+     {
+      "topic": "Family Courts",
+      "unit": 3,
+      "asked": [4, 5, 8]
+     },
+     {
+      "topic": "Mediation and the mediator's role",
+      "unit": 1,
+      "asked": [0, 1, 7]
+     },
+     {
+      "topic": "Arbitration agreement or clause",
+      "unit": 2,
+      "asked": [1, 3, 7]
+     },
+     {
+      "topic": "Lokpal and Lokayukta",
+      "unit": 3,
+      "asked": [5, 6, 7]
+     },
+     {
+      "topic": "Third-party (triadic) intervention",
+      "unit": 1,
+      "asked": [1, 2]
+     },
+     {
+      "topic": "Features of the 1996 Act and UNCITRAL",
+      "unit": 2,
+      "asked": [0, 2]
+     }
+    ]
+   }
   },
   {
    "id": "ethics",
@@ -2128,14 +6137,94 @@
      "kind": "problem",
      "text": "An advocate keeps a client's compensation money for a year. What can the client do?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://drive.google.com/file/d/1ZhbFCZSOBSoIMA5bkohVm6w9j_6UdGAc/view"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://drive.google.com/file/d/1ZhbFCZSOBSoIMA5bkohVm6w9j_6UdGAc/view"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://drive.google.com/file/d/1ZhbFCZSOBSoIMA5bkohVm6w9j_6UdGAc/view"
+     },
+     {
+      "when": "Jan 2017",
+      "url": "https://drive.google.com/file/d/1ZhbFCZSOBSoIMA5bkohVm6w9j_6UdGAc/view"
+     },
+     {
+      "when": "Jan 2018",
+      "url": "https://drive.google.com/file/d/1ZhbFCZSOBSoIMA5bkohVm6w9j_6UdGAc/view"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://drive.google.com/file/d/1ZhbFCZSOBSoIMA5bkohVm6w9j_6UdGAc/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Duties to court, clients and colleagues",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Disciplinary committees and procedure",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Accounting for lawyers",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4, 5]
+     },
+     {
+      "topic": "Bar Councils and their functions",
+      "unit": 1,
+      "asked": [0, 1, 2, 4, 5]
+     },
+     {
+      "topic": "Development of the legal profession",
+      "unit": 1,
+      "asked": [0, 1, 4, 5]
+     },
+     {
+      "topic": "Seven lamps of advocacy",
+      "unit": 2,
+      "asked": [0, 1, 2, 5]
+     },
+     {
+      "topic": "Bar-bench relations",
+      "unit": 4,
+      "asked": [1, 3, 4, 5]
+     },
+     {
+      "topic": "Professional misconduct and punishment",
+      "unit": 3,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Enrolment and disqualification",
+      "unit": 1,
+      "asked": [0, 3, 5]
+     },
+     {
+      "topic": "Advocates Act and regulation of practice",
+      "unit": 1,
+      "asked": [2, 3, 4]
+     }
+    ]
+   }
   },
   {
    "id": "taxation",
    "title": "Law of Taxation",
    "subtitle": null,
    "about": "Constitutional limits, income tax and GST.",
-   "update": "The Income-tax Act, 2025 applies from 1 April 2026 and uses a single 'tax year' in place of 'previous year' and 'assessment year'. The 1961 Act still governs earlier years. Ask your college which one the exam will test, and learn both terms.",
+   "update": "The Income-tax Act, 2025 applies from 1 April 2026 and uses a single 'tax year' in place of 'previous year' and 'assessment year'. The 1961 Act still governs earlier years. Ask your college which one the exam will test, and learn both terms. Older papers also ask about wealth tax, which ended in 2015, and VAT, which GST replaced in 2017 for most goods.",
    "units": [
     {
      "title": "Basis of taxation",
@@ -2193,7 +6282,145 @@
      "kind": "problem",
      "text": "A trader in Hyderabad sells goods to a buyer in Mumbai. Which GST applies?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jul 2012",
+      "url": "https://drive.google.com/file/d/10X0Cf4FNUNos3vRUhCa18pt4qh1KJw01/view"
+     },
+     {
+      "when": "Aug 2013",
+      "url": "https://drive.google.com/file/d/10X0Cf4FNUNos3vRUhCa18pt4qh1KJw01/view"
+     },
+     {
+      "when": "May 2014",
+      "url": "https://drive.google.com/file/d/10X0Cf4FNUNos3vRUhCa18pt4qh1KJw01/view"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://drive.google.com/file/d/10X0Cf4FNUNos3vRUhCa18pt4qh1KJw01/view"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://drive.google.com/file/d/10X0Cf4FNUNos3vRUhCa18pt4qh1KJw01/view"
+     },
+     {
+      "when": "Apr 2017",
+      "url": "https://drive.google.com/file/d/10X0Cf4FNUNos3vRUhCa18pt4qh1KJw01/view"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://drive.google.com/file/d/10X0Cf4FNUNos3vRUhCa18pt4qh1KJw01/view"
+     },
+     {
+      "when": "Jan 2019",
+      "url": "https://drive.google.com/file/d/1HIQN-P7tJPph3kjKzGTJn9Ua4OWAqggv/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Residential status and incidence of tax",
+      "unit": 1,
+      "asked": [0, 2, 3, 4, 5, 6, 7]
+     },
+     {
+      "topic": "Capital gains and exemptions",
+      "unit": 2,
+      "asked": [0, 1, 2, 4, 5, 6, 7]
+     },
+     {
+      "topic": "Wealth tax: net wealth, assets and debts",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4, 5, 6]
+     },
+     {
+      "topic": "Retirement benefits: pension, gratuity and leave",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 6, 7]
+     },
+     {
+      "topic": "Combined statement of income under several heads",
+      "unit": 2,
+      "asked": [0, 2, 3, 5, 6, 7]
+     },
+     {
+      "topic": "Dealers and registration under VAT",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 5, 6]
+     },
+     {
+      "topic": "Advance tax and self assessment",
+      "unit": 3,
+      "asked": [1, 2, 3, 6, 7]
+     },
+     {
+      "topic": "Deductions for medical treatment and tuition fees",
+      "unit": 2,
+      "asked": [0, 1, 3, 5, 6]
+     },
+     {
+      "topic": "Income, assessee and assessment year",
+      "unit": 1,
+      "asked": [4, 5, 6, 7]
+     },
+     {
+      "topic": "Interstate, import and export sales",
+      "unit": 4,
+      "asked": [0, 2, 3, 6]
+     },
+     {
+      "topic": "Constitutional basis and history of taxation",
+      "unit": 1,
+      "asked": [4, 5, 7]
+     },
+     {
+      "topic": "Input tax and sale price",
+      "unit": 5,
+      "asked": [1, 6, 7]
+     },
+     {
+      "topic": "Perquisites and profits in lieu of salary",
+      "unit": 2,
+      "asked": [1, 3, 5]
+     },
+     {
+      "topic": "Computing salary income",
+      "unit": 2,
+      "asked": [3, 4, 5]
+     },
+     {
+      "topic": "Income from house property",
+      "unit": 2,
+      "asked": [0, 4, 5]
+     },
+     {
+      "topic": "Returns and revised returns",
+      "unit": 3,
+      "asked": [2, 7]
+     },
+     {
+      "topic": "Double taxation relief",
+      "unit": 1,
+      "asked": [4, 5]
+     },
+     {
+      "topic": "Works contract",
+      "unit": 4,
+      "asked": [3, 5]
+     },
+     {
+      "topic": "Interest, dividends and clubbing of income",
+      "unit": 2,
+      "asked": [3, 4]
+     },
+     {
+      "topic": "Permanent account number",
+      "unit": 3,
+      "asked": [1, 2]
+     }
+    ]
+   }
   },
   {
    "id": "it-law",
@@ -2258,7 +6485,118 @@
      "kind": "problem",
      "text": "Someone opens a fake profile in A's name and asks A's friends for money. Which offences apply?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jul 2012",
+      "url": "https://drive.google.com/file/d/1sJUaMZN3Gjy_as9mvF6-2mFl7afBw2lq/view"
+     },
+     {
+      "when": "Aug 2013",
+      "url": "https://drive.google.com/file/d/12XyClkoq6sI0GCgTAmHXBDmK_clnZDvC/view"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://drive.google.com/file/d/1PS-B8Ra7x7mUgwJtAWXSSQNtUiSOy9X5/view"
+     },
+     {
+      "when": "Apr 2017",
+      "url": "https://drive.google.com/file/d/1K2fTn2lgknDDeRYkmzAMZJn6wx94nSXJ/view"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://drive.google.com/file/d/1bFFJujRTc2Tik2zv4-XwKU9Z0YuJZdo0/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "E-commerce: legal and security issues",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Copyright in the digital environment",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Cyber crimes: meaning and kinds",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Data protection, privacy and cyber security",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Jurisdiction in cyberspace",
+      "unit": 1,
+      "asked": [0, 2, 3, 4]
+     },
+     {
+      "topic": "Digital and electronic signatures",
+      "unit": 2,
+      "asked": [0, 2, 3, 4]
+     },
+     {
+      "topic": "Hacking and unauthorised access",
+      "unit": 5,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Cyberstalking, obscenity and extortion",
+      "unit": 5,
+      "asked": [0, 1, 3, 4]
+     },
+     {
+      "topic": "Electronic records and evidence",
+      "unit": 2,
+      "asked": [0, 3, 4]
+     },
+     {
+      "topic": "Electronic governance",
+      "unit": 2,
+      "asked": [1, 3, 4]
+     },
+     {
+      "topic": "Liability of intermediaries and service providers",
+      "unit": 2,
+      "asked": [1, 3, 4]
+     },
+     {
+      "topic": "Software protection, piracy and patents",
+      "unit": 4,
+      "asked": [0, 2, 4]
+     },
+     {
+      "topic": "Identity theft and online fraud",
+      "unit": 5,
+      "asked": [2, 3, 4]
+     },
+     {
+      "topic": "Cyberspace and information technology",
+      "unit": 1,
+      "asked": [0, 2, 3]
+     },
+     {
+      "topic": "Online contracts",
+      "unit": 3,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Cyber Appellate Tribunal",
+      "unit": 2,
+      "asked": [0, 4]
+     },
+     {
+      "topic": "Domain names and cybersquatting",
+      "unit": 4,
+      "asked": [1, 3]
+     }
+    ]
+   }
   },
   {
    "id": "women",
@@ -2327,7 +6665,128 @@
      "kind": "problem",
      "text": "A woman working in a ten-person office is harassed by her manager. What can she do?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Jul 2012",
+      "url": "https://drive.google.com/file/d/1rnv0jFDIvj62wlbn3YoHlqGDPNZrvNpD/view"
+     },
+     {
+      "when": "Aug 2013",
+      "url": "https://drive.google.com/file/d/12CTDmlc1Q3zj1UFvuzOEAm_Is1YdpcIA/view"
+     },
+     {
+      "when": "Jun 2014",
+      "url": "https://drive.google.com/file/d/1B-PqrL8kFdpeh8Znh7HlRs2QYheqnF0X/view"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://drive.google.com/file/d/1bEEi0mjXF2rVzk4tXVnh9KxV7nUKh8nV/view"
+     },
+     {
+      "when": "May 2018",
+      "url": "https://drive.google.com/file/d/10DzBYCA13alugsbisfB4l1SA8m9IObYT/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Constitutional safeguards and gender justice",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Domestic violence",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "CEDAW and international instruments",
+      "unit": 5,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Marriage validity, child marriage and bigamy",
+      "unit": 2,
+      "asked": [0, 1, 3, 4]
+     },
+     {
+      "topic": "Divorce and irretrievable breakdown",
+      "unit": 2,
+      "asked": [0, 1, 2, 4]
+     },
+     {
+      "topic": "Adultery, modesty and offences under the Penal Code",
+      "unit": 3,
+      "asked": [0, 1, 3, 4]
+     },
+     {
+      "topic": "Sexual harassment at the workplace",
+      "unit": 5,
+      "asked": [0, 1, 2, 4]
+     },
+     {
+      "topic": "Maternity benefit and surrogacy",
+      "unit": 5,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Maintenance and separate residence of wife",
+      "unit": 2,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Dowry prohibition and dowry harassment",
+      "unit": 4,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Sex selection and female foeticide",
+      "unit": 4,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Property and succession rights of Hindu women",
+      "unit": 2,
+      "asked": [0, 2, 4]
+     },
+     {
+      "topic": "Women under the Evidence Act",
+      "unit": 3,
+      "asked": [0, 3, 4]
+     },
+     {
+      "topic": "Medical termination of pregnancy",
+      "unit": 4,
+      "asked": [0, 1, 3]
+     },
+     {
+      "topic": "Equal pay and Factories Act provisions",
+      "unit": 5,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Status of women, ancient and modern",
+      "unit": 1,
+      "asked": [0, 3]
+     },
+     {
+      "topic": "Custody of children",
+      "unit": 2,
+      "asked": [1, 3]
+     },
+     {
+      "topic": "Cruelty and dowry death",
+      "unit": 3,
+      "asked": [1, 3]
+     },
+     {
+      "topic": "National Commission for Women",
+      "unit": 1,
+      "asked": [0, 2]
+     }
+    ]
+   }
   },
   {
    "id": "investments",
@@ -2384,7 +6843,118 @@
      "kind": "long",
      "text": "Discuss how the law protects investors."
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://drive.google.com/file/d/1rI9SOW0LWOvDatZ5gt4nMjcObx9e2i98/view"
+     },
+     {
+      "when": "May 2014",
+      "url": "https://drive.google.com/file/d/1tOO14NejrkpBHArbVN_pdTWlyDGu_byC/view"
+     },
+     {
+      "when": "Jun 2014",
+      "url": "https://drive.google.com/file/d/1Fokra_Ze7hGVtMAYaDDQZ9ZN6E4MrmYv/view"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://drive.google.com/file/d/1KRY18bkZpZT6Z5j6oIPPNbIhn-ZJKAqv/view"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://drive.google.com/file/d/1fgzz9GVAyYtSnBLwzbVFlCdF1Zm96rEM/view"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Prospectus and misstatements",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Kinds of shares and share capital",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "SEBI: powers and functions",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Promoters and pre-incorporation contracts",
+      "unit": 1,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Listing of securities",
+      "unit": 3,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Depositories and demat accounts",
+      "unit": 4,
+      "asked": [0, 1, 3, 4]
+     },
+     {
+      "topic": "Public issue and allotment of shares",
+      "unit": 1,
+      "asked": [2, 3, 4]
+     },
+     {
+      "topic": "Transfer and holding of shares",
+      "unit": 1,
+      "asked": [0, 3, 4]
+     },
+     {
+      "topic": "Inter-corporate loans and investments",
+      "unit": 2,
+      "asked": [2, 3, 4]
+     },
+     {
+      "topic": "Charges, borrowing and debentures",
+      "unit": 2,
+      "asked": [0, 2, 4]
+     },
+     {
+      "topic": "Securities Contracts (Regulation) Act",
+      "unit": 3,
+      "asked": [1, 3, 4]
+     },
+     {
+      "topic": "Calls and forfeiture of shares",
+      "unit": 1,
+      "asked": [1, 2, 3]
+     },
+     {
+      "topic": "Stock exchanges and their recognition",
+      "unit": 3,
+      "asked": [0, 1, 3]
+     },
+     {
+      "topic": "NBFCs and the RBI",
+      "unit": 5,
+      "asked": [0, 1, 2]
+     },
+     {
+      "topic": "Investor protection and insider trading",
+      "unit": 4,
+      "asked": [3, 4]
+     },
+     {
+      "topic": "Protection of depositors",
+      "unit": 5,
+      "asked": [1, 3]
+     },
+     {
+      "topic": "Indian financial system",
+      "unit": 1,
+      "asked": [0, 2]
+     }
+    ]
+   }
   },
   {
    "id": "drafting",
@@ -2441,7 +7011,8 @@
      "kind": "long",
      "text": "Draft an anticipatory bail application under the BNSS."
     }
-   ]
+   ],
+   "past": null
   },
   {
    "id": "moot",
@@ -2490,7 +7061,8 @@
      "kind": "long",
      "text": "How would you prepare to interview a client?"
     }
-   ]
+   ],
+   "past": null
   },
   {
    "id": "insurance",
@@ -2555,7 +7127,113 @@
      "kind": "problem",
      "text": "A does not disclose an earlier heart operation when buying life insurance and dies two years later. Must the insurer pay?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/law-of-insurance.html"
+     },
+     {
+      "when": "Jan 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/law-of-insurance.html"
+     },
+     {
+      "when": "Jan 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/law-of-insurance.html"
+     },
+     {
+      "when": "Jan 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/law-of-insurance.html"
+     },
+     {
+      "when": "Jan 2018",
+      "url": "https://aaradhyalaw.blogspot.com/p/law-of-insurance.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Principle of indemnity",
+      "unit": 1,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Utmost good faith and disclosure",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Insurable interest",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Subrogation and contribution",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Marine insurance: nature and perils",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Fire insurance policies and claims",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Nature of the insurance contract",
+      "unit": 1,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Life insurance and suicide or murder claims",
+      "unit": 2,
+      "asked": [0, 1, 3, 4]
+     },
+     {
+      "topic": "Voyage policy and deviation",
+      "unit": 3,
+      "asked": [0, 1, 3, 4]
+     },
+     {
+      "topic": "Risk, premium and cover note",
+      "unit": 1,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Public liability and compulsory insurance",
+      "unit": 5,
+      "asked": [0, 2, 4]
+     },
+     {
+      "topic": "Surrender value, assignment and nomination",
+      "unit": 2,
+      "asked": [1, 2, 3]
+     },
+     {
+      "topic": "Average clause",
+      "unit": 4,
+      "asked": [1, 2, 3]
+     },
+     {
+      "topic": "Adjudication of claims and social control",
+      "unit": 5,
+      "asked": [0, 4]
+     },
+     {
+      "topic": "Misstatement of age",
+      "unit": 2,
+      "asked": [0, 3]
+     },
+     {
+      "topic": "Role of insurance in economic development",
+      "unit": 1,
+      "asked": [0, 2]
+     }
+    ]
+   }
   },
   {
    "id": "private-intl",
@@ -2620,7 +7298,128 @@
      "kind": "problem",
      "text": "An Indian couple married in Hyderabad. The husband gets an ex parte divorce in the United States. Is it valid in India?"
     }
-   ]
+   ],
+   "past": {
+    "papers": [
+     {
+      "when": "Aug 2013",
+      "url": "https://aaradhyalaw.blogspot.com/p/private-international-law-previous.html"
+     },
+     {
+      "when": "May 2014",
+      "url": "https://aaradhyalaw.blogspot.com/p/private-international-law-previous.html"
+     },
+     {
+      "when": "May 2015",
+      "url": "https://aaradhyalaw.blogspot.com/p/private-international-law-previous.html"
+     },
+     {
+      "when": "May 2016",
+      "url": "https://aaradhyalaw.blogspot.com/p/private-international-law-previous.html"
+     },
+     {
+      "when": "May 2017",
+      "url": "https://aaradhyalaw.blogspot.com/p/private-international-law-previous.html"
+     }
+    ],
+    "topics": [
+     {
+      "topic": "Domicile: meaning and kinds",
+      "unit": 2,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Matrimonial causes: divorce and separation",
+      "unit": 3,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Legitimacy and legitimation",
+      "unit": 4,
+      "asked": [0, 1, 2, 3, 4]
+     },
+     {
+      "topic": "Renvoi",
+      "unit": 1,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Proof and application of foreign law",
+      "unit": 2,
+      "asked": [1, 2, 3, 4]
+     },
+     {
+      "topic": "Formal validity and concept of marriage",
+      "unit": 3,
+      "asked": [0, 1, 2, 4]
+     },
+     {
+      "topic": "Proper law of contract",
+      "unit": 5,
+      "asked": [0, 1, 2, 4]
+     },
+     {
+      "topic": "Theories of the subject",
+      "unit": 1,
+      "asked": [0, 1, 2, 3]
+     },
+     {
+      "topic": "Nature, scope and unification of the subject",
+      "unit": 1,
+      "asked": [0, 2, 4]
+     },
+     {
+      "topic": "Foreign guardianship and custody",
+      "unit": 4,
+      "asked": [0, 2, 4]
+     },
+     {
+      "topic": "Inter-country adoption",
+      "unit": 4,
+      "asked": [2, 3, 4]
+     },
+     {
+      "topic": "Validity, obligations and discharge of contracts",
+      "unit": 5,
+      "asked": [1, 3, 4]
+     },
+     {
+      "topic": "Commercial contracts",
+      "unit": 5,
+      "asked": [1, 2, 4]
+     },
+     {
+      "topic": "Nullity of marriage",
+      "unit": 3,
+      "asked": [1, 2, 3]
+     },
+     {
+      "topic": "Recognition of foreign divorces and decrees",
+      "unit": 3,
+      "asked": [1, 2, 3]
+     },
+     {
+      "topic": "Jurisdiction over cross-border contracts",
+      "unit": 5,
+      "asked": [0, 1, 3]
+     },
+     {
+      "topic": "Succession to movable and immovable property",
+      "unit": 2,
+      "asked": [1, 4]
+     },
+     {
+      "topic": "Characterisation",
+      "unit": 1,
+      "asked": [0, 3]
+     },
+     {
+      "topic": "Jurisdiction in tort disputes",
+      "unit": 2,
+      "asked": [0, 3]
+     }
+    ]
+   }
   },
   {
    "id": "legislation",
@@ -2681,7 +7480,8 @@
      "kind": "long",
      "text": "Draft a short Bill banning single-use plastic in schools."
     }
-   ]
+   ],
+   "past": null
   },
   {
    "id": "equity-trusts",
@@ -2746,7 +7546,8 @@
      "kind": "problem",
      "text": "A trustee buys the trust property himself at a fair price. Is the sale valid?"
     }
-   ]
+   ],
+   "past": null
   },
   {
    "id": "insolvency",
@@ -2811,7 +7612,8 @@
      "kind": "problem",
      "text": "A supplier is owed ₹40 lakh by a company. Can it start insolvency proceedings?"
     }
-   ]
+   ],
+   "past": null
   },
   {
    "id": "ihl",
@@ -2872,7 +7674,8 @@
      "kind": "long",
      "text": "Explain the protection given to prisoners of war."
     }
-   ]
+   ],
+   "past": null
   },
   {
    "id": "citizenship",
@@ -2933,7 +7736,8 @@
      "kind": "long",
      "text": "Discuss the legal position of refugees in India."
     }
-   ]
+   ],
+   "past": null
   }
  ]
 }

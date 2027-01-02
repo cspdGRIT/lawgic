@@ -51,6 +51,26 @@ def test_every_paper_has_complete_notes():
         assert len(subject["units"]) >= 4 and subject["cases"] and len(subject["questions"]) >= 4, subject["id"]
 
 
+def test_past_exam_data_is_consistent():
+    with_past = [s for s in study.SUBJECTS.values() if s["past"]]
+    assert len(with_past) >= 30
+    for subject in with_past:
+        papers, topics = subject["past"]["papers"], subject["past"]["topics"]
+        assert papers and topics, subject["id"]
+        assert len({p["when"] for p in papers}) == len(papers)
+        assert [int(p["when"][-4:]) for p in papers] == sorted(int(p["when"][-4:]) for p in papers)
+        assert all(p["url"].startswith(("https://aaradhyalaw.blogspot.com/p/", "https://drive.google.com/file/d/")) for p in papers)
+        assert len({t["topic"] for t in topics}) == len(topics), subject["id"]
+        for t in topics:
+            assert 1 <= t["unit"] <= len(subject["units"]) and len(t["topic"]) <= 80
+            assert t["asked"] and t["asked"] == sorted(set(t["asked"])) and t["asked"][-1] < len(papers)
+
+
+def test_bot_knows_what_past_exams_asked(customer, asked):
+    customer.post("/study/ask", {"question": "What is important for the exam?", "subject": "torts"})
+    assert "Past Osmania University exams read" in asked[0][1]
+
+
 def test_old_and_new_section_pairs_match_the_official_table():
     checked = 0
     for subject in study.SUBJECTS.values():
