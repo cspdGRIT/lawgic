@@ -4,6 +4,8 @@ services:
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
+    branch: main
+    autoDeployTrigger: checksPass  # deploy only after .github/workflows/ci.yml passes
     plan: free
     healthCheckPath: /health
     envVars:
