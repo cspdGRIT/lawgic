@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { Capacitor } from '@capacitor/core';
-import type { AccessOffer, AccessRequest, Invite, ManagedUser, User } from '../types';
+import type { AccessOffer, AccessRequest, Growth, Invite, ManagedUser, User } from '../types';
 
-const API_BASE = import.meta.env.VITE_API_URL || '';
+export const API_BASE = import.meta.env.VITE_API_URL || '';
 
 // ── In-memory token store (immune to XSS) ─────────────────────────────────────
 let _accessToken: string | null = null;
@@ -158,6 +158,8 @@ export const accessAPI = {
   adminApprove: (id: number, offer?: AccessOffer) =>
     api.post(`/api/v1/access/admin/requests/${id}/approve`, offer).then((r) => r.data),
   adminReject: (id: number) => api.post(`/api/v1/access/admin/requests/${id}/reject`).then((r) => r.data),
+  adminGrowth: (days: string): Promise<Growth> =>
+    api.get(`/api/v1/access/admin/growth?days=${days}`).then((r) => r.data),
   adminListUsers: (): Promise<ManagedUser[]> => api.get('/api/v1/access/admin/users').then((r) => r.data),
   adminCreateUser: (
     data: AccessOffer & { login: string; full_name: string; password: string | null }

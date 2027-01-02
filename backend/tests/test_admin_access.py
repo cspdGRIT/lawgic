@@ -60,7 +60,7 @@ def test_admin_is_never_stopped_by_quotas(admin):
 ADMIN_ENDPOINTS = [
     ("get", "/users"), ("post", "/users"), ("put", "/users/1/access"),
     ("post", "/users/1/deactivate"), ("post", "/users/1/activate"),
-    ("get", "/invites"), ("post", "/invites"), ("post", "/invites/1/revoke"),
+    ("get", "/growth"), ("get", "/invites"), ("post", "/invites"), ("post", "/invites/1/revoke"),
     ("get", "/requests"), ("post", "/requests/1/approve"), ("post", "/requests/1/reject"),
 ]
 

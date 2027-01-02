@@ -7,6 +7,7 @@ would leave a moment where the admin sees "deactivated" but the account still wo
 
 import secrets
 from datetime import datetime, timedelta, timezone
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
@@ -28,6 +29,7 @@ from app.schemas.invite import (
     InviteResponse,
     ManagedUserResponse,
 )
+from app.services.stats import growth
 
 router = APIRouter(dependencies=[Depends(require_admin)])
 
@@ -70,6 +72,13 @@ async def _managed_user(user_id: int, db: AsyncSession) -> tuple[User, AccessGra
     if not row:
         raise HTTPException(status_code=404, detail="User not found")
     return row[0], row[1]
+
+
+# ── Growth ─────────────────────────────────────────────────────────────────────
+
+@router.get("/growth")
+async def get_growth(days: Literal["7", "30", "90"] = "30", db: AsyncSession = Depends(get_db)):
+    return await growth(int(days), db)
 
 
 # ── Test users ────────────────────────────────────────────────────────────────

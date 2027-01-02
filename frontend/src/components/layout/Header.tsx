@@ -11,6 +11,7 @@ const routeMap: Record<string, { title: string; breadcrumb: string[] }> = {
   '/lawyers': { title: 'Find Lawyers', breadcrumb: ['Home', 'Lawyers'] },
   '/research': { title: 'Legal Research', breadcrumb: ['Home', 'Research'] },
   '/admin/requests': { title: 'Access Requests', breadcrumb: ['Home', 'Access Requests'] },
+  '/admin/growth': { title: 'Growth', breadcrumb: ['Home', 'Growth'] },
   '/education': { title: 'Legal Education', breadcrumb: ['Home', 'Education'] },
 };
 

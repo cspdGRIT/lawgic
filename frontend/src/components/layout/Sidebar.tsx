@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { LayoutDashboard, Compass, Bot, Scale, FileText, Users, Search, GraduationCap, LogOut, CreditCard, Zap, ShieldCheck, HeartHandshake, BookOpenCheck, ArrowLeftRight, CalendarClock, UserPlus } from 'lucide-react'
+import { LayoutDashboard, Compass, Bot, Scale, FileText, Users, Search, GraduationCap, LogOut, CreditCard, Zap, ShieldCheck, HeartHandshake, BookOpenCheck, ArrowLeftRight, CalendarClock, UserPlus, TrendingUp } from 'lucide-react'
 import { useAppStore } from '../../store';
 import { paymentsAPI, authAPI } from '../../lib/api';
 import { useAccess, usePendingRequests } from '../../lib/features';
@@ -33,6 +33,7 @@ const navItems = [
 const adminNavItems: any[] = [
   { to: '/admin/requests', icon: ShieldCheck, label: 'Access Requests' },
   { to: '/admin/access', icon: UserPlus, label: 'Users & Invite Links' },
+  { to: '/admin/growth', icon: TrendingUp, label: 'Growth' },
 ];
 
 const PLAN_BADGE_CLASS: Record<string, string> = {

@@ -211,3 +211,26 @@ export interface SearchResult {
   relevance_score: number;
   full_text?: string;
 }
+
+export interface GrowthDay {
+  day: string;
+  visits: number;
+  signups: number;
+}
+
+interface GrowthTotals {
+  visits: number;
+  signups: number;
+  explorers: number;
+  first_drafts: number;
+  came_back: number;
+  paid: number;
+  rupees: number;
+  pages: Record<string, number>;
+}
+
+export interface Growth extends GrowthTotals {
+  days: GrowthDay[];
+  before: GrowthTotals;
+  counting_since: string | null;
+}

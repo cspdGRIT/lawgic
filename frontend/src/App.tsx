@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useState, lazy, Suspense } from 'react'
 import { useAuthStore } from './store'
 import { restoreSession } from './lib/api'
+import { countPage, stopCounting } from './lib/count'
 import { initVersionCheck } from './lib/versionCheck'
 import NewYearBanner from './components/NewYearBanner'
 import QuickExit from './components/QuickExit'
@@ -19,6 +20,7 @@ import Register from './pages/auth/Register'
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const AccessPending = lazy(() => import('./pages/AccessPending'))
 const AdminRequests = lazy(() => import('./pages/AdminRequests'))
+const AdminGrowth = lazy(() => import('./pages/AdminGrowth'))
 const AdminAccess = lazy(() => import('./pages/AdminAccess'))
 const Join = lazy(() => import('./pages/Join'))
 const IssueNavigator = lazy(() => import('./pages/IssueNavigator'))
@@ -91,6 +93,7 @@ const ROUTE_TITLES: [string, string][] = [
   ['/pricing', 'Plans & Billing'],
   ['/admin/requests', 'Access Requests'],
   ['/admin/access', 'Users & Invite Links'],
+  ['/admin/growth', 'Growth'],
   ['/join', 'Join'],
   ['/access-pending', 'Access Pending'],
   ['/rights', 'Know Your Rights'],
@@ -108,6 +111,16 @@ function RouteTitle() {
     const match = ROUTE_TITLES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`))
     document.title = match ? `${match[1]} — Lawgic` : 'Lawgic.AI — The Legal AId'
   }, [pathname])
+  return null
+}
+
+function VisitCounter() {
+  const { pathname } = useLocation()
+  const isAdmin = useAuthStore((s) => s.user?.user_type === 'admin')
+  useEffect(() => {
+    if (isAdmin) stopCounting()
+    else countPage(pathname)
+  }, [pathname, isAdmin])
   return null
 }
 
@@ -141,6 +154,7 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <RouteTitle />
+        <VisitCounter />
         <NewYearBanner />
         <QuickExit />
         {updateAvailable && <UpdateBanner />}
@@ -185,6 +199,7 @@ export default function App() {
               <Route path="education" element={<Education />} />
               <Route path="pricing" element={<Pricing />} />
               <Route path="admin/requests" element={<AdminRoute><AdminRequests /></AdminRoute>} />
+              <Route path="admin/growth" element={<AdminRoute><AdminGrowth /></AdminRoute>} />
               <Route path="admin/access" element={<AdminRoute><AdminAccess /></AdminRoute>} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
